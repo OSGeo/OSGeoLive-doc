@@ -104,7 +104,7 @@ execute_process(
 option(ALL_LANG "Set ON|OFF (default=ON) to build all translated languages" ON)
 
 set(PROJECT_LANGUAGES "de" "es" "en" "fi" "fr" "hu" "it" "ja" "nl" "pt" "sv" "tr" "zh_Hans")
-set(PROJECT_LANGUAGES_TRANSLATED "de" "es" "en" "fi" "fr" "hu" "it" "ja" "nl" "sv" "zh_Hans")
+set(PROJECT_LANGUAGES_TRANSLATED "de" "es" "fi" "fr" "hu" "it" "ja" "sv")
 
 foreach(lang ${PROJECT_LANGUAGES})
   string(TOUPPER ${lang} val)
