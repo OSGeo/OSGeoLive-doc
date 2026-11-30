@@ -1,6 +1,7 @@
 name: Check Documentation Links
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - '.github/workflows/linkcheck.yml'
