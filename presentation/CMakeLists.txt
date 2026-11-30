@@ -7,7 +7,7 @@ set(LIST
   )
 
 foreach (f ${LIST} )
-  if (OSGeoLiveDoc_VERBOSE_DEBUG)
+  if (PROJECT_VERBOSE_DEBUG)
     message(STATUS "        Adding file ${f}")
   endif()
   configure_file("${f}" "${f}")
@@ -74,10 +74,10 @@ add_custom_target(presentation ALL
 message(STATUS "CMAKE_CURRENT_BINARY_DIR ${CMAKE_CURRENT_BINARY_DIR}")
 
 # Presentation is only revealjs
-foreach (target ${OSGeoLiveDoc_DOC_TARGETS})
-  foreach (lang ${OSGeoLiveDoc_BUILD_LANGUAGES})
+foreach (format ${PROJECT_DOC_TARGETS})
+  foreach (lang ${PROJECT_BUILD_LANGUAGES})
     add_custom_target(
-      "presentation-${target}-${lang}"
+      "presentation-${format}-${lang}"
       COMMAND ${SPHINX_EXECUTABLE}
 
       -M revealjs
@@ -88,13 +88,13 @@ foreach (target ${OSGeoLiveDoc_DOC_TARGETS})
       "."
 
       # where the presentation is written
-      "${SPHINX_BUILD_DIR}/${target}/${lang}"
+      "${SPHINX_BUILD_DIR}/${format}/${lang}"
 
       DEPENDS revealjs/presentation.rst
 
       COMMENT "Generating presentation/${lang} documentation ..."
       )
-    add_dependencies("presentation" "presentation-${target}-${lang}")
+    add_dependencies("presentation" "presentation-${format}-${lang}")
   endforeach()
 endforeach()
 add_dependencies(doc presentation)
