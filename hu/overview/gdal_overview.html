@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="hu">
+<html lang="hu" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GDAL/OGR &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>GDAL/OGR &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=b9d7de72"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=ea187aaa"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Tárgymutató" href="../genindex.html" />
     <link rel="search" title="Keresés" href="../search.html" />
     <link rel="copyright" title="Minden jog fenntartva" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,19 +59,22 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://gdal.org/"><img alt="../../_images/logo_gdal.png" class="align-right" src="../../_images/logo_gdal.png" /></a>
-<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" /></a>
+  <a class="reference external image-reference" href="https://gdal.org/"><img alt="../../_images/logo_gdal.png" class="align-right" src="../../_images/logo_gdal.png" />
+</a>
+<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" />
+</a>
 <section id="gdal-ogr">
-<h1>GDAL/OGR<a class="headerlink" href="#gdal-ogr" title="Hivatkozás erre a fejezetcímre">¶</a></h1>
+<h1>GDAL/OGR<a class="headerlink" href="#gdal-ogr" title="Link to this heading">¶</a></h1>
 <section id="about">
-<h2>Névjegy<a class="headerlink" href="#about" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Névjegy<a class="headerlink" href="#about" title="Link to this heading">¶</a></h2>
 <p>Geospatial Data Abstraction Library (GDAL/OGR) parancssori segédprogramokat biztosít a raszter és vektor adatformátumok széles körének átalakítására és feldolgozására.</p>
 <p>A segédprogramok platform független C++ könyvtárra épülnek, mely számos programnyelvből hozzáférhető. Egyetlen absztrakt adatmodellt mutat a könyvtár a felhasználó alkalmazás felé az összes támogatott adatformátumra.</p>
 <p>A GDAL/OGR a legszélesebb körben használt térinformatikai adat hozzáférést biztosító programkönyvtár. Ez szolgáltatja számos alkalmazásnak az elsődleges adat hozzáférési motort, ezek közé tartozik a MapServer, a GRASS, a QGIS és az OpenEV. Programcsomagok is használják mint például az OSSIM, a Cadcorp SIS, az FME, a Google Earth, a VTP, a Thuban, az ILWIS, a MapGuide és az ArcGIS.</p>
-<a class="reference internal image-reference" href="../../_images/gdal_screenshot.png"><img alt="gdal képernyőképek" class="align-right" src="../../_images/gdal_screenshot.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../../_images/gdal_screenshot.png"><img alt="gdal képernyőképek" class="align-right" src="../../_images/gdal_screenshot.png" style="width: 500px;" />
+</a>
 </section>
 <section id="core-features">
-<h2>Alapfunkciók<a class="headerlink" href="#core-features" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Alapfunkciók<a class="headerlink" href="#core-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Parancssori segédprogramok adatátalakításra, kép transzformálásra, rész kivágására és különböző alapfeladatokra</p></li>
 <li><p>Nagyon hatékony raszter adat hozzáférés, a csempék és az áttekintők előnyeit kihasználva</p></li>
@@ -83,7 +84,7 @@
 </ul>
 </section>
 <section id="popular-supported-formats">
-<h2>Népszerű támogatott formátumok<a class="headerlink" href="#popular-supported-formats" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Népszerű támogatott formátumok<a class="headerlink" href="#popular-supported-formats" title="Link to this heading">¶</a></h2>
 <p>A GDAL több mint 140 raszter formátumot és több mint 80 vektor formátumot kezel.</p>
 <p>Többek között:</p>
 <ul class="simple">
@@ -92,11 +93,11 @@
 </ul>
 </section>
 <section id="implemented-standards">
-<h2>Implementált szabványok<a class="headerlink" href="#implemented-standards" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Implementált szabványok<a class="headerlink" href="#implemented-standards" title="Link to this heading">¶</a></h2>
 <p>Az OGR vektor adatmodell megfelel az OGC Simple Features specifikációnak.</p>
 </section>
 <section id="details">
-<h2>Részletek<a class="headerlink" href="#details" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Részletek<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
 <p><strong>Honlap:</strong> <a class="reference external" href="https://gdal.org/">https://gdal.org/</a></p>
 <p><strong>License:</strong> <a class="reference external" href="https://gdal.org/en/latest/license.html">X/MIT style Open Source license</a></p>
 <p><strong>Szoftver verzió:</strong> 3.11.4</p>
@@ -105,7 +106,7 @@
 <p><strong>Támogatás:</strong> <a class="reference external" href="https://lists.osgeo.org/mailman/listinfo/gdal-dev">https://lists.osgeo.org/mailman/listinfo/gdal-dev</a>, <a class="reference external" href="https://www.osgeo.org/service-providers/">https://www.osgeo.org/service-providers/</a></p>
 </section>
 <section id="quickstart">
-<h2>Gyorstalpaló<a class="headerlink" href="#quickstart" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Gyorstalpaló<a class="headerlink" href="#quickstart" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../quickstart/gdal_quickstart.html"><span class="doc">Gyorstalpaló dokumentáció</span></a></p></li>
 </ul>
@@ -123,7 +124,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

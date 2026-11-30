@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="ja">
+<html lang="ja" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>PostGIS クイックスタート &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>PostGIS クイックスタート &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=8beb5425"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
     <link rel="copyright" title="著作権" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,10 +59,12 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="http://postgis.net"><img alt="../../_images/logo_postgis.png" class="align-right" src="../../_images/logo_postgis.png" /></a>
-<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" /></a>
+  <a class="reference external image-reference" href="http://postgis.net"><img alt="../../_images/logo_postgis.png" class="align-right" src="../../_images/logo_postgis.png" />
+</a>
+<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" />
+</a>
 <section id="postgis-quickstart">
-<h1>PostGIS クイックスタート<a class="headerlink" href="#postgis-quickstart" title="このヘッドラインへのパーマリンク">¶</a></h1>
+<h1>PostGIS クイックスタート<a class="headerlink" href="#postgis-quickstart" title="Link to this heading">¶</a></h1>
 <p>PostGISは、PostgreSQLリレーショナルデータベースに空間機能を追加します。PostgreSQLを拡張して、空間データを格納、問い合わせ、操作できるようにします。このクイックスタートでは、一般的なデータベース関数を記述する場合は 'PostgreSQL' を使用し、PostGISによって提供される追加の空間機能を記述する場合は 'PostGIS' を使用します。</p>
 <p>このクイックスタートでは、次の方法について説明します:</p>
 <blockquote>
@@ -73,7 +73,7 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">pgAdmin</span></code> クライアントからデータを管理します。</p></li>
 </ul>
 </div></blockquote>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">目次</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#client-server-architecture" id="id1">クライアント/サーバ・アーキテクチャ</a></p></li>
@@ -92,14 +92,14 @@
 <li><p><a class="reference internal" href="#things-to-try" id="id14">試してみること</a></p></li>
 <li><p><a class="reference internal" href="#what-next" id="id15">次のステップは何?</a></p></li>
 </ul>
-</div>
+</nav>
 <section id="client-server-architecture">
-<h2><a class="toc-backref" href="#id1">クライアント/サーバ・アーキテクチャ</a><a class="headerlink" href="#client-server-architecture" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">クライアント/サーバ・アーキテクチャ</a><a class="headerlink" href="#client-server-architecture" title="Link to this heading">¶</a></h2>
 <p>PostgreSQLは、多くのデータベースと同様に、クライアント/サーバシステムのサーバとして機能します。クライアントはサーバーに要求を行い、応答を受け取ります。これは、インターネットが動作するのと同じ方法です。つまり、ブラウザがクライアントで、WebサーバはWebページを送り返します。PostgreSQLでは、要求はSQL言語で行われ、応答は通常データベースからのデータのテーブルです。</p>
 <p>サーバがクライアントと同じコンピュータ上にあることを止めるものは何もありません。これにより、単一のマシン上でPostgreSQLを使用することができます。クライアントは、内部の 'ループバック' ネットワーク接続を介してサーバに接続し、そのように設定しない限り、他のコンピュータからは見えません。</p>
 </section>
 <section id="creating-a-spatially-enabled-database">
-<h2><a class="toc-backref" href="#id2">空間的に有効なデータベースの作成</a><a class="headerlink" href="#creating-a-spatially-enabled-database" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">空間的に有効なデータベースの作成</a><a class="headerlink" href="#creating-a-spatially-enabled-database" title="Link to this heading">¶</a></h2>
 <p>コマンドラインクライアントは、ターミナルエミュレータウィンドウから実行します。</p>
 <p>「システムツール」メニューからターミナルエミュレータ(現在はLXTerminal)を起動します。これにより、Unixシェルのコマンドプロンプトが表示されます。以下を入力し:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">psql</span> <span class="o">-</span><span class="n">V</span>
@@ -113,7 +113,7 @@
 </div>
 <p>. システム上の一部のプロジェクトで使用されている複数のデータベースが表示されます。このクイックスタート用に新しいものを作成します。</p>
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>このリストでは標準的なUNIXのページャの使いかたを示します - スペースで次のページ、 <kbd class="kbd docutils literal notranslate">b</kbd> は戻る、 <kbd class="kbd docutils literal notranslate">q</kbd> は終了、h はヘルプを表示します。</p>
 </div>
 <p>PostgreSQLは、データベースを作成するためのユーティリティプログラム <code class="docutils literal notranslate"><span class="pre">createdb</span></code> を提供します。PostGIS拡張を追加する前に、データベースを作成する必要があります。私たちのデータベースを <code class="docutils literal notranslate"><span class="pre">demo</span></code> と呼びます。コマンドは次のようになります:</p>
@@ -121,7 +121,7 @@
 </pre></div>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>通常、コマンドラインツールのヘルプを表示するには、 <code class="docutils literal notranslate"><span class="pre">--help</span></code> オプションを使います。</p>
 </div>
 <p>ここで <code class="docutils literal notranslate"><span class="pre">psql</span> <span class="pre">-l</span></code> を実行すると、リストに <code class="docutils literal notranslate"><span class="pre">demo</span></code> データベースが表示されます。PostGIS拡張はまだ追加されていませんが、次のセクションでその方法を学習します。</p>
@@ -139,7 +139,7 @@
 </pre></div>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>returnを押してもpsqlプロンプトが表示され続ける場合は、 <kbd class="kbd docutils literal notranslate">CTRL</kbd> + <kbd class="kbd docutils literal notranslate">C</kbd> を押します。入力がクリアされ、再び起動します。おそらく、閉じる引用符やセミコロンなどを待っているのでしょう。</p>
 </div>
 <p>情報メッセージが表示され、 <code class="docutils literal notranslate"><span class="pre">demo</span></code> データベースに接続したことを示すプロンプトが表示されます。</p>
@@ -212,7 +212,7 @@
 <p>PostGISジオメトリタイプは、PostGISユーザが使用する最初の最も一般的なタイプです。そのタイプに注目してみましょう。</p>
 </section>
 <section id="creating-a-spatial-table-using-sql">
-<h2><a class="toc-backref" href="#id3">SQLを使用した空間テーブルの作成</a><a class="headerlink" href="#creating-a-spatial-table-using-sql" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">SQLを使用した空間テーブルの作成</a><a class="headerlink" href="#creating-a-spatial-table-using-sql" title="Link to this heading">¶</a></h2>
 <p>これで空間データベースが完成し、空間テーブルを作成できるようになりました。</p>
 <p>まず、都市データを保存するための通常のデータベーステーブルを作成します。このテーブルには3つのフィールドがあります。1つは都市を識別する数値ID用、1つは都市名用、もう1つはジオメトリ列用です。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">demo</span><span class="o">=</span><span class="c1"># CREATE TABLE cities ( id int4 primary key, name varchar(50), geom geometry(POINT,4326) );</span>
@@ -227,19 +227,19 @@
 </pre></div>
 </div>
 <p>テーブルに行を追加するには、いくつかのSQL文を使用します。ジオメトリ列にジオメトリを取得するには、PostGISの <code class="docutils literal notranslate"><span class="pre">ST_GeomFromText</span></code> 関数を使用して、座標と空間参照システムIDを与えるテキスト形式から変換します:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">demo</span><span class="o">=</span><span class="c1"># INSERT INTO cities (id, geom, name) VALUES (1,ST_GeomFromText(&#39;POINT(-0.1257 51.508)&#39;,4326),&#39;London, England&#39;);</span>
-<span class="n">demo</span><span class="o">=</span><span class="c1"># INSERT INTO cities (id, geom, name) VALUES (2,ST_GeomFromText(&#39;POINT(-81.233 42.983)&#39;,4326),&#39;London, Ontario&#39;);</span>
-<span class="n">demo</span><span class="o">=</span><span class="c1"># INSERT INTO cities (id, geom, name) VALUES (3,ST_GeomFromText(&#39;POINT(27.91162491 -33.01529)&#39;,4326),&#39;East London,SA&#39;);</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">demo</span><span class="o">=</span><span class="c1"># INSERT INTO cities (id, geom, name) VALUES (1,ST_GeomFromText('POINT(-0.1257 51.508)',4326),'London, England');</span>
+<span class="n">demo</span><span class="o">=</span><span class="c1"># INSERT INTO cities (id, geom, name) VALUES (2,ST_GeomFromText('POINT(-81.233 42.983)',4326),'London, Ontario');</span>
+<span class="n">demo</span><span class="o">=</span><span class="c1"># INSERT INTO cities (id, geom, name) VALUES (3,ST_GeomFromText('POINT(27.91162491 -33.01529)',4326),'East London,SA');</span>
 </pre></div>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>矢印キーを使用して、コマンドラインを呼び出したり編集します。</p>
 </div>
 <p>ご覧のように、これは非常に時間のかかる作業になります。幸いなことに、PostGISテーブルにデータを取り込む方法は他にもあり、その方がずっと簡単です。しかし今では3つの都市がデータベースに登録されています。</p>
 </section>
 <section id="simple-queries">
-<h2><a class="toc-backref" href="#id4">単純なクエリー</a><a class="headerlink" href="#simple-queries" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">単純なクエリー</a><a class="headerlink" href="#simple-queries" title="Link to this heading">¶</a></h2>
 <p>通常のすべてのSQL操作を適用して、PostGISテーブルからデータを選択できます。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">demo</span><span class="o">=</span><span class="c1"># SELECT * FROM cities;</span>
  <span class="nb">id</span> <span class="o">|</span>      <span class="n">name</span>       <span class="o">|</span>                      <span class="n">geom</span>
@@ -263,7 +263,7 @@
 </div>
 </section>
 <section id="spatial-queries">
-<h2><a class="toc-backref" href="#id5">空間クエリー</a><a class="headerlink" href="#spatial-queries" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">空間クエリー</a><a class="headerlink" href="#spatial-queries" title="Link to this heading">¶</a></h2>
 <p>PostGISはPostgreSQLに空間機能を持つ多くの関数を追加します。WKTをジオメトリに変換するST_GeomFromTextについては、すでに説明しました。そのほとんどはST(空間タイプ)で始まり、PostGISドキュメントのセクションにリストされています。ここでは、球形の地球を仮定して、これら3つのロンドンの場所が互いにどのくらい離れているのかという現実的な疑問に答えるために1つを使うことにしましょう。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">demo</span><span class="o">=</span><span class="c1"># SELECT p1.name,p2.name,ST_DistanceSphere(p1.geom,p2.geom) FROM cities AS p1, cities AS p2 WHERE p1.id &gt; p2.id;</span>
       <span class="n">name</span>       <span class="o">|</span>      <span class="n">name</span>       <span class="o">|</span> <span class="n">st_distancesphere</span>
@@ -277,7 +277,7 @@
 <p>これにより、都市間の距離がメートル単位でわかります。SQL行の 'WHERE' 部分が、都市からそれ自体までの距離(すべて0)または上記の表の逆方向の距離(英国ロンドンからオンタリオロンドンまでは、オンタリオロンドンからイギリスロンドンまでと同じ距離)を取得するのを停止することに注意してください。 'WHERE' の部分を外して試してみて、何が起こるか見てください。</p>
 <p>また、別の関数を使用し、回転楕円体の名前、半長軸、および逆平坦化パラメータを指定して、回転楕円体を使用して距離を計算することもできます。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">demo</span><span class="o">=</span><span class="c1"># SELECT p1.name,p2.name,ST_DistanceSpheroid(</span>
-        <span class="n">p1</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span><span class="n">p2</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="s1">&#39;SPHEROID[&quot;GRS_1980&quot;,6378137,298.257222]&#39;</span>
+        <span class="n">p1</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span><span class="n">p2</span><span class="o">.</span><span class="n">geom</span><span class="p">,</span> <span class="s1">'SPHEROID["GRS_1980",6378137,298.257222]'</span>
         <span class="p">)</span>
        <span class="n">FROM</span> <span class="n">cities</span> <span class="n">AS</span> <span class="n">p1</span><span class="p">,</span> <span class="n">cities</span> <span class="n">AS</span> <span class="n">p2</span> <span class="n">WHERE</span> <span class="n">p1</span><span class="o">.</span><span class="n">id</span> <span class="o">&gt;</span> <span class="n">p2</span><span class="o">.</span><span class="n">id</span><span class="p">;</span>
       <span class="n">name</span>       <span class="o">|</span>      <span class="n">name</span>       <span class="o">|</span> <span class="n">st_distancespheroid</span>
@@ -298,49 +298,59 @@
 </div>
 </section>
 <section id="mapping">
-<h2><a class="toc-backref" href="#id6">マッピング</a><a class="headerlink" href="#mapping" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">マッピング</a><a class="headerlink" href="#mapping" title="Link to this heading">¶</a></h2>
 <p>PostGISデータからマップを作成するには、データを取得できるクライアントが必要です。QGIS、gvSIG、uDigなど、オープンソースのデスクトップGISプログラムのほとんどがこれを実行できます。では、QGISから地図を作る方法を説明しましょう。</p>
 <p>デスクトップGISメニューからQGISを起動し、レイヤメニューから <code class="docutils literal notranslate"><span class="pre">PostGISレイヤを追加</span></code> を選択します。PostGISでNatural Earthデータに接続するためのパラメータは、[接続]ドロップダウンメニューで既に定義されています。ここで新しいサーバ接続を定義し、簡単に呼び出せるように設定を保存できます。[接続]ドロップダウンメニューをクリックし、[Natural Earth]を選択します。これらのパラメータがNatural Earthのパラメータであることを確認するには、 <code class="docutils literal notranslate"><span class="pre">[編集]</span></code> をクリックします。続行するには、 <code class="docutils literal notranslate"><span class="pre">[接続]</span></code> をクリックします。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_addlayers.png"><img alt="Natural Earthへの接続" class="align-center" src="../../_images/postgis_addlayers.png" style="width: 705.75px; height: 254.25px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_addlayers.png"><img alt="Natural Earthへの接続" class="align-center" src="../../_images/postgis_addlayers.png" style="width: 705.75px; height: 254.25px;" />
+</a>
 <p>データベース内の空間テーブルのリストが表示されます:</p>
-<a class="reference internal image-reference" href="../../_images/postgis_listtables.png"><img alt="Natural Earthレイヤ" class="align-center" src="../../_images/postgis_listtables.png" style="width: 709.5px; height: 394.5px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_listtables.png"><img alt="Natural Earthレイヤ" class="align-center" src="../../_images/postgis_listtables.png" style="width: 709.5px; height: 394.5px;" />
+</a>
 <p>ne_10m_lakesテーブルを選択し、一番下にある <code class="docutils literal notranslate"><span class="pre">[追加]</span></code> をクリックします(データベース接続パラメータをロードする <code class="docutils literal notranslate"><span class="pre">[読み込み]</span></code> をクリックするのではなく)。QGISにロードする必要があります。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_lakesmap.png"><img alt="最初のPostGISレイヤ" class="align-center" src="../../_images/postgis_lakesmap.png" style="width: 1029.0px; height: 605.25px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_lakesmap.png"><img alt="最初のPostGISレイヤ" class="align-center" src="../../_images/postgis_lakesmap.png" style="width: 1029.0px; height: 605.25px;" />
+</a>
 <p>これで湖の地図が表示されます。QGISはそれらが湖であることを知らないので、あなたのためにそれらを青にしないかもしれません - QGISドキュメントを参照して、これを変更する方法を調べてください。カナダの有名な湖のグループを拡大表示します。</p>
 </section>
 <section id="importing-spatial-data-into-the-database">
-<h2><a class="toc-backref" href="#id7">空間データをデータベースに読み込む</a><a class="headerlink" href="#importing-spatial-data-into-the-database" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">空間データをデータベースに読み込む</a><a class="headerlink" href="#importing-spatial-data-into-the-database" title="Link to this heading">¶</a></h2>
 <p>ほとんどのOSGeoデスクトップツールには、他の形式(例 ESRI Shape)から空間データをデータベースに読み込むための機能があります。ここでもQGISを使って説明します</p>
 <p>シェープファイルをQGISに読み込むには、QGISデータベースマネージャを使用します。マネージャーはメニューにあります。<code class="docutils literal notranslate"><span class="pre">Database</span> <span class="pre">-&gt;</span> <span class="pre">DB</span> <span class="pre">Manager</span></code> に移動します。</p>
 <p>Postgisアイテムを展開し、次にNaturalEarthアイテムを展開します。その後、Natural Earthデータベースに接続します。パスワードを確認するメッセージが表示されたら、空白のままにします。パブリックアイテムには、データベースによって提供されるレイヤのリストがあります。メインマネージャウィンドウが表示されます。左側では、データベースからテーブルを選択し、右側のタブを使用してテーブルについて調べることができます。[プレビュー]タブに小さなマップが表示されます。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_managerpreview.png"><img alt="QGISマネージャプレビュー" class="align-center" src="../../_images/postgis_managerpreview.png" style="width: 929.25px; height: 599.25px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_managerpreview.png"><img alt="QGISマネージャプレビュー" class="align-center" src="../../_images/postgis_managerpreview.png" style="width: 929.25px; height: 599.25px;" />
+</a>
 <p>次に、DBマネージャを使用して、シェープファイルをデータベースにインポートします。ここでは、R Statistics Packageアドオンの1つに含まれているNorth Carolina Sudden Infant Death Syndrome(SIDS)データを使用します。</p>
 <p><code class="docutils literal notranslate"><span class="pre">Table</span></code> メニューから <code class="docutils literal notranslate"><span class="pre">Import</span> <span class="pre">layer/file</span></code> オプションを選択します。<code class="docutils literal notranslate"><span class="pre">...</span></code> ボタンを押して、R ディレクトリにある <code class="docutils literal notranslate"><span class="pre">sids.shp</span></code> シェープファイルを参照します。(/home/user/data/vector/R/shapes にあります):</p>
-<a class="reference internal image-reference" href="../../_images/postgis_browsedata.png"><img alt="シェープファイルを見つける" class="align-center" src="../../_images/postgis_browsedata.png" style="width: 631.5px; height: 312.0px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_browsedata.png"><img alt="シェープファイルを見つける" class="align-center" src="../../_images/postgis_browsedata.png" style="width: 631.5px; height: 312.0px;" />
+</a>
 <p>他のものはすべてそのままにして、 <code class="docutils literal notranslate"><span class="pre">Load</span></code> を押します。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_importsids.png"><img alt="シェープファイルのインポート" class="align-center" src="../../_images/postgis_importsids.png" style="width: 346.5px; height: 400.5px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_importsids.png"><img alt="シェープファイルのインポート" class="align-center" src="../../_images/postgis_importsids.png" style="width: 346.5px; height: 400.5px;" />
+</a>
 <p>座標参照系セレクタのデフォルト値を(WGS 84 EPSG:4326)にして、 <code class="docutils literal notranslate"><span class="pre">OK</span></code> を押します。シェープファイルは、エラーなしでPostGISにインポートする必要があります。DB Manager を閉じて、メインの QGIS ウィンドウに戻ります。</p>
 <p>次に、 'PostGISマップを追加' オプションを使用して、SIDSデータをレイヤにロードします。レイヤの再配置と若干の色付けを行うことで、North Carolinaの乳幼児突然死症候群の発生数 (sid74またはsid79フィールド)の階級区分図を作成できるようになります。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_sidsmap.png"><img alt="SIDSデータのマッピング" class="align-center" src="../../_images/postgis_sidsmap.png" style="width: 1036.5px; height: 607.5px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_sidsmap.png"><img alt="SIDSデータのマッピング" class="align-center" src="../../_images/postgis_sidsmap.png" style="width: 1036.5px; height: 607.5px;" />
+</a>
 <div class="admonition warning">
 <p class="admonition-title">警告</p>
 <p>利用中のOSGeoLiveのバージョン(ISO または VMDK)によっては、同じクライアントが利用できない場合があります。<code class="docutils literal notranslate"><span class="pre">pgAdmin</span></code> はPostgreSQLの公式クライアントですが、技術的な理由でISOでは利用できないため、VMDK版でのみ利用可能です。ISO版には <code class="docutils literal notranslate"><span class="pre">phpPgAdmin</span></code> クライアントがあり、同じコア機能を提供します。</p>
 </div>
 </section>
 <section id="get-to-know-phppgadmin-iso-vmdk">
-<h2><a class="toc-backref" href="#id8">phpPgAdminを知る (ISO &amp; VMDK)</a><a class="headerlink" href="#get-to-know-phppgadmin-iso-vmdk" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">phpPgAdminを知る (ISO &amp; VMDK)</a><a class="headerlink" href="#get-to-know-phppgadmin-iso-vmdk" title="Link to this heading">¶</a></h2>
 <p>どちらのバージョンでも、グラフィカルなデータベースクライアントphpPgAdminを使用することができます。</p>
 <p>phpPgAdminでは、SQLを使用してデータテーブルを操作することができます。OSGeoLiveのデスクトップにあるDatabasesフォルダからphpPgAdminを起動することができます。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_phppgadmin_main_window.png"><img alt="phpPgAdminメイン" class="align-center" src="../../_images/postgis_phppgadmin_main_window.png" style="width: 396.0px; height: 227.0px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_phppgadmin_main_window.png"><img alt="phpPgAdminメイン" class="align-center" src="../../_images/postgis_phppgadmin_main_window.png" style="width: 396.0px; height: 227.0px;" />
+</a>
 <p>ここでは、PostgreSQLサーバへの新しい接続を作成するか、既存のサーバに接続するかを選択できます。<code class="docutils literal notranslate"><span class="pre">PostgreSQL</span></code> サーバーの赤い &quot;X&quot; は、まだ接続されていないことを意味します。クリックしてユーザ名 <code class="docutils literal notranslate"><span class="pre">user</span></code> とマスタパスワード <code class="docutils literal notranslate"><span class="pre">user</span></code> を入力します。</p>
 <p>接続が確立されると、システムにすでに存在するデータベースの一覧が表示されます。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_phppgadminscreen0.png"><img alt="phpPgAdmin" class="align-center" src="../../_images/postgis_phppgadminscreen0.png" style="width: 666.75px; height: 353.25px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_phppgadminscreen0.png"><img alt="phpPgAdmin" class="align-center" src="../../_images/postgis_phppgadminscreen0.png" style="width: 666.75px; height: 353.25px;" />
+</a>
 <p>この時点では、システム上の既存のデータベースしか表示できません。データベース名の左にあるプラス記号をクリックすると、接続することができます。データベース <code class="docutils literal notranslate"><span class="pre">natural_earth2</span></code> に対して実行してみましょう。</p>
 <p>このデータベースには <code class="docutils literal notranslate"><span class="pre">public</span></code> という名前のスキーマが一つだけ存在することが分かります。<code class="docutils literal notranslate"><span class="pre">Tables</span></code> の左側にあるプラスをクリックして展開すると、このスキーマに含まれるすべてのテーブルを見ることができます。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_phppgadminscreen1.png"><img alt="phpPgAdmin" class="align-center" src="../../_images/postgis_phppgadminscreen1.png" style="width: 848.25px; height: 538.5px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_phppgadminscreen1.png"><img alt="phpPgAdmin" class="align-center" src="../../_images/postgis_phppgadminscreen1.png" style="width: 848.25px; height: 538.5px;" />
+</a>
 </section>
 <section id="executing-a-sql-query-from-phppgadmin-iso-vmdk">
-<h2><a class="toc-backref" href="#id9">phpPgAdminからのSQLクエリの実行 (ISO &amp; VMDK)</a><a class="headerlink" href="#executing-a-sql-query-from-phppgadmin-iso-vmdk" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">phpPgAdminからのSQLクエリの実行 (ISO &amp; VMDK)</a><a class="headerlink" href="#executing-a-sql-query-from-phppgadmin-iso-vmdk" title="Link to this heading">¶</a></h2>
 <p>phpPgAdminは、リレーショナルデータベースへのクエリを実行する機能を提供します。</p>
 <p>データベースにクエリを実行するには、 <code class="docutils literal notranslate"><span class="pre">natural_earth2</span></code> データベースをクリックして戻り、メインツールバーの <code class="docutils literal notranslate"><span class="pre">SQL</span></code> ボタン (左側のデータベースシンボルのあるボタン) を押します。</p>
 <p>各都市の1974年の乳幼児突然死症候群の発生率を求めます。さらに、計算されたレートに基づいて結果を並べ替えます。そのためには、次のクエリを実行する必要があります(SQLウィンドウのテキストエディタで送信)。</p>
@@ -348,24 +358,28 @@
 </pre></div>
 </div>
 <p>その後、実行ボタンを押します。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_phppgadminscreen2.png"><img alt="phpPgAdmin" class="align-center" src="../../_images/postgis_phppgadminscreen2.png" style="width: 634.5px; height: 536.25px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_phppgadminscreen2.png"><img alt="phpPgAdmin" class="align-center" src="../../_images/postgis_phppgadminscreen2.png" style="width: 634.5px; height: 536.25px;" />
+</a>
 </section>
 <section id="get-to-know-pgadmin-vmdk-only">
-<h2><a class="toc-backref" href="#id10">pgAdminを知る (VMDKのみ)</a><a class="headerlink" href="#get-to-know-pgadmin-vmdk-only" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">pgAdminを知る (VMDKのみ)</a><a class="headerlink" href="#get-to-know-pgadmin-vmdk-only" title="Link to this heading">¶</a></h2>
 <p>「データベース」メニューからグラフィカルデータベースクライアント <code class="docutils literal notranslate"><span class="pre">pgAdmin</span></code> を使って、非空間的にデータベースのクエリと変更を行うことができます。これはPostgreSQLの公式クライアントです。</p>
 <p>pgAdminでは、SQLを使用してデータテーブルを操作できます。pgAdminは、OSGeoLiveのデスクトップにあるDatabasesフォルダから検索して起動できます。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_pgadmin_main_window.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_pgadmin_main_window.png" style="width: 574.5px; height: 319.5px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_pgadmin_main_window.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_pgadmin_main_window.png" style="width: 574.5px; height: 319.5px;" />
+</a>
 <p>マスターパスワードは <code class="docutils literal notranslate"><span class="pre">user</span></code> です。</p>
 <p>ここでは、PostgreSQLサーバへの新しい接続を作成するか、既存のサーバに接続するかを選択できます。この場合、あらかじめ定義された <code class="docutils literal notranslate"><span class="pre">localhost</span></code> サーバに接続します。</p>
 <p>接続が確立されると、システムにすでに存在するデータベースの一覧が表示されます。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_adminscreen0.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_adminscreen0.png" style="width: 871.5px; height: 639.0px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_adminscreen0.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_adminscreen0.png" style="width: 871.5px; height: 639.0px;" />
+</a>
 <p>ほとんどのデータベースのイメージ上の赤い &quot;X&quot; は、まだどのデータベースにも接続していないことを示しています(あなたはデフォルトの <code class="docutils literal notranslate"><span class="pre">postgres</span></code> データベースにのみ接続しています)。この時点では、システム上の既存のデータベースしか表示できません。データベースの名前をダブルクリックすることで接続できます。データベース <code class="docutils literal notranslate"><span class="pre">natural_earth2</span></code> に対して実行してみましょう。</p>
 <p>赤いXが消え、左側に &quot;&gt;&quot; が表示されています。これを押すとツリーが表示され、データベースの内容が表示されます。</p>
 <p><code class="docutils literal notranslate"><span class="pre">schemas</span></code> サブツリーに移動して展開します。その後、<code class="docutils literal notranslate"><span class="pre">public</span></code> スキーマを展開します。 <code class="docutils literal notranslate"><span class="pre">Tables</span></code> を移動して展開すると、このスキーマに含まれるすべてのテーブルを表示できます。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_adminscreen1.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_adminscreen1.png" style="width: 711.0px; height: 629.25px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_adminscreen1.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_adminscreen1.png" style="width: 711.0px; height: 629.25px;" />
+</a>
 </section>
 <section id="executing-a-sql-query-from-pgadmin-vmdk-only">
-<h2><a class="toc-backref" href="#id11">pgAdminからのSQLクエリの実行 (VMDKのみ)</a><a class="headerlink" href="#executing-a-sql-query-from-pgadmin-vmdk-only" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">pgAdminからのSQLクエリの実行 (VMDKのみ)</a><a class="headerlink" href="#executing-a-sql-query-from-pgadmin-vmdk-only" title="Link to this heading">¶</a></h2>
 <p>pgAdminは、リレーショナルデータベースに対してクエリを実行する機能を提供します。</p>
 <p>データベースに対してクエリを実行するには、メインツールバーの <code class="docutils literal notranslate"><span class="pre">Query</span> <span class="pre">Tool</span></code> ボタン(左側にデータベースシンボルがある)を押す必要があります。</p>
 <p>各都市の1974年の乳幼児突然死症候群の発生率を求めます。さらに、計算されたレートに基づいて結果を並べ替えます。そのためには、次のクエリを実行する必要があります(SQLウィンドウのテキストエディタで送信)。</p>
@@ -373,10 +387,11 @@
 </pre></div>
 </div>
 <p>その後、右向きの矢印(実行)ボタンを押す必要があります。</p>
-<a class="reference internal image-reference" href="../../_images/postgis_adminscreen2.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_adminscreen2.png" style="width: 870.75px; height: 636.75px;" /></a>
+<a class="reference internal image-reference" href="../../_images/postgis_adminscreen2.png"><img alt="pgAdmin" class="align-center" src="../../_images/postgis_adminscreen2.png" style="width: 870.75px; height: 636.75px;" />
+</a>
 </section>
 <section id="get-to-know-foreign-data-wrappers-fdw">
-<h2><a class="toc-backref" href="#id12">外部データラッパー(FDW)について知る</a><a class="headerlink" href="#get-to-know-foreign-data-wrappers-fdw" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">外部データラッパー(FDW)について知る</a><a class="headerlink" href="#get-to-know-foreign-data-wrappers-fdw" title="Link to this heading">¶</a></h2>
 <p>データベースから、他のPostgreSQLデータベースからテーブルなどのリモートオブジェクトにアクセスしたり、Oracle、MySQL、MS SQL、CouchDBなどのリモートデータベースに接続したりできます。ODBC経由で接続したり、CSVや地理空間データに接続したり、Twitterに接続することもできます。</p>
 <p>異なるFDWの一覧は次の場所にあります。</p>
 <blockquote>
@@ -391,13 +406,13 @@
 <p>接続するデータソースの場所を通知する外部サーバーを作成</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">SERVER</span> <span class="n">fdw_pg_server_osm_local</span>
  <span class="n">FOREIGN</span> <span class="n">DATA</span> <span class="n">WRAPPER</span> <span class="n">postgres_fdw</span>
- <span class="n">OPTIONS</span> <span class="p">(</span><span class="n">host</span> <span class="s1">&#39;127.0.0.1&#39;</span><span class="p">,</span> <span class="n">port</span> <span class="s1">&#39;5432&#39;</span><span class="p">,</span> <span class="n">dbname</span> <span class="s1">&#39;osm_local&#39;</span><span class="p">);</span>
+ <span class="n">OPTIONS</span> <span class="p">(</span><span class="n">host</span> <span class="s1">'127.0.0.1'</span><span class="p">,</span> <span class="n">port</span> <span class="s1">'5432'</span><span class="p">,</span> <span class="n">dbname</span> <span class="s1">'osm_local'</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>外部サーバに接続するときに使用するユーザを定義</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">USER</span> <span class="n">MAPPING</span> <span class="n">FOR</span> <span class="n">user</span>
       <span class="n">SERVER</span> <span class="n">fdw_pg_server_osm_local</span>
-      <span class="n">OPTIONS</span> <span class="p">(</span><span class="n">user</span> <span class="s1">&#39;user&#39;</span><span class="p">,</span> <span class="n">password</span> <span class="s1">&#39;user&#39;</span><span class="p">);</span>
+      <span class="n">OPTIONS</span> <span class="p">(</span><span class="n">user</span> <span class="s1">'user'</span><span class="p">,</span> <span class="n">password</span> <span class="s1">'user'</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>これで、外部テーブルを作成できます。</p>
@@ -413,7 +428,7 @@
 </div>
 </section>
 <section id="connect-to-a-remote-ogr-data-source-via-ogr-fdw">
-<h2><a class="toc-backref" href="#id13">ogr_fdw経由でリモートOGRデータソースに接続</a><a class="headerlink" href="#connect-to-a-remote-ogr-data-source-via-ogr-fdw" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">ogr_fdw経由でリモートOGRデータソースに接続</a><a class="headerlink" href="#connect-to-a-remote-ogr-data-source-via-ogr-fdw" title="Link to this heading">¶</a></h2>
 <p>拡張 <code class="docutils literal notranslate"><span class="pre">ogr_fdw</span></code> は、KML、GeoPackage、WFS、GeoJSON、GPX、GMLなどのいくつかの地理データフォーマットの接続を可能にします。</p>
 <p><code class="docutils literal notranslate"><span class="pre">ogr_fdw</span></code> の詳細:</p>
 <ul class="simple">
@@ -433,15 +448,15 @@
 </div>
 <p>結果は次のようになります:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Supported</span> <span class="n">Formats</span><span class="p">:</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;OGR_GRASS&quot;</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;PCIDSK&quot;</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;netCDF&quot;</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;JP2OpenJPEG&quot;</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;PDF&quot;</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;MBTiles&quot;</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;EEDA&quot;</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;ESRI Shapefile&quot;</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
- <span class="o">-&gt;</span> <span class="s2">&quot;MapInfo File&quot;</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"OGR_GRASS"</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"PCIDSK"</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"netCDF"</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"JP2OpenJPEG"</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"PDF"</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"MBTiles"</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"EEDA"</span> <span class="p">(</span><span class="n">readonly</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"ESRI Shapefile"</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
+ <span class="o">-&gt;</span> <span class="s2">"MapInfo File"</span> <span class="p">(</span><span class="n">read</span><span class="o">/</span><span class="n">write</span><span class="p">)</span>
  <span class="o">....</span> <span class="n">many</span> <span class="n">more</span>
 </pre></div>
 </div>
@@ -456,7 +471,7 @@
 <p class="rubric">接続するWFSを参照する外部サーバーを作成する</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">CREATE</span> <span class="n">SERVER</span> <span class="n">fdw_ogr_server_wfs</span>
 <span class="n">FOREIGN</span> <span class="n">DATA</span> <span class="n">WRAPPER</span> <span class="n">ogr_fdw</span>
-<span class="n">OPTIONS</span> <span class="p">(</span> <span class="n">datasource</span> <span class="s1">&#39;WFS:http://localhost:8082/geoserver/ows&#39;</span><span class="p">,</span> <span class="nb">format</span> <span class="s1">&#39;WFS&#39;</span> <span class="p">);</span>
+<span class="n">OPTIONS</span> <span class="p">(</span> <span class="n">datasource</span> <span class="s1">'WFS:http://localhost:8082/geoserver/ows'</span><span class="p">,</span> <span class="nb">format</span> <span class="s1">'WFS'</span> <span class="p">);</span>
 </pre></div>
 </div>
 <p class="rubric">1つのコマンドで、すべてのWFS地物_タイプを外部テーブルとしてインポートします。</p>
@@ -467,12 +482,12 @@
 </pre></div>
 </div>
 <p class="rubric">外部データテーブルを確認 <code class="docutils literal notranslate"><span class="pre">topp_states</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">topp_states</span> <span class="n">WHERE</span> <span class="n">state_name</span> <span class="o">=</span> <span class="s1">&#39;Minnesota&#39;</span><span class="p">;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span> <span class="n">FROM</span> <span class="n">topp_states</span> <span class="n">WHERE</span> <span class="n">state_name</span> <span class="o">=</span> <span class="s1">'Minnesota'</span><span class="p">;</span>
 </pre></div>
 </div>
 </section>
 <section id="things-to-try">
-<h2><a class="toc-backref" href="#id14">試してみること</a><a class="headerlink" href="#things-to-try" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id14" role="doc-backlink">試してみること</a><a class="headerlink" href="#things-to-try" title="Link to this heading">¶</a></h2>
 <p>次に、試すべき追加の課題をいくつか示します。</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">st_buffer(geom)</span></code>, <code class="docutils literal notranslate"><span class="pre">st_transform(geom,25831)</span></code>, <code class="docutils literal notranslate"><span class="pre">st_x(geom)</span></code> - のようないくつかの空間関数を試してください。完全なドキュメントは <a class="reference external" href="http://postgis.net/documentation/">http://postgis.net/documentation/</a></p></li>
@@ -483,7 +498,7 @@
 </ul>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id15">次のステップは何?</a><a class="headerlink" href="#what-next" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">次のステップは何?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <p>これは、PostGISを使用するための最初のステップです。他にも多くの機能を試すことができます。</p>
 <ul class="simple">
 <li><p>PostGISプロジェクトホーム - <a class="reference external" href="http://postgis.net">http://postgis.net</a></p></li>
@@ -503,7 +518,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="sv">
+<html lang="sv" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>GDAL/OGR &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>GDAL/OGR &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=f17309c7"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=55d7b627"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,19 +59,22 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://gdal.org/"><img alt="../../_images/logo_gdal.png" class="align-right" src="../../_images/logo_gdal.png" /></a>
-<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" /></a>
+  <a class="reference external image-reference" href="https://gdal.org/"><img alt="../../_images/logo_gdal.png" class="align-right" src="../../_images/logo_gdal.png" />
+</a>
+<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" />
+</a>
 <section id="gdal-ogr">
-<h1>GDAL/OGR<a class="headerlink" href="#gdal-ogr" title="Permalink till denna rubrik">¶</a></h1>
+<h1>GDAL/OGR<a class="headerlink" href="#gdal-ogr" title="Link to this heading">¶</a></h1>
 <section id="about">
-<h2>Om<a class="headerlink" href="#about" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Om<a class="headerlink" href="#about" title="Link to this heading">¶</a></h2>
 <p>Geospatial Data Abstraction Library (GDAL/OGR) tillhandahåller kommandoradsverktyg för att översätta och bearbeta ett brett spektrum av raster- och vektorformat för geospatiala data.</p>
 <p>Verktygen är baserade på ett plattformsoberoende C++-bibliotek som är tillgängligt via många olika programmeringsspråk. Som ett bibliotek presenterar det en enda abstrakt datamodell för den anropande applikationen för alla format som stöds.</p>
 <p>GDAL/OGR är det mest använda biblioteket för åtkomst till geospatiala data. Det utgör den primära datatillgångsmotorn för många applikationer, inklusive MapServer, GRASS, QGIS och OpenEV. Det används också av paket som OSSIM, Cadcorp SIS, FME, Google Earth, VTP, Thuban, ILWIS, MapGuide och ArcGIS.</p>
-<a class="reference internal image-reference" href="../../_images/gdal_screenshot.png"><img alt="gdal skärmdump" class="align-right" src="../../_images/gdal_screenshot.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../../_images/gdal_screenshot.png"><img alt="gdal skärmdump" class="align-right" src="../../_images/gdal_screenshot.png" style="width: 500px;" />
+</a>
 </section>
 <section id="core-features">
-<h2>Kärnfunktioner<a class="headerlink" href="#core-features" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Kärnfunktioner<a class="headerlink" href="#core-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Kommandoradsverktyg för dataöversättning, bildförvrängning, underindelning och många andra vanliga uppgifter</p></li>
 <li><p>Mycket effektiv åtkomst till rasterdata, med utnyttjande av tiling och översikter</p></li>
@@ -83,7 +84,7 @@
 </ul>
 </section>
 <section id="popular-supported-formats">
-<h2>Populära format som stöds<a class="headerlink" href="#popular-supported-formats" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Populära format som stöds<a class="headerlink" href="#popular-supported-formats" title="Link to this heading">¶</a></h2>
 <p>GDAL stöder över 140 rasterformat och OGR över 80 vektorformat.</p>
 <p>Dessa inkluderar:</p>
 <ul class="simple">
@@ -92,11 +93,11 @@
 </ul>
 </section>
 <section id="implemented-standards">
-<h2>Implementerade standarder<a class="headerlink" href="#implemented-standards" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Implementerade standarder<a class="headerlink" href="#implemented-standards" title="Link to this heading">¶</a></h2>
 <p>OGR:s vektordatamodell är förenlig med OGC:s specifikation för enkla funktioner.</p>
 </section>
 <section id="details">
-<h2>Detaljer<a class="headerlink" href="#details" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Detaljer<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
 <p><strong>Webbplats:</strong> <a class="reference external" href="https://gdal.org/">https://gdal.org/</a></p>
 <p><strong>License:</strong> <a class="reference external" href="https://gdal.org/en/latest/license.html">X/MIT style Open Source license</a></p>
 <p><strong>Programvaruversion:</strong> 3.11.4</p>
@@ -105,7 +106,7 @@
 <p><strong>Support:</strong> <a class="reference external" href="https://lists.osgeo.org/mailman/listinfo/gdal-dev">https://lists.osgeo.org/mailman/listinfo/gdal-dev</a>, <a class="reference external" href="https://www.osgeo.org/service-providers/">https://www.osgeo.org/service-providers/</a></p>
 </section>
 <section id="quickstart">
-<h2>Snabbstart<a class="headerlink" href="#quickstart" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Snabbstart<a class="headerlink" href="#quickstart" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../quickstart/gdal_quickstart.html"><span class="doc">Snabbstartsdokumentation</span></a></p></li>
 </ul>
@@ -123,7 +124,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

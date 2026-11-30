@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="ja">
+<html lang="ja" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>SAGA クイックスタート &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>SAGA クイックスタート &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=8beb5425"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
     <link rel="copyright" title="著作権" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,11 +59,12 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://saga-gis.sourceforge.io/en/index.html"><img alt="../../_images/logo_saga.png" class="align-right" src="../../_images/logo_saga.png" /></a>
+  <a class="reference external image-reference" href="https://saga-gis.sourceforge.io/en/index.html"><img alt="../../_images/logo_saga.png" class="align-right" src="../../_images/logo_saga.png" />
+</a>
 <section id="saga-quickstart">
-<h1>SAGA クイックスタート<a class="headerlink" href="#saga-quickstart" title="このヘッドラインへのパーマリンク">¶</a></h1>
+<h1>SAGA クイックスタート<a class="headerlink" href="#saga-quickstart" title="Link to this heading">¶</a></h1>
 <p>SAGA (System for Automated Geoscientific Analyses) は,空間データの編集と解析に使用されるオープンソースの地理情報システム(GIS)である。これはベクトル(点,線,多角形),表,格子,画像データの解析のための多数のモジュールを含みます。このパッケージには、地球統計学、画像分類、投影、動的プロセスのシミュレーション(水文学、景観開発)、地形解析などのモジュールが含まれています。この機能には、GUI、コマンドライン、またはC++APIを使用してアクセスできます。</p>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">目次</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#running" id="id1">実行する</a></p></li>
@@ -85,9 +84,9 @@
 <li><p><a class="reference internal" href="#importing-exporting-data" id="id9">Importing/Exporting data</a></p></li>
 <li><p><a class="reference internal" href="#what-next" id="id10">次のステップは何?</a></p></li>
 </ul>
-</div>
+</nav>
 <section id="running">
-<h2><a class="toc-backref" href="#id1">実行する</a><a class="headerlink" href="#running" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">実行する</a><a class="headerlink" href="#running" title="Link to this heading">¶</a></h2>
 <p>To run SAGA GIS on the Live DVD, open the Desktop GIS group on the Desktop and
 click on the SAGA link.</p>
 <p>When opening SAGA for the first time, you are presented with 3 subwindows: the
@@ -101,11 +100,12 @@ Try closing one of the windows to get more place for your map. You can show
 closed windows again in the <strong>Window</strong> menu.</p></li>
 </ol>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/saga_guioverview.png"><img alt="../../_images/saga_guioverview.png" src="../../_images/saga_guioverview.png" style="width: 523.2px; height: 422.40000000000003px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/saga_guioverview.png"><img alt="../../_images/saga_guioverview.png" src="../../_images/saga_guioverview.png" style="width: 523.2px; height: 422.40000000000003px;" />
+</a>
 </div></blockquote>
 </section>
 <section id="opening-data">
-<h2><a class="toc-backref" href="#id2">Opening data</a><a class="headerlink" href="#opening-data" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Opening data</a><a class="headerlink" href="#opening-data" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Open the SAGA GUI and load the grid
 <cite>/home/user/data/saga/DGM_30m_Mt.St.Helens_SRTM.grd</cite> via the <strong>File|Grid|Load</strong>
@@ -131,13 +131,13 @@ Type of the grid (here FLOAT), the Value Range, some statistical measures and
 the Memory Size.</p>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>You can also load data by dragging and dropping it on the application.
 Try this with one of the datasets in the <strong>/home/user/data/gdal_natural_earth/</strong> folder.</p>
 </div>
 </section>
 <section id="displaying-data">
-<h2><a class="toc-backref" href="#id3">Displaying data</a><a class="headerlink" href="#displaying-data" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Displaying data</a><a class="headerlink" href="#displaying-data" title="Link to this heading">¶</a></h2>
 <p>To display the dataset in a map view:</p>
 <ol class="arabic simple">
 <li><p>Double click on the dataset in the Data tab of the Workspace window. A new Map window
@@ -161,12 +161,12 @@ e.g. to Full Extent.</p>
 </div>
 <img alt="../../_images/saga_fullextent.png" src="../../_images/saga_fullextent.png" />
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>Saga zooms very fast, if you are lost while browsing your data, click the 'Zoom to
 Full Extent' button in the toolbar</p>
 </div>
 <section id="creating-a-shaded-relief-map-view">
-<h3><a class="toc-backref" href="#id4">Creating a shaded relief map view</a><a class="headerlink" href="#creating-a-shaded-relief-map-view" title="このヘッドラインへのパーマリンク">¶</a></h3>
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Creating a shaded relief map view</a><a class="headerlink" href="#creating-a-shaded-relief-map-view" title="Link to this heading">¶</a></h3>
 <p>We will enhance the map display by calculating a shaded relief map.</p>
 <ol class="arabic simple">
 <li><p>Switch to the Tools tab of the Manager window and click on the triangle left to the
@@ -193,7 +193,8 @@ menu.</p></li>
 the elevation dataset in the dialog popping up (Add layer to selected map).
 This will place the hillshade on top of the elevation dataset.</p></li>
 </ol>
-<a class="reference internal image-reference" href="../../_images/saga_add_layer.png"><img alt="../../_images/saga_add_layer.png" src="../../_images/saga_add_layer.png" style="width: 226.4px; height: 151.20000000000002px;" /></a>
+<a class="reference internal image-reference" href="../../_images/saga_add_layer.png"><img alt="../../_images/saga_add_layer.png" src="../../_images/saga_add_layer.png" style="width: 226.4px; height: 151.20000000000002px;" />
+</a>
 <ol class="arabic simple">
 <li><p>Switch to the Maps tab of the Manager window. You will see on the Tree tab
 the entry of your map and the datasets the map is composed of. The drawing
@@ -211,10 +212,11 @@ button. Now you will see your elevation values shaded by relief.</p></li>
 in the Analytical Hillshading module (in case you do not change the output
 dataset parameter, the changes will be written to the grid already created, i.e.
 you will see the changes in the map view immediately).</p>
-<a class="reference internal image-reference" href="../../_images/saga_withhillshade.png"><img alt="../../_images/saga_withhillshade.png" src="../../_images/saga_withhillshade.png" style="width: 812.0px; height: 591.2px;" /></a>
+<a class="reference internal image-reference" href="../../_images/saga_withhillshade.png"><img alt="../../_images/saga_withhillshade.png" src="../../_images/saga_withhillshade.png" style="width: 812.0px; height: 591.2px;" />
+</a>
 </section>
 <section id="d-visualization">
-<h3><a class="toc-backref" href="#id5">3D visualization</a><a class="headerlink" href="#d-visualization" title="このヘッドラインへのパーマリンク">¶</a></h3>
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">3D visualization</a><a class="headerlink" href="#d-visualization" title="Link to this heading">¶</a></h3>
 <p>In a next step, you might like to visualize your map in 3D.</p>
 <ol class="arabic simple">
 <li><p>Be sure your Map window is selected and press the Show 3D-View button in the
@@ -228,11 +230,12 @@ Also have a look at the tool bar of the 3D View: the buttons replicate the
 mouse operations and offer further functionality. To close the 3D view select
 the Close option from the Window menu.</p></li>
 </ol>
-<a class="reference internal image-reference" href="../../_images/saga_3d.png"><img alt="../../_images/saga_3d.png" src="../../_images/saga_3d.png" style="width: 1019.2px; height: 744.0px;" /></a>
+<a class="reference internal image-reference" href="../../_images/saga_3d.png"><img alt="../../_images/saga_3d.png" src="../../_images/saga_3d.png" style="width: 1019.2px; height: 744.0px;" />
+</a>
 </section>
 </section>
 <section id="creating-contour-lines">
-<h2><a class="toc-backref" href="#id6">Creating contour lines</a><a class="headerlink" href="#creating-contour-lines" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Creating contour lines</a><a class="headerlink" href="#creating-contour-lines" title="Link to this heading">¶</a></h2>
 <p>As a short introduction to SAGA vector capabilities, we will now generate
 Contour Lines from the digital elevation model.</p>
 <ol class="arabic simple">
@@ -254,14 +257,15 @@ this graduated color to the elevation. Press apply, and you are presented with
 coloured contour lines.</p></li>
 </ol>
 <section id="check-your-history">
-<h3><a class="toc-backref" href="#id7">Check your history</a><a class="headerlink" href="#check-your-history" title="このヘッドラインへのパーマリンク">¶</a></h3>
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Check your history</a><a class="headerlink" href="#check-your-history" title="Link to this heading">¶</a></h3>
 <p>If you select a dataset (eg your contour lines) in the data tab of the manager
 window, you can switch the object properties tab to 'history' to review which
 module and which options were used to create the dataset. This information is
 also kept when you save your files (in .mshp and .mgrd files).</p>
-<a class="reference internal image-reference" href="../../_images/saga_contour_history.png"><img alt="../../_images/saga_contour_history.png" src="../../_images/saga_contour_history.png" style="width: 817.6px; height: 596.8000000000001px;" /></a>
+<a class="reference internal image-reference" href="../../_images/saga_contour_history.png"><img alt="../../_images/saga_contour_history.png" src="../../_images/saga_contour_history.png" style="width: 817.6px; height: 596.8000000000001px;" />
+</a>
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>You can create a tool chain from your history - which allows you to
 run a chain of modules again with fixed options. A tutorial can be found at
 <a class="reference external" href="https://rohanfisher.wordpress.com/saga-tool-chains/">https://rohanfisher.wordpress.com/saga-tool-chains/</a></p>
@@ -269,7 +273,7 @@ run a chain of modules again with fixed options. A tutorial can be found at
 </section>
 </section>
 <section id="saving-data">
-<h2><a class="toc-backref" href="#id8">Saving data</a><a class="headerlink" href="#saving-data" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Saving data</a><a class="headerlink" href="#saving-data" title="Link to this heading">¶</a></h2>
 <p>To save the work you have created you should open the data tab in the
 workspace, and right click on the file you want to save. SAGA will save grid
 files to its own native format (*.sgrd) and shapefiles to the standard ESRI
@@ -278,7 +282,7 @@ shapefile format (*.shp). It is also possible to save the project, by choosing
 settings, as well as offering to save the data files.</p>
 </section>
 <section id="importing-exporting-data">
-<h2><a class="toc-backref" href="#id9">Importing/Exporting data</a><a class="headerlink" href="#importing-exporting-data" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Importing/Exporting data</a><a class="headerlink" href="#importing-exporting-data" title="Link to this heading">¶</a></h2>
 <p>Under the hood SAGA can also use the GDAL library for opening different raster
 and vector formats. The easiest way is to use <strong>File|Grid|Open</strong> for raster
 data and <strong>File|Shapes|Open</strong> for vector data. For rasters among others geotiff
@@ -286,7 +290,7 @@ is supported. Note that you can also just drag and drop files on SAGA.
 More advanced options and modules are present under
 <strong>Geoprocessing|File|Grid</strong>.</p>
 <div class="admonition tip">
-<p class="admonition-title">ちなみに</p>
+<p class="admonition-title">Tip</p>
 <p>SAGA GIS grid format is supported by GDAL since version 1.7.0. Grid
 Files saved by SAGA can be opened by many other programs using GDAL. However,
 you must open the '*.sdat' file and not the '*.sgrd' file.</p>
@@ -312,7 +316,7 @@ Range to minimum maximum'.</p>
 explore some of the other modules of SAGA!</p>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id10">次のステップは何?</a><a class="headerlink" href="#what-next" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">次のステップは何?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <p>More documentation can be found on the SAGA website:</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://saga-gis.sourceforge.io/en/index.html">https://saga-gis.sourceforge.io/en/index.html</a></p></li>
@@ -332,7 +336,7 @@ explore some of the other modules of SAGA!</p>
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

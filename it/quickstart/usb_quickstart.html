@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="it">
+<html lang="it" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Creare un OSGeoLive dispositivo USB avviabile &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>Creare un OSGeoLive dispositivo USB avviabile &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=d1116f5b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=45930005"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Indice" href="../genindex.html" />
     <link rel="search" title="Cerca" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -62,18 +60,18 @@
           <div class="body" role="main">
             
   <section id="creating-an-osgeolive-bootable-usb-flash-drive">
-<h1>Creare un OSGeoLive dispositivo USB avviabile<a class="headerlink" href="#creating-an-osgeolive-bootable-usb-flash-drive" title="Link a questa intestazione">¶</a></h1>
+<h1>Creare un OSGeoLive dispositivo USB avviabile<a class="headerlink" href="#creating-an-osgeolive-bootable-usb-flash-drive" title="Link to this heading">¶</a></h1>
 <p>Questa guida rapida descrive il metodo migliore per creare un dispositivo OSGeoLive USB avviabile. Avviare da una dispositivo flash è più veloce di un DVD, e il dispositivo USB può essere configurato per immagazzinare dati tra le sessioni (denominato persistente).</p>
 <p>Sono stati trovati una serie di stranezze e trucchi al fine di creare con successo un dispositivo USB. È stato documentato quello che si conosce, ma ci sono più trucchi e problemi. Si controlli gli ultimi suggerimenti qui: <a class="reference external" href="https://wiki.osgeo.org/wiki/Live_GIS_Disc_Quick_Start_for_USB">https://wiki.osgeo.org/wiki/Live_GIS_Disc_Quick_Start_for_USB</a></p>
 <section id="requirements">
-<h2>Requisiti<a class="headerlink" href="#requirements" title="Link a questa intestazione">¶</a></h2>
+<h2>Requisiti<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Un dispositivo USB (Raccomandati 8+ GB)</p></li>
 <li><p>Un’immagine ISO di OSGeoLive (scaricata da: <a class="reference internal" href="../download.html"><span class="doc">OSGeoLive downloads</span></a>) o convertita da un DVD.</p></li>
 </ul>
 </section>
 <section id="creating-bootable-usb-drive-with-dd-under-linux">
-<h2>Creare un dispositivo USB avviabile con <code class="docutils literal notranslate"><span class="pre">dd</span></code> sotto Linux<a class="headerlink" href="#creating-bootable-usb-drive-with-dd-under-linux" title="Link a questa intestazione">¶</a></h2>
+<h2>Creare un dispositivo USB avviabile con <code class="docutils literal notranslate"><span class="pre">dd</span></code> sotto Linux<a class="headerlink" href="#creating-bootable-usb-drive-with-dd-under-linux" title="Link to this heading">¶</a></h2>
 <p>Le immagini ISO per OSGeoLive 10.5 e successive sono <em>isohybrid</em> (e per amd64, supportano anche l’avvio UEFI). Sotto Linux, queste immagini possono essere scritte direttamente nel block device per un dispositivo USB con lo strumento da linea di comando <code class="docutils literal notranslate"><span class="pre">dd</span></code>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo dd if=osgeolive-10.5-amd64.iso of=/dev/sdX bs=4M; sync</span>
 </pre></div>
@@ -90,7 +88,7 @@
 </div>
 </section>
 <section id="creating-bootable-usb-drive-with-ubuntu-startup-disk-creator">
-<h2>Creare un dispositivo USB avviabile con Ubuntu Startup Disk Creator<a class="headerlink" href="#creating-bootable-usb-drive-with-ubuntu-startup-disk-creator" title="Link a questa intestazione">¶</a></h2>
+<h2>Creare un dispositivo USB avviabile con Ubuntu Startup Disk Creator<a class="headerlink" href="#creating-bootable-usb-drive-with-ubuntu-startup-disk-creator" title="Link to this heading">¶</a></h2>
 <p>(Questo è il processo raccomandato per creare un USB. È disponibile per Ubuntu e le derivate di Ubuntu così come OSGeoLive.)</p>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
@@ -100,22 +98,25 @@
 <p>Avviare il computer in una recente distribuzione Ubuntu/Xbuntu. Puoi farlo eseguendo da un DVD di OSGeoLive, come spiegato in <a class="reference internal" href="osgeolive_quickstart.html"><span class="doc">Cominciare con OSGeoLive</span></a>.</p>
 <p>Inserisci la chiavetta USB nel computer.</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/usb_select.png"><img alt="../../_images/usb_select.png" src="../../_images/usb_select.png" style="width: 305.2px; height: 294.0px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/usb_select.png"><img alt="../../_images/usb_select.png" src="../../_images/usb_select.png" style="width: 305.2px; height: 294.0px;" />
+</a>
 </div></blockquote>
 <p>Seleziona <span class="menuselection">System Tools ‣ Startup Disk Creator</span>, o cerca <cite>Startup Disk Creator</cite> dal desktop di Unity.</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/usb_set_params.png"><img alt="../../_images/usb_set_params.png" src="../../_images/usb_set_params.png" style="width: 333.2px; height: 375.2px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/usb_set_params.png"><img alt="../../_images/usb_set_params.png" src="../../_images/usb_set_params.png" style="width: 333.2px; height: 375.2px;" />
+</a>
 </div></blockquote>
 <p>Seleziona l’immagine ISO di osgeolive o osgeolive-mini che hai scaricato in precedenza.</p>
 <p>Seleziona l’unità flash USB. Se hai dello spazio in più potresti regolare il cursore per creare uno spazio di archiviazione persistente sulla chiavetta USB (consigliato). Affinché questa opzione sia disponibile, avrai bisogno di una chiavetta USB da 8 o più GB.</p>
 <p>Seleziona <span class="guilabel">Make Startup Disk</span></p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/usb_installing.png"><img alt="../../_images/usb_installing.png" src="../../_images/usb_installing.png" style="width: 302.4px; height: 100.8px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/usb_installing.png"><img alt="../../_images/usb_installing.png" src="../../_images/usb_installing.png" style="width: 302.4px; height: 100.8px;" />
+</a>
 </div></blockquote>
 <p>Attendi circa 20 minuti per la creazione della chiavetta USB.</p>
 </section>
 <section id="booting-from-the-usb-drive">
-<h2>Avvio dal drive USB:<a class="headerlink" href="#booting-from-the-usb-drive" title="Link a questa intestazione">¶</a></h2>
+<h2>Avvio dal drive USB:<a class="headerlink" href="#booting-from-the-usb-drive" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Inizia con il computer spento.</p></li>
 <li><p>Inserisci il drive USB in una porta USB aperta.</p></li>
@@ -136,11 +137,11 @@
 </ol>
 </section>
 <section id="run">
-<h2>Eseguire:<a class="headerlink" href="#run" title="Link a questa intestazione">¶</a></h2>
+<h2>Eseguire:<a class="headerlink" href="#run" title="Link to this heading">¶</a></h2>
 <p>Eseguire secondo: <a class="reference internal" href="osgeolive_quickstart.html"><span class="doc">Cominciare con OSGeoLive</span></a></p>
 </section>
 <section id="see-also">
-<h2>Vedere anche:<a class="headerlink" href="#see-also" title="Link a questa intestazione">¶</a></h2>
+<h2>Vedere anche:<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference internal" href="osgeolive_quickstart.html"><span class="doc">Cominciare con OSGeoLive</span></a></p></li>
@@ -164,7 +165,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

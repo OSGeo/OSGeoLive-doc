@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="es">
+<html lang="es" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Guía de Inicio Rápido de Actinia &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>Guía de Inicio Rápido de Actinia &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=c5cd5f56"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=f85f4cfb"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Índice" href="../genindex.html" />
     <link rel="search" title="Búsqueda" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,16 +59,18 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://actinia.mundialis.de/"><img alt="../../_images/logo_actinia.png" class="align-right" src="../../_images/logo_actinia.png" /></a>
-<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_community.png" class="align-right" src="../../_images/OSGeo_community.png" /></a>
+  <a class="reference external image-reference" href="https://actinia.mundialis.de/"><img alt="../../_images/logo_actinia.png" class="align-right" src="../../_images/logo_actinia.png" />
+</a>
+<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_community.png" class="align-right" src="../../_images/OSGeo_community.png" />
+</a>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
 <p>Este proyecto solo se incluye en el disco de máquina virtual OSGeoLive (VMDK)</p>
 </div>
 <section id="actinia-quickstart">
-<h1>Guía de Inicio Rápido de Actinia<a class="headerlink" href="#actinia-quickstart" title="Enlazar permanentemente con este título">¶</a></h1>
+<h1>Guía de Inicio Rápido de Actinia<a class="headerlink" href="#actinia-quickstart" title="Link to this heading">¶</a></h1>
 <p>Actinia es una API REST de código abierto para el procesamiento escalable, distribuido y de alto rendimiento de datos geográficos que utiliza <a class="reference external" href="https://grass.osgeo.org/">GRASS GIS</a> para tareas computacionales. Actinia proporciona una API REST para procesar imágenes satelitales, series temporales de imágenes satelitales, datos ráster y vectoriales.</p>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">Contenidos</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#using-actinia-with-a-jupyter-notebook" id="id2">Uso de actinia con un cuaderno Jupyter</a></p></li>
@@ -99,7 +99,7 @@
 </li>
 <li><p><a class="reference internal" href="#what-next" id="id17">¿Qué sigue?</a></p></li>
 </ul>
-</div>
+</nav>
 <p>Actinia se puede utilizar de diferentes maneras:</p>
 <ul class="simple">
 <li><p><cite>curl</cite> o herramientas de línea de comando similares</p></li>
@@ -111,43 +111,43 @@
 </ul>
 <p>En este inicio rápido, hacemos uso de GRASS GIS para iniciar convenientemente comandos desde la sesión al servidor actinia (que a su vez usa GRASS GIS). La idea es desarrollar rápidamente un flujo de trabajo localmente en pequeños conjuntos de datos para luego ejecutarlo en el servidor.</p>
 <section id="using-actinia-with-a-jupyter-notebook">
-<h2><a class="toc-backref" href="#id2">Uso de actinia con un cuaderno Jupyter</a><a class="headerlink" href="#using-actinia-with-a-jupyter-notebook" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Uso de actinia con un cuaderno Jupyter</a><a class="headerlink" href="#using-actinia-with-a-jupyter-notebook" title="Link to this heading">¶</a></h2>
 <p>Numerosos cuadernos Jupyter para actinia están disponibles en <a class="reference external" href="https://github.com/actinia-org/actinia-jupyter">https://github.com/actinia-org/actinia-jupyter</a></p>
 </section>
 <section id="introduction-to-ace-actinia-command-execution">
-<h2><a class="toc-backref" href="#id3">Introducción a ace - ejecución del comando actinia</a><a class="headerlink" href="#introduction-to-ace-actinia-command-execution" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Introducción a ace - ejecución del comando actinia</a><a class="headerlink" href="#introduction-to-ace-actinia-command-execution" title="Link to this heading">¶</a></h2>
 <p>La herramienta <code class="docutils literal notranslate"><span class="pre">ace</span></code> (<a class="reference external" href="https://neteler.gitlab.io/actinia-introduction/#controlling-actinia-from-a-running-grass-gis-session">detalles</a>) permite la ejecución de un solo comando GRASS GIS o una lista de comandos GRASS GIS en un servicio REST actinia (<a class="reference external" href="https://actinia.mundialis.de/">https://actinia.mundialis.de/</a>). Además, proporciona gestión de trabajos, la capacidad de enumerar ubicaciones, conjuntos de mapas y capas de mapas a los que el usuario tiene acceso, así como la creación y eliminación de conjuntos de mapas.</p>
 <p>La herramienta “”ace”” debe ejecutarse en una sesión activa de GRASS GIS. Se instala con <code class="docutils literal notranslate"><span class="pre">g.extension</span> <span class="pre">extension=ace</span> <span class="pre">url=https://github.com/actinia-org/ace</span></code>.</p>
 <p>odos los comandos se ejecutarán por defecto en una base de datos <strong>efímera</strong> . Por lo tanto, la salida generada debe exportarse utilizando comandos GRASS aumentados.</p>
 <p>La opción <code class="docutils literal notranslate"><span class="pre">mapset=MAPSET_NAME</span></code> permite la ejecución de comandos en la base de datos de usuario persistente Se puede usar con la opción <code class="docutils literal notranslate"><span class="pre">location=LOCATION_NAME</span></code>.</p>
 </section>
 <section id="setup-your-environment">
-<h2><a class="toc-backref" href="#id4">Configurar su entorno</a><a class="headerlink" href="#setup-your-environment" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Configurar su entorno</a><a class="headerlink" href="#setup-your-environment" title="Link to this heading">¶</a></h2>
 <p>Asegúrese de ejecutar los siguientes comandos en una sesión de GRASS SIG .</p>
 <p>El usuario debe configurar las siguientes variables de entorno para especificar el servidor actinia y las credenciales:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># set credentials and REST server URL</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ACTINIA_USER</span><span class="o">=</span><span class="s1">&#39;demouser&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ACTINIA_PASSWORD</span><span class="o">=</span><span class="s1">&#39;gu3st!pa55w0rd&#39;</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ACTINIA_URL</span><span class="o">=</span><span class="s1">&#39;https://actinia.mundialis.de/latest&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ACTINIA_USER</span><span class="o">=</span><span class="s1">'demouser'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ACTINIA_PASSWORD</span><span class="o">=</span><span class="s1">'gu3st!pa55w0rd'</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ACTINIA_URL</span><span class="o">=</span><span class="s1">'https://actinia.mundialis.de/latest'</span>
 </pre></div>
 </div>
 </section>
 <section id="access-sample-data">
-<h2><a class="toc-backref" href="#id5">Acceder a datos de muestra</a><a class="headerlink" href="#access-sample-data" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Acceder a datos de muestra</a><a class="headerlink" href="#access-sample-data" title="Link to this heading">¶</a></h2>
 <p>Los conjuntos de datos seleccionados están disponibles para el usuario de demostración. Para enumerar las ubicaciones a las que tiene acceso, ejecute</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span>-l
-<span class="o">[</span><span class="s1">&#39;latlong_wgs84&#39;</span>,<span class="w"> </span><span class="s1">&#39;ECAD&#39;</span>,<span class="w"> </span><span class="s1">&#39;nc_spm_08&#39;</span><span class="o">]</span>
+<span class="o">[</span><span class="s1">'latlong_wgs84'</span>,<span class="w"> </span><span class="s1">'ECAD'</span>,<span class="w"> </span><span class="s1">'nc_spm_08'</span><span class="o">]</span>
 </pre></div>
 </div>
 <p>El siguiente comando enlista los conjuntos de mapas de la ubicación actual en la sesión activa de GRASS GIS (nc_spm_08):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># running ace in the &quot;nc_spm_08&quot; location</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># running ace in the "nc_spm_08" location</span>
 <span class="c1"># (the current location name is propagated to the server):</span>
-ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span>-m
-<span class="o">[</span><span class="s1">&#39;PERMANENT&#39;</span>,<span class="w"> </span><span class="s1">&#39;landsat&#39;</span>,<span class="w"> </span><span class="s1">&#39;modis_lst&#39;</span><span class="o">]</span>
+ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span>-m
+<span class="o">[</span><span class="s1">'PERMANENT'</span>,<span class="w"> </span><span class="s1">'landsat'</span>,<span class="w"> </span><span class="s1">'modis_lst'</span><span class="o">]</span>
 </pre></div>
 </div>
 <section id="access-data-from-external-sources">
-<h3><a class="toc-backref" href="#id6">Acceso a datos de fuentes externas</a><a class="headerlink" href="#access-data-from-external-sources" title="Enlazar permanentemente con este título">¶</a></h3>
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Acceso a datos de fuentes externas</a><a class="headerlink" href="#access-data-from-external-sources" title="Link to this heading">¶</a></h3>
 <p>Los comandos GRASS GIS se pueden aumentar con extensiones específicas de actinia. El operador <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> se puede especificar para un parámetro de entrada para importar un recurso ubicado en la web y para especificar la exportación de un parámetro de salida.</p>
 <p>Es importante destacar que el nombre de la ubicación local y el conjunto de mapas deben corresponder con el del servidor REST de actinia.</p>
 <p>Los conjuntos de datos disponibles actualmente son (organizados por proyecciones):</p>
@@ -186,25 +186,25 @@ source:
 </section>
 </section>
 <section id="inspect-the-rest-call-prior-to-submission">
-<h2><a class="toc-backref" href="#id7">Inspeccione la llamada REST antes del envío</a><a class="headerlink" href="#inspect-the-rest-call-prior-to-submission" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Inspeccione la llamada REST antes del envío</a><a class="headerlink" href="#inspect-the-rest-call-prior-to-submission" title="Link to this heading">¶</a></h2>
 <p>Para generar la solicitud JSON de cadena de proceso actinia, simplemente agregue la bandera <code class="docutils literal notranslate"><span class="pre">-d</span></code> (dry-run):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;r.slope.aspect elevation=elevation slope=myslope&quot;</span><span class="w"> </span>-d
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"r.slope.aspect elevation=elevation slope=myslope"</span><span class="w"> </span>-d
 </pre></div>
 </div>
 </section>
 <section id="display-a-map-map-rendering">
-<h2><a class="toc-backref" href="#id8">Mostrar un mapa - representación del mapa</a><a class="headerlink" href="#display-a-map-map-rendering" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Mostrar un mapa - representación del mapa</a><a class="headerlink" href="#display-a-map-map-rendering" title="Link to this heading">¶</a></h2>
 <p>Es muy fácil (y rápido) renderizar un mapa:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># check amount of pixels, just FYI</span>
-<span class="n">ace</span> <span class="n">location</span><span class="o">=</span><span class="s2">&quot;latlong_wgs84&quot;</span> <span class="n">grass_command</span><span class="o">=</span><span class="s2">&quot;r.info globcover@globcover&quot;</span>
+<span class="n">ace</span> <span class="n">location</span><span class="o">=</span><span class="s2">"latlong_wgs84"</span> <span class="n">grass_command</span><span class="o">=</span><span class="s2">"r.info globcover@globcover"</span>
 <span class="c1"># render the map ... 7 billion pixels</span>
-<span class="n">ace</span> <span class="n">location</span><span class="o">=</span><span class="s2">&quot;latlong_wgs84&quot;</span> <span class="n">render_raster</span><span class="o">=</span><span class="s2">&quot;globcover@globcover&quot;</span>
+<span class="n">ace</span> <span class="n">location</span><span class="o">=</span><span class="s2">"latlong_wgs84"</span> <span class="n">render_raster</span><span class="o">=</span><span class="s2">"globcover@globcover"</span>
 </pre></div>
 </div>
 <figure class="align-default" id="id1">
 <img alt="Mapa de ESA Globcover mostrado por actinia" src="../../_images/esa_globcover_rendered_by_ace.png" />
 <figcaption>
-<p><span class="caption-text">Mapa de ESA Globcover mostrado por actinia</span><a class="headerlink" href="#id1" title="Enlace permanente a esta imagen">¶</a></p>
+<p><span class="caption-text">Mapa de ESA Globcover mostrado por actinia</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>El procesamiento efímero es el enfoque de procesamiento predeterminado de actinia. Los comandos se ejecutan en un conjunto de mapas efímero que se eliminará después del procesamiento. Puede exportar la salida de los módulos GRASS GIS para almacenar el resultado computacional para su descarga y análisis posterior. Actualmente se admiten los siguientes formatos de exportación:</p>
@@ -215,9 +215,9 @@ source:
 </ul>
 </section>
 <section id="script-examples">
-<h2><a class="toc-backref" href="#id9">Ejemplos de script</a><a class="headerlink" href="#script-examples" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Ejemplos de script</a><a class="headerlink" href="#script-examples" title="Link to this heading">¶</a></h2>
 <section id="example-1-computing-slope-and-aspect-and-univariate-statistics-from-an-elevation-model">
-<h3><a class="toc-backref" href="#id10">Ejemplo 1: cálculo de pendiente y aspecto y estadísticas univariadas de un modelo de elevación</a><a class="headerlink" href="#example-1-computing-slope-and-aspect-and-univariate-statistics-from-an-elevation-model" title="Enlazar permanentemente con este título">¶</a></h3>
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Ejemplo 1: cálculo de pendiente y aspecto y estadísticas univariadas de un modelo de elevación</a><a class="headerlink" href="#example-1-computing-slope-and-aspect-and-univariate-statistics-from-an-elevation-model" title="Link to this heading">¶</a></h3>
 <p>Los siguientes comandos (que se almacenarán en un script y se ejecutarán con <code class="docutils literal notranslate"><span class="pre">ace</span></code>) importarán una capa ráster desde una fuente de Internet como mapa ráster <code class="docutils literal notranslate"><span class="pre">elev</span></code>, establece la región de cálculo en el mapa y calcula la pendiente. Se solicita información adicional sobre la capa ráster con <code class="docutils literal notranslate"><span class="pre">r.info</span></code>.</p>
 <p>Almacene el siguiente script como archivo de texto <code class="docutils literal notranslate"><span class="pre">ace_dtm_statistics.sh</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># grass ~/grassdata/nc_spm_08/user1/</span>
@@ -237,99 +237,99 @@ r.info<span class="w"> </span>slope_elev
 </div>
 <p>Los resultados (mensajes, estadísticas, archivos) se proporcionan como recursos REST.</p>
 <p>Para generar la solicitud JSON de cadena de proceso actinia, simplemente agregue la bandera <code class="docutils literal notranslate"><span class="pre">-d</span></code> (dry-run):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span>-d<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">&quot;/tmp/ace_dtm_statistics.sh&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span>-d<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">"/tmp/ace_dtm_statistics.sh"</span>
 </pre></div>
 </div>
 <p>La salida debería verse así:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;list&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;g.region&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;g.region_1804289383&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;flags&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pa&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g.region"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"g.region_1804289383"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pa"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;import_descr&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://storage.googleapis.com/graas-geodata/elev_ned_30m.tif&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raster&quot;</span>
+<span class="w">          </span><span class="nt">"import_descr"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://storage.googleapis.com/graas-geodata/elev_ned_30m.tif"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"raster"</span>
 <span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raster&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;elev&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"raster"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"elev"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.univar&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.univar_1804289383&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.univar"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.univar_1804289383"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;map&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;elev&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"map"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"elev"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;percentile&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;90&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentile"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"90"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;separator&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;pipe&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"separator"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pipe"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.info&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.info_1804289383&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.info"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.info_1804289383"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;map&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;elev&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"map"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"elev"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.slope.aspect&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.slope.aspect_1804289383&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.slope.aspect"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.slope.aspect_1804289383"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;elevation&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;elev&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"elevation"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"elev"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;format&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;degrees&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"format"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"degrees"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;precision&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;FCELL&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"precision"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FCELL"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;zscale&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zscale"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0"</span>
 <span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;min_slope&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.0&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"min_slope"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.0"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">],</span>
-<span class="w">      </span><span class="nt">&quot;outputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"outputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;export&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;COG&quot;</span><span class="p">,</span>
-<span class="w">            </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raster&quot;</span>
+<span class="w">          </span><span class="nt">"export"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"COG"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"raster"</span>
 <span class="w">          </span><span class="p">},</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;slope&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;slope_elev&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"slope"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"slope_elev"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">},</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;module&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.info&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;r.info_1804289383&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="nt">"module"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.info"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"r.info_1804289383"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">          </span><span class="nt">&quot;param&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;map&quot;</span><span class="p">,</span>
-<span class="w">          </span><span class="nt">&quot;value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;slope_elev&quot;</span>
+<span class="w">          </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"map"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"slope_elev"</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">      </span><span class="p">]</span>
 <span class="w">    </span><span class="p">}</span>
@@ -339,7 +339,7 @@ r.info<span class="w"> </span>slope_elev
 </div>
 </section>
 <section id="example-2-orthophoto-image-segmentation-with-export">
-<h3><a class="toc-backref" href="#id11">Ejemplo 2: Segmentación de imagen de ortofoto con exportación</a><a class="headerlink" href="#example-2-orthophoto-image-segmentation-with-export" title="Enlazar permanentemente con este título">¶</a></h3>
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Ejemplo 2: Segmentación de imagen de ortofoto con exportación</a><a class="headerlink" href="#example-2-orthophoto-image-segmentation-with-export" title="Link to this heading">¶</a></h3>
 <p>Almacene el siguiente script como archivo de texto <code class="docutils literal notranslate"><span class="pre">/tmp/ace_segmentation.sh</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># grass ~/grassdata/nc_spm_08/user1/</span>
 <span class="c1"># Import the web resource and set the region to the imported map</span>
@@ -361,53 +361,53 @@ r.to.vect<span class="w"> </span><span class="nv">input</span><span class="o">=<
 </pre></div>
 </div>
 <p>Ejecute el script guardado en un archivo de texto como</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">&quot;/tmp/ace_segmentation.sh&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">"/tmp/ace_segmentation.sh"</span>
 </pre></div>
 </div>
 <p>Los resultados (mensajes, estadísticas, archivos) se proporcionan como recursos REST.</p>
 </section>
 <section id="examples-for-persistent-processing">
-<h3><a class="toc-backref" href="#id12">Ejemplos de procesamiento persistente</a><a class="headerlink" href="#examples-for-persistent-processing" title="Enlazar permanentemente con este título">¶</a></h3>
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Ejemplos de procesamiento persistente</a><a class="headerlink" href="#examples-for-persistent-processing" title="Link to this heading">¶</a></h3>
 <p>Los comandos GRASS GIS se pueden ejecutar en una base de datos persistente específica del usuario. El usuario debe crear un conjunto de mapas en una ubicación existente. Se puede acceder a estos conjuntos de mapas a través de <code class="docutils literal notranslate"><span class="pre">ace</span></code>. Todos los resultados de procesamiento de los comandos ejecutados en este conjunto de mapas se almacenarán de forma persistente. Tenga en cuenta que el procesamiento se realizará en una base de datos efímera que se moverá al almacenamiento persistente usando el nombre correcto después del procesamiento.</p>
 <p>Para crear un nuevo conjunto de mapas en la ubicación <strong>nc_spm_08</strong> con el nombre <strong>test_mapset</strong>, se debe ejecutar el siguiente comando</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">create_mapset</span><span class="o">=</span><span class="s2">&quot;test_mapset&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">create_mapset</span><span class="o">=</span><span class="s2">"test_mapset"</span>
 </pre></div>
 </div>
 <p>Ejecute los comandos desde el script de estadísticas en el nuevo conjunto de mapas persistente</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">&quot;test_mapset&quot;</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">&quot;/path/to/ace_dtm_statistics.sh&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">"test_mapset"</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">"/path/to/ace_dtm_statistics.sh"</span>
 </pre></div>
 </div>
 <p>Mostrar todos los mapas ráster que se han creado con el script en test_mapset</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">&quot;test_mapset&quot;</span><span class="w"> </span><span class="nv">grass_commmand</span><span class="o">=</span><span class="s2">&quot;g.list type=raster mapset=test_mapset&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">"test_mapset"</span><span class="w"> </span><span class="nv">grass_commmand</span><span class="o">=</span><span class="s2">"g.list type=raster mapset=test_mapset"</span>
 </pre></div>
 </div>
 <p>Mostrar información sobre el mapa ráster elev y slope_elev</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">&quot;test_mapset&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;r.info elev@test_mapset&quot;</span>
-ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">&quot;test_mapset&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;r.info slope_elev@test_mapset&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">"test_mapset"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"r.info elev@test_mapset"</span>
+ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">mapset</span><span class="o">=</span><span class="s2">"test_mapset"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"r.info slope_elev@test_mapset"</span>
 </pre></div>
 </div>
 <p>Eliminar el test_mapset (siempre compruebe los nombres al eliminar)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">delete_mapset</span><span class="o">=</span><span class="s2">&quot;test_mapset&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">delete_mapset</span><span class="o">=</span><span class="s2">"test_mapset"</span>
 </pre></div>
 </div>
 <p>Si la sesión SIG GRASS activa tiene nombres de ubicación/conjunto de mapas idénticos, se puede utilizar un alias para evitar la opción persistente en cada llamada de comando único:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">acp</span><span class="o">=</span><span class="s2">&quot;ace --persistent `g.mapset -p`&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">alias</span><span class="w"> </span><span class="nv">acp</span><span class="o">=</span><span class="s2">"ace --persistent `g.mapset -p`"</span>
 </pre></div>
 </div>
 <p>Suponemos que en la sesión activa de GRASS GIS la ubicación actual es <strong>nc_spm_08</strong> y el conjunto de mapas actual es <strong>test_mapset</strong>. Luego, los comandos de arriba se pueden ejecutar de la siguiente manera:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">create_mapset</span><span class="o">=</span><span class="s2">&quot;test_mapset&quot;</span>
-acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">&quot;/path/to/ace_dtm_statistics.sh&quot;</span>
-acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;g.list type=raster mapset=test_mapset&quot;</span>
-acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;r.info elev@test_mapset&quot;</span>
-acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;nc_spm_08&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;r.info slope_elev@test_mapset&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">create_mapset</span><span class="o">=</span><span class="s2">"test_mapset"</span>
+acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">script</span><span class="o">=</span><span class="s2">"/path/to/ace_dtm_statistics.sh"</span>
+acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"g.list type=raster mapset=test_mapset"</span>
+acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"r.info elev@test_mapset"</span>
+acp<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"nc_spm_08"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"r.info slope_elev@test_mapset"</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="things-to-try">
-<h2><a class="toc-backref" href="#id13">Cosas para probar</a><a class="headerlink" href="#things-to-try" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id13" role="doc-backlink">Cosas para probar</a><a class="headerlink" href="#things-to-try" title="Link to this heading">¶</a></h2>
 <section id="install-on-osgeolive-vm-with-docker-compose">
-<h3><a class="toc-backref" href="#id14">Instalar en OSGeoLive VM con Docker Compose</a><a class="headerlink" href="#install-on-osgeolive-vm-with-docker-compose" title="Enlazar permanentemente con este título">¶</a></h3>
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Instalar en OSGeoLive VM con Docker Compose</a><a class="headerlink" href="#install-on-osgeolive-vm-with-docker-compose" title="Link to this heading">¶</a></h3>
 <p>Requisitos: docker y docker-compose (ya disponible en la versión OSGeoLive VM)</p>
 <p>Para crear e implementar actinia, ejecute</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/actinia-org/actinia-core.git
@@ -421,32 +421,32 @@ docker-compose<span class="w"> </span>-f<span class="w"> </span>docker/docker-co
 </div>
 </section>
 <section id="create-new-locations">
-<h3><a class="toc-backref" href="#id15">Crear nuevas ubicaciones</a><a class="headerlink" href="#create-new-locations" title="Enlazar permanentemente con este título">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># (note: the &quot;demouser&quot; is not enabled for this)</span>
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">Crear nuevas ubicaciones</a><a class="headerlink" href="#create-new-locations" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># (note: the "demouser" is not enabled for this)</span>
 <span class="c1">#</span>
 <span class="c1"># create new location</span>
-ace<span class="w"> </span><span class="nv">create_location</span><span class="o">=</span><span class="s2">&quot;mylatlon 4326&quot;</span>
+ace<span class="w"> </span><span class="nv">create_location</span><span class="o">=</span><span class="s2">"mylatlon 4326"</span>
 <span class="c1"># create new mapset within location</span>
-ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;mylatlon&quot;</span><span class="w"> </span><span class="nv">create_mapset</span><span class="o">=</span><span class="s2">&quot;user1&quot;</span>
+ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"mylatlon"</span><span class="w"> </span><span class="nv">create_mapset</span><span class="o">=</span><span class="s2">"user1"</span>
 </pre></div>
 </div>
 </section>
 <section id="install-grass-gis-addons-extensions">
-<h3><a class="toc-backref" href="#id16">Instalar complementos GRASS GIS (extensiones)</a><a class="headerlink" href="#install-grass-gis-addons-extensions" title="Enlazar permanentemente con este título">¶</a></h3>
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Instalar complementos GRASS GIS (extensiones)</a><a class="headerlink" href="#install-grass-gis-addons-extensions" title="Link to this heading">¶</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># (requires elevated user privileges)</span>
 <span class="c1">#</span>
 <span class="c1"># list existing addons, see also</span>
 <span class="c1"># https://grass.osgeo.org/grass-stable/manuals/addons/</span>
-ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;latlong_wgs84&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;g.extension -l&quot;</span>
+ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"latlong_wgs84"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"g.extension -l"</span>
 
 <span class="c1"># install machine learning addon r.learn.ml2</span>
-ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">&quot;latlong_wgs84&quot;</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">&quot;g.extension extension=\&quot;r.learn.ml2\&quot;&quot;</span>
+ace<span class="w"> </span><span class="nv">location</span><span class="o">=</span><span class="s2">"latlong_wgs84"</span><span class="w"> </span><span class="nv">grass_command</span><span class="o">=</span><span class="s2">"g.extension extension=\"r.learn.ml2\""</span>
 </pre></div>
 </div>
 </section>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id17">¿Qué sigue?</a><a class="headerlink" href="#what-next" title="Enlazar permanentemente con este título">¶</a></h2>
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">¿Qué sigue?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Visite el sitio web de actinia en <a class="reference external" href="https://actinia.mundialis.de">https://actinia.mundialis.de</a></p></li>
 <li><p>Tutorial de actinia: <a class="reference external" href="https://neteler.gitlab.io/actinia-introduction">https://neteler.gitlab.io/actinia-introduction</a></p></li>
@@ -466,7 +466,7 @@ ace<span class="w"> </span><span class="nv">location</span><span class="o">=</sp
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

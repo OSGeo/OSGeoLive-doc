@@ -1,20 +1,18 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>OTB Quickstart &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>OTB Quickstart &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=ba1cc071"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -49,7 +47,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -60,10 +58,12 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://www.orfeo-toolbox.org/"><img alt="../../_images/logo_otb.png" class="align-right" src="../../_images/logo_otb.png" /></a>
-<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" /></a>
+  <a class="reference external image-reference" href="https://www.orfeo-toolbox.org/"><img alt="../../_images/logo_otb.png" class="align-right" src="../../_images/logo_otb.png" />
+</a>
+<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" />
+</a>
 <section id="otb-quickstart">
-<h1>OTB Quickstart<a class="headerlink" href="#otb-quickstart" title="Permalink to this headline">¶</a></h1>
+<h1>OTB Quickstart<a class="headerlink" href="#otb-quickstart" title="Link to this heading">¶</a></h1>
 <p>ORFEO Toolbox library (OTB) is a high performance library for image processing targeted on remote sensing.</p>
 <p>This Quickstart describes how to:</p>
 <blockquote>
@@ -92,7 +92,7 @@
 <blockquote>
 <div><p>cd /home/user/data/north_carolina/rast_geotiff</p>
 </div></blockquote>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">Contents</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#display-metadata-information-in-an-image" id="id1">Display metadata information in an image</a></p></li>
@@ -103,9 +103,9 @@
 <li><p><a class="reference internal" href="#developing-with-otb" id="id6">Developing with OTB</a></p></li>
 <li><p><a class="reference internal" href="#what-next" id="id7">What next?</a></p></li>
 </ul>
-</div>
+</nav>
 <section id="display-metadata-information-in-an-image">
-<h2><a class="toc-backref" href="#id1">Display metadata information in an image</a><a class="headerlink" href="#display-metadata-information-in-an-image" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Display metadata information in an image</a><a class="headerlink" href="#display-metadata-information-in-an-image" title="Link to this heading">¶</a></h2>
 <p>You can get all the metadata information contained in an image with the command : <cite>otbcli_ReadImageInfo</cite>
 The unique parameter is the Input image file name, for example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">otbcli_ReadImageInfo</span> <span class="o">-</span><span class="ow">in</span> <span class="n">ortho_2001_t792_1m</span><span class="o">.</span><span class="n">tif</span>
@@ -113,15 +113,15 @@ The unique parameter is the Input image file name, for example:</p>
 </div>
 </section>
 <section id="calculator-on-image-bands">
-<h2><a class="toc-backref" href="#id2">Calculator on image bands</a><a class="headerlink" href="#calculator-on-image-bands" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Calculator on image bands</a><a class="headerlink" href="#calculator-on-image-bands" title="Link to this heading">¶</a></h2>
 <p>The <cite>otbcli_otbBandMath</cite> provides an efficient way to perform mathematical operation on image bands.
 The syntax is quite simple. For example to substrate two bands to study the image differences on the images <cite>lsat7_2002_10.tif</cite> and <cite>lsat7_2002_20.tif</cite>, just use the command:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">otbcli_BandMath</span> <span class="o">-</span><span class="n">il</span> <span class="n">lsat7_2002_10</span><span class="o">.</span><span class="n">tif</span> <span class="n">lsat7_2002_20</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">out</span>  <span class="o">~/</span><span class="n">difference</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">exp</span> <span class="s2">&quot;im1b1-im2b1&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">otbcli_BandMath</span> <span class="o">-</span><span class="n">il</span> <span class="n">lsat7_2002_10</span><span class="o">.</span><span class="n">tif</span> <span class="n">lsat7_2002_20</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">out</span>  <span class="o">~/</span><span class="n">difference</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">exp</span> <span class="s2">"im1b1-im2b1"</span>
 </pre></div>
 </div>
 <p>The application is able to perform complex mathematical operations over images (threshold, logarithmic rescaling, etc).
 This homebrewed digital calculator is also bundled with custom functions allowing you to compute a full expression. For example, as remote sensing images measure physical values, it is possible to extract several indices with physical meaning like the NDVI (Normalized Difference Vegetation Index) for the vegetation. With the calculator you’re able to compute the NDVI on a multispectral sensors images by doing:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">otbcli_BandMath</span> <span class="o">-</span><span class="n">il</span> <span class="n">lsat7_2002_30</span><span class="o">.</span><span class="n">tif</span> <span class="n">lsat7_2002_40</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">out</span> <span class="o">~/</span><span class="n">ndvi</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">exp</span> <span class="s2">&quot;ndvi(im1b1,im2b1)&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">otbcli_BandMath</span> <span class="o">-</span><span class="n">il</span> <span class="n">lsat7_2002_30</span><span class="o">.</span><span class="n">tif</span> <span class="n">lsat7_2002_40</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">out</span> <span class="o">~/</span><span class="n">ndvi</span><span class="o">.</span><span class="n">tif</span> <span class="o">-</span><span class="n">exp</span> <span class="s2">"ndvi(im1b1,im2b1)"</span>
 </pre></div>
 </div>
 <p>The file <cite>lsat7_2002_30.tif</cite> corresponds to Landsat 7 red channel, <cite>lsat7_2002_40.tif</cite> corresponds to Near Infra-Red.</p>
@@ -131,7 +131,7 @@ This homebrewed digital calculator is also bundled with custom functions allowin
 </div>
 </section>
 <section id="pixel-based-classification">
-<h2><a class="toc-backref" href="#id3">Pixel based classification</a><a class="headerlink" href="#pixel-based-classification" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Pixel based classification</a><a class="headerlink" href="#pixel-based-classification" title="Link to this heading">¶</a></h2>
 <p>The classification in the application framework provides a supervised pixel-wise
 classification chain based on learning from multiple images, and using a
 specified machine learning method like SVM, Bayes, KNN, Random Forests, Artificial
@@ -148,7 +148,7 @@ of bands to be comparable.</p>
 </div>
 </section>
 <section id="perform-segmentation">
-<h2><a class="toc-backref" href="#id4">Perform segmentation</a><a class="headerlink" href="#perform-segmentation" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Perform segmentation</a><a class="headerlink" href="#perform-segmentation" title="Link to this heading">¶</a></h2>
 <p>The OTB <em>Segmentation</em> application allows to produce a raster segmentation
 output with different algorithms and to scale up to large raster by producing
 vector outputs that you can import in a GIS software.
@@ -188,14 +188,14 @@ There are four segmentation methods available in the application:</p>
 <p>OTB also includes a framework to perform tile-wise segmentation of very large images with theoretical guarantees of getting identical results to those without tiling called <a class="reference external" href="https://www.orfeo-toolbox.org/CookBook/recipes/improc.html#large-scale-mean-shift-lsms-segmentation">LSMS</a>.</p>
 </section>
 <section id="otb-in-qgis">
-<h2><a class="toc-backref" href="#id5">OTB in QGis</a><a class="headerlink" href="#otb-in-qgis" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">OTB in QGis</a><a class="headerlink" href="#otb-in-qgis" title="Link to this heading">¶</a></h2>
 <p>The same set of OTB applications can also be used from the <span class="menuselection">Processing ‣ Toolbox</span> menu in QGis. The applications are sorted by tag.</p>
 <blockquote>
 <div><img alt="../../_images/otb-processing-qgis.png" src="../../_images/otb-processing-qgis.png" />
 </div></blockquote>
 </section>
 <section id="developing-with-otb">
-<h2><a class="toc-backref" href="#id6">Developing with OTB</a><a class="headerlink" href="#developing-with-otb" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Developing with OTB</a><a class="headerlink" href="#developing-with-otb" title="Link to this heading">¶</a></h2>
 <p>If you want to use the OTB library and compile your C++ code inside OSGeoLive,
 you will need to:</p>
 <ul class="simple">
@@ -206,7 +206,7 @@ you will need to:</p>
 <p>More information can be found in the Software Guide.</p>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id7">What next?</a><a class="headerlink" href="#what-next" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">What next?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>OTB Software Guide</p>
 <p>The main source of information is the OTB Software Guide. This is a
@@ -253,7 +253,7 @@ recipes to perform usual remote sensing tasks with both tools.</p>
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

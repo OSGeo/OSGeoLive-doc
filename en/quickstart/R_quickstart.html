@@ -1,20 +1,18 @@
-
 <!DOCTYPE html>
 
-<html lang="en">
+<html lang="en" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>R Quickstart &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>R Quickstart &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=ba1cc071"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -49,7 +47,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -60,9 +58,10 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://cran.r-project.org"><img alt="../../_images/logo_R.png" class="align-right" src="../../_images/logo_R.png" /></a>
+  <a class="reference external image-reference" href="https://cran.r-project.org"><img alt="../../_images/logo_R.png" class="align-right" src="../../_images/logo_R.png" />
+</a>
 <section id="r-quickstart">
-<h1>R Quickstart<a class="headerlink" href="#r-quickstart" title="Permalink to this headline">¶</a></h1>
+<h1>R Quickstart<a class="headerlink" href="#r-quickstart" title="Link to this heading">¶</a></h1>
 <p>R is a free software environment for statistical computing and graphics.</p>
 <p>This Quick Start describes how to:</p>
 <blockquote>
@@ -73,7 +72,7 @@
 <li><p>plot some data points on a map</p></li>
 </ul>
 </div></blockquote>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">Contents</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#start-r" id="id1">Start R</a></p></li>
@@ -82,9 +81,9 @@
 <li><p><a class="reference internal" href="#vignettes" id="id4">Vignettes</a></p></li>
 <li><p><a class="reference internal" href="#what-next" id="id5">What next?</a></p></li>
 </ul>
-</div>
+</nav>
 <section id="start-r">
-<h2><a class="toc-backref" href="#id1">Start R</a><a class="headerlink" href="#start-r" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Start R</a><a class="headerlink" href="#start-r" title="Link to this heading">¶</a></h2>
 <p>R is essentially a command-line program, although graphical user
 interfaces are available. You type a line of code at the prompt,
 press return, and the R interpreter evaluates it and prints the
@@ -123,7 +122,7 @@ forget a closing bracket or parenthesis.</p>
 </div>
 </section>
 <section id="building-data">
-<h2><a class="toc-backref" href="#id2">Building data</a><a class="headerlink" href="#building-data" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Building data</a><a class="headerlink" href="#building-data" title="Link to this heading">¶</a></h2>
 <p>You might be wondering what the mysterious ‘one’ in square brackets is
 doing in the output. This is telling you that the result is one number. R
 can store things in one-dimensional vectors, two-dimensional matrices,
@@ -206,7 +205,7 @@ using $-notation:</p>
 </div>
 </section>
 <section id="loading-map-data">
-<h2><a class="toc-backref" href="#id3">Loading map data</a><a class="headerlink" href="#loading-map-data" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Loading map data</a><a class="headerlink" href="#loading-map-data" title="Link to this heading">¶</a></h2>
 <p>There are many packages for spatial data manipulation and statistics. Some
 are included here, and some can be downloaded from CRAN.</p>
 <p>Here we will load two shapefiles - the country boundaries and populated places
@@ -215,8 +214,8 @@ functionality:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span> <span class="n">library</span><span class="p">(</span><span class="n">sf</span><span class="p">)</span>           <span class="c1"># Simple Features manipulation Library</span>
 <span class="o">&gt;</span> <span class="n">library</span><span class="p">(</span><span class="n">ggplot2</span><span class="p">)</span>      <span class="c1"># Plotting library</span>
 
-<span class="o">&gt;</span> <span class="n">countries</span> <span class="o">&lt;-</span> <span class="n">st_read</span><span class="p">(</span><span class="n">dsn</span> <span class="o">=</span> <span class="s2">&quot;~/data/natural_earth2/ne_10m_admin_0_countries.shp&quot;</span><span class="p">)</span>
-<span class="o">&gt;</span> <span class="n">places</span> <span class="o">&lt;-</span> <span class="n">st_read</span><span class="p">(</span><span class="n">dsn</span> <span class="o">=</span> <span class="s2">&quot;~/data/natural_earth2/ne_10m_populated_places.shp&quot;</span><span class="p">)</span>
+<span class="o">&gt;</span> <span class="n">countries</span> <span class="o">&lt;-</span> <span class="n">st_read</span><span class="p">(</span><span class="n">dsn</span> <span class="o">=</span> <span class="s2">"~/data/natural_earth2/ne_10m_admin_0_countries.shp"</span><span class="p">)</span>
+<span class="o">&gt;</span> <span class="n">places</span> <span class="o">&lt;-</span> <span class="n">st_read</span><span class="p">(</span><span class="n">dsn</span> <span class="o">=</span> <span class="s2">"~/data/natural_earth2/ne_10m_populated_places.shp"</span><span class="p">)</span>
 <span class="o">&gt;</span> <span class="n">ggplot</span><span class="p">(</span><span class="n">countries</span><span class="p">)</span> <span class="o">+</span> <span class="n">geom_sf</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -225,7 +224,7 @@ functionality:</p>
 <p>When an OGR dataset is read into R in this way we get back an object that
 behaves in many ways like a data frame. We can use the <code class="docutils literal notranslate"><span class="pre">admin</span></code>
 field to subset the world data and just get the UK:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&gt; uk &lt;- countries[countries$admin == &#39;United Kingdom&#39;,]
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&gt; uk &lt;- countries[countries$admin == 'United Kingdom',]
 &gt; ggplot(uk) + geom_sf()
 </pre></div>
 </div>
@@ -244,7 +243,7 @@ to EPSG:27700 which is the Ordnance Survey of Great Britain grid system:</p>
 <p>This plots the base map of the transformed data. Now we want to add some points from the
 populated place data set. Again we subset the points we want and transform them to
 Ordnance Survey Grid Reference coordinates:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&gt; ukpop &lt;- places[places$SOV0NAME == &#39;United Kingdom&#39;,]
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&gt; ukpop &lt;- places[places$SOV0NAME == 'United Kingdom',]
 &gt; ukpop &lt;- st_transform(ukpop,27700)
 </pre></div>
 </div>
@@ -255,14 +254,14 @@ colour to red and the plotting character to a solid blob:</p>
 &gt;   geom_sf(data = ukos) +                                                          # add UK shape to the map
 &gt;   geom_sf(data = ukpop,                                                           # add the Populated places
 &gt;           aes(size = ukpop$POP_MAX/100000),                       # fix size of points (by area)
-&gt;           colour = &#39;red&#39;, alpha = 1/5) +                          # set points colour and transparency
+&gt;           colour = 'red', alpha = 1/5) +                          # set points colour and transparency
 &gt;   coord_sf(crs = 27700, datum= sf::st_crs(27700),         # set a bounding box
 &gt;            xlim = st_bbox(ukos[c(1,3)]),                          # for the map
 &gt;            ylim = st_bbox(ukos[c(2,4)])
 &gt;           ) +
-&gt;   ggtitle(&#39;Uk Population centre sizes&#39;) +                         # set the map title
-&gt;       theme(legend.position = &#39;bottom&#39;) +                         # Legend position
-&gt;           scale_size_area(name = &#39;Population \nin 100K&#39;)  # 0 value means 0 area + legend title
+&gt;   ggtitle('Uk Population centre sizes') +                         # set the map title
+&gt;       theme(legend.position = 'bottom') +                         # Legend position
+&gt;           scale_size_area(name = 'Population \nin 100K')  # 0 value means 0 area + legend title
 </pre></div>
 </div>
 <p>and our final image appears:</p>
@@ -273,7 +272,7 @@ colour to red and the plotting character to a solid blob:</p>
 </div>
 </section>
 <section id="vignettes">
-<h2><a class="toc-backref" href="#id4">Vignettes</a><a class="headerlink" href="#vignettes" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Vignettes</a><a class="headerlink" href="#vignettes" title="Link to this heading">¶</a></h2>
 <p>In the past, the documentation for R packages tended to be tersely-written help pages
 for each function. Now package authors are encouraged to write a ‘vignette’ as a friendly
 introduction to the package. If you run the <code class="docutils literal notranslate"><span class="pre">vignette()</span></code> function with no arguments
@@ -281,7 +280,7 @@ you will get the list of those vignettes on your system. Try <code class="docuti
 slightly technical introduction to the R spatial package.</p>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id5">What next?</a><a class="headerlink" href="#what-next" title="Permalink to this headline">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">What next?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <p>For general information about R, try the official <a class="reference external" href="https://cran.r-project.org/doc/manuals/R-intro.html">Introduction to R</a> or any of the documentation from the main <a class="reference external" href="https://www.r-project.org/">R Project</a> page.</p>
 <p>For more information on spatial aspects of R, the best place to start is probably the <a class="reference external" href="https://cran.r-project.org/web/views/Spatial.html">R Spatial Task View</a></p>
 <p>You might also want to check out the <a class="reference external" href="https://r-spatial.org">R-Spatial</a> and <a class="reference external" href="https://rspatial.org">RSpatial</a>
@@ -300,7 +299,7 @@ pages.</p>
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

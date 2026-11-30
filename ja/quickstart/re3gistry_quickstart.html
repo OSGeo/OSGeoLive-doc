@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="ja">
+<html lang="ja" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Re3gistry Quickstart &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>Re3gistry Quickstart &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=8beb5425"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
     <link rel="copyright" title="著作権" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,16 +59,17 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://github.com/ec-jrc/re3gistry"><img alt="../../_images/logo_re3gistry.png" class="align-right" src="../../_images/logo_re3gistry.png" /></a>
+  <a class="reference external image-reference" href="https://github.com/ec-jrc/re3gistry"><img alt="../../_images/logo_re3gistry.png" class="align-right" src="../../_images/logo_re3gistry.png" />
+</a>
 <section id="re3gistry-quickstart">
-<h1>Re3gistry Quickstart<a class="headerlink" href="#re3gistry-quickstart" title="このヘッドラインへのパーマリンク">¶</a></h1>
+<h1>Re3gistry Quickstart<a class="headerlink" href="#re3gistry-quickstart" title="Link to this heading">¶</a></h1>
 <p>Re3gistry 2は、 &quot;リファレンスコード&quot; を管理および共有するための再利用可能なオープンソースソリューションです。It provides a consistent central access point where labels and descriptions for reference codes can be easily browsed by humans and retrieved by machines. リファレンスコードは、何らかの「もの」を一意に参照するためにアプリケーション間で交換されます。これらを使用して、データフィールドの許容値のセットを定義したり、交換されるデータの参照またはコンテキストを提供したりできます。例としては、列挙、統制された語彙、分類法、シソーラス、あるいは単に「ものの一覧」があります。Re3gistry 2は、組織が一貫した方法で参照コードを管理し更新することを支援しています。</p>
 <p>このクイックスタートでは、次の方法について説明します:</p>
 <ul class="simple">
 <li><p>Start and install the Re3gistry using the wizard (first start only)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pgAdmin</span></code> クライアントからデータを管理します。</p></li>
 </ul>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">目次</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#start-the-re3gistry" id="id1">Start the Re3gistry</a></p></li>
@@ -78,9 +77,9 @@
 <li><p><a class="reference internal" href="#users-roles-and-groups" id="id3">Users, roles and groups</a></p></li>
 <li><p><a class="reference internal" href="#what-next" id="id4">次のステップは何?</a></p></li>
 </ul>
-</div>
+</nav>
 <section id="start-the-re3gistry">
-<h2><a class="toc-backref" href="#id1">Start the Re3gistry</a><a class="headerlink" href="#start-the-re3gistry" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Start the Re3gistry</a><a class="headerlink" href="#start-the-re3gistry" title="Link to this heading">¶</a></h2>
 <p>Choose <em>'Start Re3gistry'</em> from the <span class="menuselection">Geospatial ‣ Web Services ‣ re3gistry ‣ Start INSPIRE Re3gistry</span>
 menu. The application will take a few moments to start up.
 Firefox opens the <em>Re3gistry landing page</em> (you can also open this manually by
@@ -140,7 +139,7 @@ summary of the data retrieved from the existing instance of the Re3gistry.</p></
 the address specified in the &quot;Registry manager&quot; definition step.</p>
 </section>
 <section id="introduction-to-the-re3gistry-2">
-<h2><a class="toc-backref" href="#id2">Introduction to the Re3gistry 2</a><a class="headerlink" href="#introduction-to-the-re3gistry-2" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Introduction to the Re3gistry 2</a><a class="headerlink" href="#introduction-to-the-re3gistry-2" title="Link to this heading">¶</a></h2>
 <p>The Re3gistry editing interface allows to graphically manage the complete
 life-cycle of reference codes, such as code lists, enumerations, controlled
 vocabularies, taxonomies, thesauri or, simply, 'lists of things'. If you choose
@@ -153,7 +152,7 @@ the tool.</p>
 manual</a>.</p>
 </section>
 <section id="users-roles-and-groups">
-<h2><a class="toc-backref" href="#id3">Users, roles and groups</a><a class="headerlink" href="#users-roles-and-groups" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Users, roles and groups</a><a class="headerlink" href="#users-roles-and-groups" title="Link to this heading">¶</a></h2>
 <p>The Re3gistry 2 follows the <a class="reference external" href="https://www.iso.org/standard/54721.html">ISO 19135 Standard &quot;Geographic information —
 Procedures for item registration&quot;</a>.</p>
 <p>The possible user roles that the Re3gistry 2 manages are:</p>
@@ -185,7 +184,7 @@ workflow by obtaining the approval from the control body,</p></li>
 </ul>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id4">次のステップは何?</a><a class="headerlink" href="#what-next" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">次のステップは何?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <p>This was just a very brief overview of the Re3gistry. There is more information
 in the demo installation and on the Re3gistry GitHub space.</p>
 <ul class="simple">
@@ -207,7 +206,7 @@ in the demo installation and on the Re3gistry GitHub space.</p>
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

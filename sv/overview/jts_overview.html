@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="sv">
+<html lang="sv" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>JTS &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>JTS &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=f17309c7"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=55d7b627"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,15 +59,17 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://projects.eclipse.org/projects/locationtech.jts"><img alt="../../_images/logo_jts.png" class="align-right" src="../../_images/logo_jts.png" /></a>
+  <a class="reference external image-reference" href="https://projects.eclipse.org/projects/locationtech.jts"><img alt="../../_images/logo_jts.png" class="align-right" src="../../_images/logo_jts.png" />
+</a>
 <section id="jts">
-<h1>JTS<a class="headerlink" href="#jts" title="Permalink till denna rubrik">¶</a></h1>
+<h1>JTS<a class="headerlink" href="#jts" title="Link to this heading">¶</a></h1>
 <p>JTS är ett bibliotek med öppen källkod som innehåller spatiala predikat och funktioner för bearbetning av geometrier. Det ger en komplett, konsekvent och robust implementering av grundläggande algoritmer för bearbetning av linjär geometri i det 2-dimensionella kartesiska planet.</p>
 <p>JTS innehåller ”JTS Test Builder” som gör det möjligt för användare att köra tester och experimentera med geometri via ett interaktivt skrivbordsgränssnitt. JTS stabilitet säkerställs genom en omfattande testsvit.</p>
 <p>JTS används av de flesta Java-baserade Open Source geospatiala applikationer, och <a class="reference internal" href="geos_overview.html"><span class="doc">GEOS</span></a>, som är en C++-port av JTS, används av de flesta C-baserade applikationer. Ytterligare portar finns tillgängliga för C# och JavaScript.</p>
-<a class="reference internal image-reference" href="../../_images/jts_screenshot.png"><img alt="jts skärmdump" class="align-right" src="../../_images/jts_screenshot.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../../_images/jts_screenshot.png"><img alt="jts skärmdump" class="align-right" src="../../_images/jts_screenshot.png" style="width: 500px;" />
+</a>
 <section id="core-features">
-<h2>Kärnfunktioner<a class="headerlink" href="#core-features" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Kärnfunktioner<a class="headerlink" href="#core-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Geometrisk modell (punkt, linje, område)</p></li>
 <li><p>Geometriska operationer (t.ex. skärning, förening, inom, etc.)</p></li>
@@ -84,7 +84,7 @@
 </ul>
 </section>
 <section id="supported-formats">
-<h2>Format som stöds<a class="headerlink" href="#supported-formats" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Format som stöds<a class="headerlink" href="#supported-formats" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Välkänd text (WKT) och välkänd binär (WKB)</p></li>
 <li><p>GML 2</p></li>
@@ -92,13 +92,13 @@
 </ul>
 </section>
 <section id="implemented-standards">
-<h2>Implementerade standarder<a class="headerlink" href="#implemented-standards" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Implementerade standarder<a class="headerlink" href="#implemented-standards" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>OGC enkla funktioner för SQL (SFSQL)</p></li>
 </ul>
 </section>
 <section id="details">
-<h2>Detaljer<a class="headerlink" href="#details" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Detaljer<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
 <p><strong>Webbplats:</strong> <a class="reference external" href="https://projects.eclipse.org/projects/locationtech.jts">https://projects.eclipse.org/projects/locationtech.jts</a></p>
 <p><strong>Licens:</strong> LGPL</p>
 <p><strong>Plattformar som stöds:</strong> Windows, Linux, Mac</p>
@@ -118,7 +118,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

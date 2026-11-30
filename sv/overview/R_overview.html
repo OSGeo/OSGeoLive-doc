@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="sv">
+<html lang="sv" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>R &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>R &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=f17309c7"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=55d7b627"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,11 +59,12 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://cran.r-project.org"><img alt="../../_images/logo_R.png" class="align-right" src="../../_images/logo_R.png" /></a>
+  <a class="reference external image-reference" href="https://cran.r-project.org"><img alt="../../_images/logo_R.png" class="align-right" src="../../_images/logo_R.png" />
+</a>
 <section id="r">
-<h1>R<a class="headerlink" href="#r" title="Permalink till denna rubrik">¶</a></h1>
+<h1>R<a class="headerlink" href="#r" title="Link to this heading">¶</a></h1>
 <section id="statistical-programming">
-<h2>Statistisk programmering<a class="headerlink" href="#statistical-programming" title="Permalink till denna rubrik">¶</a></h2>
+<h2>Statistisk programmering<a class="headerlink" href="#statistical-programming" title="Link to this heading">¶</a></h2>
 <p>R är en kraftfull, allmänt använd mjukvarumiljö för statistiska beräkningar och grafik som utmärker sig för att analysera och bearbeta geografiska datamängder. Geospatiala analysfunktioner inom R finns tillgängliga i R-paket (moduler som utökar funktionerna i R) som ger tillgång till ett stort antal traditionella och toppmoderna algoritmer (). R och dess paket kan bearbeta punkt-, linje-, polygon-, nätverks-, rutnätsdata (etc.).</p>
 <p>Användarna kan utföra ett brett spektrum av uppgifter, t.ex. bildklassificering, statistisk analys för att dra slutsatser om spatiala relationer och mönster, och andra uppgifter som anges i kärnfunktionerna nedan. De funktioner som är tillgängliga via R kompletterar och förbättrar de funktioner som finns i GIS- och bildbehandlingsprogram. Genom att använda paket för parallellisering kan användare drastiskt minska beräkningstiden och öka denna kapacitet. Flera paket tillhandahåller anslutning till andra OSGeo-verktyg och programvara. Du kan enkelt ansluta R till GRASS-GIS, Qgis, postgreSQL och postGIS.</p>
 <p>The core R interface is a command line window which provides excellent
@@ -76,9 +75,10 @@ which eases the learning process. Scripts are often used to automate
 processing steps but there are GUIs, the leading one being
 RStudio (<a class="reference external" href="https://posit.co/">https://posit.co/</a>).</p>
 <p>R är en implementering av programmeringsspråket S och det finns betydande kompatibilitet mellan R och äldre S- och S-Plus-kod samt mellan R och den moderna kommersiella versionen av S, TIBCO Spotfire S+. Detta gör det möjligt att konvertera olika versioner av S-kod till att köras på R utan större kodändringar.</p>
-<a class="reference internal image-reference" href="../../_images/R_screenshot.png"><img alt="R skärmdump" class="align-right" src="../../_images/R_screenshot.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../../_images/R_screenshot.png"><img alt="R skärmdump" class="align-right" src="../../_images/R_screenshot.png" style="width: 500px;" />
+</a>
 <section id="core-features">
-<h3>Kärnfunktioner<a class="headerlink" href="#core-features" title="Permalink till denna rubrik">¶</a></h3>
+<h3>Kärnfunktioner<a class="headerlink" href="#core-features" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Komplett objektorienterat programmeringsspråk utformat för statistik och liknande matematikintensiva tillämpningar</p></li>
 <li><p>För närvarande (2017/08/11) innehåller CRAN-paketförrådet 11239 tillgängliga paket.</p></li>
@@ -96,7 +96,7 @@ RStudio (<a class="reference external" href="https://posit.co/">https://posit.co
 </ul>
 </section>
 <section id="details">
-<h3>Detaljer<a class="headerlink" href="#details" title="Permalink till denna rubrik">¶</a></h3>
+<h3>Detaljer<a class="headerlink" href="#details" title="Link to this heading">¶</a></h3>
 <p><strong>Webbplats:</strong> <a class="reference external" href="https://cran.r-project.org">https://cran.r-project.org</a></p>
 <p><strong>Licens:</strong> GPL</p>
 <p><strong>Programvaruversion:</strong> 4.3.3</p>
@@ -105,7 +105,7 @@ RStudio (<a class="reference external" href="https://posit.co/">https://posit.co
 <p><strong>Tillgängliga CRAN-paket:</strong> <a class="reference external" href="https://cran.r-project.org/web/packages/available_packages_by_name.html">https://cran.r-project.org/web/packages/available_packages_by_name.html</a></p>
 </section>
 <section id="quickstart">
-<h3>Snabbstart<a class="headerlink" href="#quickstart" title="Permalink till denna rubrik">¶</a></h3>
+<h3>Snabbstart<a class="headerlink" href="#quickstart" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="../quickstart/R_quickstart.html"><span class="doc">Snabbstartsdokumentation</span></a></p></li>
 </ul>
@@ -124,7 +124,7 @@ RStudio (<a class="reference external" href="https://posit.co/">https://posit.co
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

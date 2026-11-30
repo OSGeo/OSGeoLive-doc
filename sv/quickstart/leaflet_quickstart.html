@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="sv">
+<html lang="sv" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Broschyr Snabbstart &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>Broschyr Snabbstart &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=f17309c7"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=55d7b627"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,11 +59,12 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://leafletjs.com"><img alt="../../_images/logo_leaflet.png" class="align-right" src="../../_images/logo_leaflet.png" /></a>
+  <a class="reference external image-reference" href="https://leafletjs.com"><img alt="../../_images/logo_leaflet.png" class="align-right" src="../../_images/logo_leaflet.png" />
+</a>
 <section id="leaflet-quickstart">
-<h1><a class="toc-backref" href="#id1">Broschyr Snabbstart</a><a class="headerlink" href="#leaflet-quickstart" title="Permalink till denna rubrik">¶</a></h1>
+<h1><a class="toc-backref" href="#id1" role="doc-backlink">Broschyr Snabbstart</a><a class="headerlink" href="#leaflet-quickstart" title="Link to this heading">¶</a></h1>
 <p>Leaflet är ett JavaScript-bibliotek för webbläsarbaserade, mobilvänliga, interaktiva kartor. Det är lättviktigt, men har ändå alla funktioner som de flesta utvecklare någonsin behöver för onlinekartor. Leaflet är utformat med enkelhet, prestanda och användbarhet i åtanke.</p>
-<div class="contents topic" id="contents">
+<nav class="contents" id="contents">
 <p class="topic-title">Innehåll</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#leaflet-quickstart" id="id1">Broschyr Snabbstart</a></p>
@@ -80,9 +79,9 @@
 </ul>
 </li>
 </ul>
-</div>
+</nav>
 <section id="running">
-<h2><a class="toc-backref" href="#id2">Kör</a><a class="headerlink" href="#running" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Kör</a><a class="headerlink" href="#running" title="Link to this heading">¶</a></h2>
 <p>Innan du kör denna snabbstart bör du starta MapProxy. På OSGeoLive finns detta under <strong>GeospatialWeb Services\MapProxy\Starta MapProxy</strong>. Detta kommer att ge bakgrundsbilder som kommer att användas i denna demo.</p>
 <p>Se <a class="reference external" href="http://localhost/leaflet-demo.html">example</a></p>
 <div class="admonition tip">
@@ -91,24 +90,24 @@
 </div>
 </section>
 <section id="preparing-your-page">
-<h2><a class="toc-backref" href="#id3">Förbereda din sida</a><a class="headerlink" href="#preparing-your-page" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Förbereda din sida</a><a class="headerlink" href="#preparing-your-page" title="Link to this heading">¶</a></h2>
 <p>Innan du skriver någon kod för kartan måste du göra följande förberedande steg på din sida:</p>
 <ul class="simple">
 <li><p>Inkludera Leaflets CSS-filer i huvudavsnittet i ditt dokument</p></li>
 </ul>
-<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/leaflet/leaflet.css&quot;</span> <span class="p">/&gt;</span>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/leaflet/leaflet.css"</span> <span class="p">/&gt;</span>
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>Inkludera Leaflet JavaScript-fil:</p></li>
 </ul>
-<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;/leaflet/leaflet.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"/leaflet/leaflet.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>placera ett <strong>div</strong>-element med ett visst <strong>id</strong> där du vill att din karta ska vara:</p></li>
 </ul>
-<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;map&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<div class="highlight-html notranslate"><div class="highlight"><pre><span></span><span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"map"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </pre></div>
 </div>
 <ul class="simple">
@@ -120,35 +119,35 @@
 <p>Nu är du redo att initiera kartan och göra lite saker med den.</p>
 </section>
 <section id="setting-up-the-map">
-<h2><a class="toc-backref" href="#id4">Konfigurera kartan</a><a class="headerlink" href="#setting-up-the-map" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Konfigurera kartan</a><a class="headerlink" href="#setting-up-the-map" title="Link to this heading">¶</a></h2>
 <p>Låt oss skapa en karta över Firenze, Italien med en indikation på 2022 FOSS4G-konferensen. Först initialiserar vi kartan och ställer in dess vy till våra valda geografiska koordinater och en zoomnivå:</p>
-<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">&#39;map&#39;</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mf">43.77913</span><span class="p">,</span><span class="w"> </span><span class="mf">11.24938</span><span class="p">],</span><span class="w"> </span><span class="mf">15</span><span class="p">);</span>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">L</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="s1">'map'</span><span class="p">).</span><span class="nx">setView</span><span class="p">([</span><span class="mf">43.77913</span><span class="p">,</span><span class="w"> </span><span class="mf">11.24938</span><span class="p">],</span><span class="w"> </span><span class="mf">15</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Som standard (eftersom vi inte angav några alternativ när vi skapade kartinstansen) är alla mus- och pekinteraktioner på kartan aktiverade, och den har zoom- och attributkontroller.</p>
 <p>Observera att setView-anropet också returnerar map-objektet - de flesta Leaflet-metoder fungerar på detta sätt när de inte returnerar ett explicit värde, vilket möjliggör bekväm jQuery-liknande metodkedjning.</p>
 <p>Därefter lägger vi till ett plattlager på vår karta. I det här fallet kommer vi att använda de plattbilder som tillhandahålls av MapProxy på live-dvd: n. Observera att användning av trevligare bakgrundskartor som openstreetmap kommer att resultera i en mycket bättre användarupplevelse.</p>
 <p>När du skapar ett plattlager måste du vanligtvis ange URL-mallen för plattbilderna, attributtexten och den maximala zoomnivån för lagret:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">L</span><span class="o">.</span><span class="n">tileLayer</span><span class="p">(</span><span class="s1">&#39;http://localhost:8011/wmts/mapnik_tile/GLOBAL_WEBMERCATOR/</span><span class="si">{z}</span><span class="s1">/</span><span class="si">{x}</span><span class="s1">/</span><span class="si">{y}</span><span class="s1">.png&#39;</span><span class="p">,{})</span><span class="o">.</span><span class="n">addTo</span><span class="p">(</span><span class="nb">map</span><span class="p">);</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">L</span><span class="o">.</span><span class="n">tileLayer</span><span class="p">(</span><span class="s1">'http://localhost:8011/wmts/mapnik_tile/GLOBAL_WEBMERCATOR/</span><span class="si">{z}</span><span class="s1">/</span><span class="si">{x}</span><span class="s1">/</span><span class="si">{y}</span><span class="s1">.png'</span><span class="p">,{})</span><span class="o">.</span><span class="n">addTo</span><span class="p">(</span><span class="nb">map</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Om du har tillgång till internet kan du använda en snyggare tilemap som bakgrund:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">L</span><span class="o">.</span><span class="n">tileLayer</span><span class="p">(</span><span class="s1">&#39;http://</span><span class="si">{s}</span><span class="s1">.tile.openstreetmap.org/</span><span class="si">{z}</span><span class="s1">/</span><span class="si">{x}</span><span class="s1">/</span><span class="si">{y}</span><span class="s1">.png&#39;</span><span class="p">,{</span><span class="n">maxZoom</span><span class="p">:</span><span class="mi">18</span><span class="p">,</span> <span class="n">attribution</span><span class="p">:</span> <span class="s1">&#39;© &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap&lt;/a&gt; contributors&#39;</span><span class="p">})</span><span class="o">.</span><span class="n">addTo</span><span class="p">(</span><span class="nb">map</span><span class="p">);</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">L</span><span class="o">.</span><span class="n">tileLayer</span><span class="p">(</span><span class="s1">'http://</span><span class="si">{s}</span><span class="s1">.tile.openstreetmap.org/</span><span class="si">{z}</span><span class="s1">/</span><span class="si">{x}</span><span class="s1">/</span><span class="si">{y}</span><span class="s1">.png'</span><span class="p">,{</span><span class="n">maxZoom</span><span class="p">:</span><span class="mi">18</span><span class="p">,</span> <span class="n">attribution</span><span class="p">:</span> <span class="s1">'© &lt;a href="https://www.openstreetmap.org/copyright"&gt;OpenStreetMap&lt;/a&gt; contributors'</span><span class="p">})</span><span class="o">.</span><span class="n">addTo</span><span class="p">(</span><span class="nb">map</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Se till att all kod anropas efter inkluderingen av <strong>div</strong> och <strong>leaflet.js</strong>. Nu är det klart! Du har en fungerande Leaflet-karta nu.</p>
 <p>Det är värt att notera att Leaflet är leverantörsagnostiskt, vilket innebär att det inte tvingar fram ett visst val av leverantörer för tiles, och det innehåller inte ens en enda leverantörsspecifik kodrad, så det står dig fritt att använda andra leverantörer om du behöver.</p>
 </section>
 <section id="markers-circles-and-polygons">
-<h2><a class="toc-backref" href="#id5">Markörer, cirklar och polygoner</a><a class="headerlink" href="#markers-circles-and-polygons" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Markörer, cirklar och polygoner</a><a class="headerlink" href="#markers-circles-and-polygons" title="Link to this heading">¶</a></h2>
 <p>Förutom plattlager kan du enkelt lägga till andra saker på din karta, inklusive markörer, polylinjer, polygoner, cirklar och popup-fönster. Låt oss lägga till en markör:</p>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">marker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">L</span><span class="p">.</span><span class="nx">marker</span><span class="p">([</span><span class="mf">43.77913</span><span class="p">,</span><span class="w"> </span><span class="mf">11.24938</span><span class="p">]).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Att lägga till en cirkel går till på samma sätt (förutom att radien anges i meter som ett andra argument), men du kan styra hur den ser ut genom att ange alternativ som sista argument när du skapar objektet:</p>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">circle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">L</span><span class="p">.</span><span class="nx">circle</span><span class="p">([</span><span class="mf">43.777</span><span class="p">,</span><span class="w"> </span><span class="mf">11.255</span><span class="p">],</span><span class="w"> </span><span class="mf">250</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;red&#39;</span><span class="p">,</span>
-<span class="w">   </span><span class="nx">fillColor</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;#f03&#39;</span><span class="p">,</span>
+<span class="w">   </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'red'</span><span class="p">,</span>
+<span class="w">   </span><span class="nx">fillColor</span><span class="o">:</span><span class="w"> </span><span class="s1">'#f03'</span><span class="p">,</span>
 <span class="w">   </span><span class="nx">fillOpacity</span><span class="o">:</span><span class="w"> </span><span class="mf">0.5</span>
 <span class="p">}).</span><span class="nx">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </pre></div>
@@ -163,24 +162,24 @@
 </div>
 </section>
 <section id="working-with-popups">
-<h2><a class="toc-backref" href="#id6">Arbeta med popup-fönster</a><a class="headerlink" href="#working-with-popups" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Arbeta med popup-fönster</a><a class="headerlink" href="#working-with-popups" title="Link to this heading">¶</a></h2>
 <p>Popup-fönster används vanligtvis när du vill bifoga information till ett visst objekt på en karta. Leaflet har en mycket praktisk genväg för detta:</p>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">popup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">L</span><span class="p">.</span><span class="nx">popup</span><span class="p">()</span>
 <span class="w">   </span><span class="p">.</span><span class="nx">setLatLng</span><span class="p">([</span><span class="mf">43.77913</span><span class="p">,</span><span class="w"> </span><span class="mf">11.24938</span><span class="p">])</span>
-<span class="w">   </span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="s2">&quot;FOSS4G is here this year!&quot;</span><span class="p">)</span>
+<span class="w">   </span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="s2">"FOSS4G is here this year!"</span><span class="p">)</span>
 <span class="w">   </span><span class="p">.</span><span class="nx">openOn</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Här använder vi <strong>openOn</strong> i stället för <strong>addTo</strong> eftersom det hanterar automatisk stängning av en tidigare öppnad popup när en ny öppnas, vilket är bra för användbarheten.</p>
 </section>
 <section id="dealing-with-events">
-<h2><a class="toc-backref" href="#id7">Hantering av händelser</a><a class="headerlink" href="#dealing-with-events" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Hantering av händelser</a><a class="headerlink" href="#dealing-with-events" title="Link to this heading">¶</a></h2>
 <p>Varje gång något händer i Leaflet, t.ex. att användaren klickar på en markör eller att kartzoomen ändras, skickar motsvarande objekt en händelse som du kan prenumerera på med en funktion. Det gör att du kan reagera på användarinteraktion:</p>
 <div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">function</span><span class="w"> </span><span class="nx">onMapClick</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="nx">alert</span><span class="p">(</span><span class="s2">&quot;You clicked the map at &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">latlng</span><span class="p">);</span>
+<span class="w">   </span><span class="nx">alert</span><span class="p">(</span><span class="s2">"You clicked the map at "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">latlng</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="nx">map</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;click&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">onMapClick</span><span class="p">);</span>
+<span class="nx">map</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">onMapClick</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Varje objekt har sin egen uppsättning händelser - se <a class="reference external" href="https://leafletjs.com/reference.html">dokumentation</a> för detaljer. Det första argumentet i lyssnarfunktionen är ett händelseobjekt - det innehåller användbar information om den händelse som inträffade. Exempelvis har kartans klickhändelseobjekt (e i exemplet ovan) egenskapen latlng som är en plats där klicket inträffade.</p>
@@ -190,17 +189,17 @@
 <span class="kd">function</span><span class="w"> </span><span class="nx">onMapClick</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="nx">popup</span>
 <span class="w">        </span><span class="p">.</span><span class="nx">setLatLng</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">latlng</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="s2">&quot;You clicked the map at &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">latlng</span><span class="p">.</span><span class="nx">toString</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="nx">setContent</span><span class="p">(</span><span class="s2">"You clicked the map at "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">latlng</span><span class="p">.</span><span class="nx">toString</span><span class="p">())</span>
 <span class="w">         </span><span class="p">.</span><span class="nx">openOn</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="nx">map</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;click&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">onMapClick</span><span class="p">);</span>
+<span class="nx">map</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">'click'</span><span class="p">,</span><span class="w"> </span><span class="nx">onMapClick</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>Försök att klicka på kartan så visas koordinaterna i en popup. Visa hela <a class="reference external" href="http://localhost/leaflet-demo.html">example</a></p>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id8">What next?</a><a class="headerlink" href="#what-next" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">What next?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <p>Nu har du lärt dig grunderna i Leaflet och kan börja bygga kartappar direkt! Glöm inte att ta en titt på den detaljerade <a class="reference external" href="https://leafletjs.com/examples.html">dokumentationen</a> eller andra <a class="reference external" href="https://leafletjs.com/reference.html">exempel</a>.</p>
 </section>
 </section>
@@ -216,7 +215,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

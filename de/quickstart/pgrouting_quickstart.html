@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="de">
+<html lang="de" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>pgRouting Quickstart &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>pgRouting Quickstart &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=5ab456b4"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=9bf55d28"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Stichwortverzeichnis" href="../genindex.html" />
     <link rel="search" title="Suche" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,12 +59,14 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://pgrouting.org/"><img alt="../../_images/logo_pgrouting.png" class="align-right" src="../../_images/logo_pgrouting.png" /></a>
-<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" /></a>
+  <a class="reference external image-reference" href="https://pgrouting.org/"><img alt="../../_images/logo_pgrouting.png" class="align-right" src="../../_images/logo_pgrouting.png" />
+</a>
+<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" />
+</a>
 <section id="pgrouting-quickstart">
-<h1>pgRouting Quickstart<a class="headerlink" href="#pgrouting-quickstart" title="Link zu dieser Überschrift">¶</a></h1>
+<h1>pgRouting Quickstart<a class="headerlink" href="#pgrouting-quickstart" title="Link to this heading">¶</a></h1>
 <p>pgRouting ist eine Erweiterung, die Routing und andere Netzwerkanalysefunktionen zu <a class="reference internal" href="../overview/postgis_overview.html"><span class="doc">PostGIS</span></a>/<a class="reference external" href="https://www.postgresql.org">PostgreSQL</a> -Datenbanken hinzufügt.</p>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">Inhalt</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#enabling-pgrouting-in-a-database" id="id1">Aktivieren von pgRouting in einer Datenbank</a></p></li>
@@ -76,9 +76,9 @@
 <li><p><a class="reference internal" href="#pgr-dijkstra" id="id5">pgr_Dijkstra</a></p></li>
 <li><p><a class="reference internal" href="#what-next" id="id6">Was kommt als Nächstes?</a></p></li>
 </ul>
-</div>
+</nav>
 <section id="enabling-pgrouting-in-a-database">
-<h2><a class="toc-backref" href="#id1">Aktivieren von pgRouting in einer Datenbank</a><a class="headerlink" href="#enabling-pgrouting-in-a-database" title="Link zu dieser Überschrift">¶</a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Aktivieren von pgRouting in einer Datenbank</a><a class="headerlink" href="#enabling-pgrouting-in-a-database" title="Link to this heading">¶</a></h2>
 <p>In diesem Beispiel erstellen wir eine Datenbank mit dem Namen <cite>city_routing</cite> und aktivieren pgRouting in der Datenbank.</p>
 <ul class="simple">
 <li><p>Öffnen Sie ein Terminalfenster über <span class="menuselection">System Tools ‣ QTerminal</span> und öffnen Sie psql: (psql ist ein kommandozeilen basierter Datenbankclient, der mit PostgreSQL ausgeliefert wird)</p></li>
@@ -109,7 +109,7 @@
 </div>
 </section>
 <section id="loading-osm-data-with-osm2pgrouting">
-<h2><a class="toc-backref" href="#id2">OSM-Daten mit osm2pgrouting laden</a><a class="headerlink" href="#loading-osm-data-with-osm2pgrouting" title="Link zu dieser Überschrift">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">OSM-Daten mit osm2pgrouting laden</a><a class="headerlink" href="#loading-osm-data-with-osm2pgrouting" title="Link to this heading">¶</a></h2>
 <p>osm2pgrouting ist ein Befehlszeilenwerkzeug zum Laden von <cite>.osm</cite>-Dateien in das pgRouting-kompatible Format.</p>
 <p>Prüfen Sie die installierte Version</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">osm2pgrouting</span> <span class="o">--</span><span class="n">version</span>
@@ -147,9 +147,9 @@
 <span class="n">schema</span><span class="o">=</span>
 <span class="n">prefix</span> <span class="o">=</span>
 <span class="n">suffix</span> <span class="o">=</span>
-<span class="n">Don</span><span class="s1">&#39;t drop tables</span>
-<span class="n">Don</span><span class="s1">&#39;t create indexes</span>
-<span class="n">Don</span><span class="s1">&#39;t add OSM nodes</span>
+<span class="n">Don</span><span class="s1">'t drop tables</span>
+<span class="n">Don</span><span class="s1">'t create indexes</span>
+<span class="n">Don</span><span class="s1">'t add OSM nodes</span>
 <span class="o">***************************************************</span>
 <span class="n">Testing</span> <span class="n">database</span> <span class="n">connection</span><span class="p">:</span> <span class="n">city_routing</span>
 <span class="n">database</span> <span class="n">connection</span> <span class="n">successful</span><span class="p">:</span> <span class="n">city_routing</span>
@@ -198,7 +198,7 @@
 </div>
 </section>
 <section id="check-the-imported-data">
-<h2><a class="toc-backref" href="#id3">Überprüfen der importierten Daten</a><a class="headerlink" href="#check-the-imported-data" title="Link zu dieser Überschrift">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Überprüfen der importierten Daten</a><a class="headerlink" href="#check-the-imported-data" title="Link to this heading">¶</a></h2>
 <p>Bauen Sie eine Verbindung zu der Datenbank <cite>city_routing</cite> auf</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">psql</span> <span class="n">city_routing</span>
 </pre></div>
@@ -237,7 +237,7 @@
 </div>
 </section>
 <section id="inner-query">
-<h2><a class="toc-backref" href="#id4">Inner Query</a><a class="headerlink" href="#inner-query" title="Link zu dieser Überschrift">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Inner Query</a><a class="headerlink" href="#inner-query" title="Link to this heading">¶</a></h2>
 <p>Die meisten der pgRouting-Funktionen haben einen Parameter, der eine SQL-Anweisung darstellt, er wird als <strong>inner query</strong> bezeichnet</p>
 <p>Die innere SQL-Anweisung muss immer die Feldnamen <cite>id</cite>, <cite>source</cite>, <cite>target</cite> haben und <cite>cost</cite> mit <cite>reverse_cost</cite> als optional haben.</p>
 <p>Eine innere Abfrage, die <cite>gid</cite> als Identifizierungsnummer für die Segmente verwendet</p>
@@ -256,14 +256,14 @@
 </div>
 </section>
 <section id="pgr-dijkstra">
-<h2><a class="toc-backref" href="#id5">pgr_Dijkstra</a><a class="headerlink" href="#pgr-dijkstra" title="Link zu dieser Überschrift">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">pgr_Dijkstra</a><a class="headerlink" href="#pgr-dijkstra" title="Link to this heading">¶</a></h2>
 <p>Führen Sie die Dijkstra-Funktion für den kürzesten Pfad (Dijkstra shortest path) basierend auf der Zeit in Sekunden aus, um ein Segment in einem ungerichteten Graphen zu durchlaufen, und verwenden Sie <cite>id</cite> als Bezeichner eines Knotens</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span>
 <span class="n">FROM</span> <span class="n">pgr_dijkstra</span><span class="p">(</span>
-  <span class="s1">&#39;SELECT gid as id,</span>
+  <span class="s1">'SELECT gid as id,</span>
           <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span>
           <span class="n">cost_s</span> <span class="n">AS</span> <span class="n">cost</span><span class="p">,</span> <span class="n">reverse_cost_s</span> <span class="n">AS</span> <span class="n">reverse_cost</span>
-  <span class="n">FROM</span> <span class="n">ways</span><span class="s1">&#39;,</span>
+  <span class="n">FROM</span> <span class="n">ways</span><span class="s1">',</span>
   <span class="mi">100</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span>
   <span class="n">directed</span> <span class="o">=&gt;</span> <span class="n">false</span>
 <span class="p">);</span>
@@ -291,10 +291,10 @@
 <p class="rubric">Eine Abfrage, die den OSM-Bezeichner verwendet, wird:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="o">*</span>
 <span class="n">FROM</span> <span class="n">pgr_dijkstra</span><span class="p">(</span>
-  <span class="s1">&#39;SELECT gid as id,</span>
+  <span class="s1">'SELECT gid as id,</span>
           <span class="n">source_osm</span> <span class="n">AS</span> <span class="n">source</span><span class="p">,</span> <span class="n">target_osm</span> <span class="n">AS</span> <span class="n">target</span><span class="p">,</span>
           <span class="n">cost_s</span> <span class="n">AS</span> <span class="n">cost</span><span class="p">,</span> <span class="n">reverse_cost_s</span> <span class="n">AS</span> <span class="n">reverse_cost</span>
-  <span class="n">FROM</span> <span class="n">ways</span><span class="s1">&#39;,</span>
+  <span class="n">FROM</span> <span class="n">ways</span><span class="s1">',</span>
   <span class="mi">81622364</span><span class="p">,</span> <span class="mi">82708785</span><span class="p">,</span>
   <span class="n">directed</span> <span class="o">=&gt;</span> <span class="n">false</span>
 <span class="p">);</span>
@@ -323,12 +323,12 @@
 <p>Die Kosten sind die gleichen wie bei der ersten Abfrage</p>
 <p class="rubric">Eine Abfrage, um die Geometrie des Weges zu ermitteln</p>
 <p>Die Ergebnisse von <cite>pgr_dijkstra</cite> müssen mit den Werten der Tabelle ways kombiniert werden.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="n">seq</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">rpad</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">the_geom</span><span class="p">::</span><span class="n">text</span><span class="p">,</span><span class="mi">60</span><span class="p">,</span><span class="s1">&#39; &#39;</span><span class="p">)</span> <span class="n">AS</span> <span class="s2">&quot;the_geom (truncated)&quot;</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SELECT</span> <span class="n">seq</span><span class="p">,</span> <span class="n">edge</span><span class="p">,</span> <span class="n">rpad</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">the_geom</span><span class="p">::</span><span class="n">text</span><span class="p">,</span><span class="mi">60</span><span class="p">,</span><span class="s1">' '</span><span class="p">)</span> <span class="n">AS</span> <span class="s2">"the_geom (truncated)"</span>
 <span class="n">FROM</span> <span class="n">pgr_dijkstra</span><span class="p">(</span>
-  <span class="s1">&#39;SELECT gid as id,</span>
+  <span class="s1">'SELECT gid as id,</span>
           <span class="n">source</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span>
           <span class="n">cost_s</span> <span class="n">AS</span> <span class="n">cost</span><span class="p">,</span> <span class="n">reverse_cost_s</span> <span class="n">AS</span> <span class="n">reverse_cost</span>
-  <span class="n">FROM</span> <span class="n">ways</span><span class="s1">&#39;,</span>
+  <span class="n">FROM</span> <span class="n">ways</span><span class="s1">',</span>
   <span class="mi">100</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span>
   <span class="n">directed</span> <span class="o">=&gt;</span> <span class="n">false</span>
 <span class="p">)</span> <span class="n">AS</span> <span class="n">a</span>
@@ -356,7 +356,7 @@
 <p>Über den Befehl <strong class="command">\q</strong> können Sie psql verlassen.</p>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id6">Was kommt als Nächstes?</a><a class="headerlink" href="#what-next" title="Link zu dieser Überschrift">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Was kommt als Nächstes?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>pgRouting-Webseite</strong> - Besuchen Sie die Projektwebseite <a class="reference external" href="https://pgrouting.org">https://pgrouting.org</a>, um mehr über pgRouting zu erfahren.</p></li>
 <li><p><strong>pgRouting Dokumentation</strong> - Sie finden die aktuellste Dokumentation unter <a class="reference external" href="https://docs.pgrouting.org">https://docs.pgrouting.org</a>.</p></li>
@@ -377,7 +377,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

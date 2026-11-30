@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="it">
+<html lang="it" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>ETF &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>ETF &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=d1116f5b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=45930005"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Indice" href="../genindex.html" />
     <link rel="search" title="Cerca" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,18 +59,20 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://github.com/etf-validator"><img alt="../../_images/logo_ETF.png" class="align-right" src="../../_images/logo_ETF.png" /></a>
+  <a class="reference external image-reference" href="https://github.com/etf-validator"><img alt="../../_images/logo_ETF.png" class="align-right" src="../../_images/logo_ETF.png" />
+</a>
 <section id="etf">
-<h1>ETF<a class="headerlink" href="#etf" title="Link a questa intestazione">¶</a></h1>
+<h1>ETF<a class="headerlink" href="#etf" title="Link to this heading">¶</a></h1>
 <p>ETF è un framework di test open source per la validazione di dati e API in Infrastrutture di Dati Spaziali (IDS). Viene utilizzato da produttori di dati ed è incluso in software di terze parti per testare la conformità di dati, metadati e API geospaziali.</p>
 <section id="about">
-<h2>A proposito di<a class="headerlink" href="#about" title="Link a questa intestazione">¶</a></h2>
+<h2>A proposito di<a class="headerlink" href="#about" title="Link to this heading">¶</a></h2>
 <p>Gli obiettivi nella progettazione del software ETF sono stati quelli di creare report dei test che fossero di facile comprensione e auto-esplicativi, nonché di essere in grado di validare grandi quantità di dati, di dimensioni fino a diverse centinaia di GB. Per gestire le diverse attività di validazione e presentarle in un report unificato, l’architettura è modulare e si possono utilizzare diversi motori di test. I motori di test attualmente supportati sono i seguenti: SoapUI per testare servizi web, il database BaseX per testare dati XML, TEAM Engine per validare servizi WFS e OGC Web APIs utilizzando i test OGC CITE, NeoTL Engine per testare servizi WFS, OGC Web API e set di dati.</p>
 <p>ETF è il framework utilizzato dall’INSPIRE Reference Validator per validare metadati, dataset e servizi rispetto ai requisiti INSPIRE. ETF è inoltre ampiamente utilizzato in Germania dalle Autorità Topografiche dei Länder per validare i propri dataset. Altri Stati Membri dell’Unione Europea (UE) utilizzano ETF per consentire ai loro produttori di dati di testare le proprie risorse rispetto agli specifici requisiti nazionali. Infine, alcuni strumenti software includono nel loro flusso la validazione basata sulle API di ETF.</p>
-<a class="reference internal image-reference" href="../../_images/ETF_screenshot.png"><img alt="screenshot di ETF" class="align-right" src="../../_images/ETF_screenshot.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../../_images/ETF_screenshot.png"><img alt="screenshot di ETF" class="align-right" src="../../_images/ETF_screenshot.png" style="width: 500px;" />
+</a>
 </section>
 <section id="core-features">
-<h2>Caratteristiche Principali<a class="headerlink" href="#core-features" title="Link a questa intestazione">¶</a></h2>
+<h2>Caratteristiche Principali<a class="headerlink" href="#core-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><dl class="simple">
 <dt>Risorse testabili</dt><dd><ul>
@@ -131,7 +131,7 @@
 </ul>
 </section>
 <section id="details">
-<h2>Dettagli<a class="headerlink" href="#details" title="Link a questa intestazione">¶</a></h2>
+<h2>Dettagli<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
 <p><strong>Sito web:</strong> <a class="reference external" href="https://github.com/etf-validator">https://github.com/etf-validator</a></p>
 <p><strong>Licenza:</strong> EUPL 1.2</p>
 <p><strong>Versione Software:</strong> 2.0.0</p>
@@ -147,7 +147,7 @@
 </div>
 </section>
 <section id="quickstart">
-<h2>Guida rapida<a class="headerlink" href="#quickstart" title="Link a questa intestazione">¶</a></h2>
+<h2>Guida rapida<a class="headerlink" href="#quickstart" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="../quickstart/ETF_quickstart.html"><span class="doc">Guida rapida</span></a></p></li>
 </ul>
@@ -165,7 +165,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

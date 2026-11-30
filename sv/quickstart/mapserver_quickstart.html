@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="sv">
+<html lang="sv" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Snabbstart för MapServer &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>Snabbstart för MapServer &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=f17309c7"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=55d7b627"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Sök" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,15 +59,17 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://mapserver.org"><img alt="../../_images/logo_mapserver.png" class="align-right" src="../../_images/logo_mapserver.png" /></a>
-<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" /></a>
+  <a class="reference external image-reference" href="https://mapserver.org"><img alt="../../_images/logo_mapserver.png" class="align-right" src="../../_images/logo_mapserver.png" />
+</a>
+<a class="reference external image-reference" href="https://www.osgeo.org"><img alt="../../_images/OSGeo_project.png" class="align-right" src="../../_images/OSGeo_project.png" />
+</a>
 <section id="mapserver-quickstart">
-<h1>Snabbstart för MapServer<a class="headerlink" href="#mapserver-quickstart" title="Permalink till denna rubrik">¶</a></h1>
+<h1>Snabbstart för MapServer<a class="headerlink" href="#mapserver-quickstart" title="Link to this heading">¶</a></h1>
 <p>MapServer is an <a class="reference external" href="https://opensource.org/">Open Source</a> server based
 application that allows you to publish geographic map images and vector data
 through the Internet using <a class="reference external" href="https://www.ogc.org/standards">OGC Standards</a>
 such as <a class="reference external" href="https://www.ogc.org/standards/wms">Web Map Service (WMS)</a>, <a class="reference external" href="https://www.ogc.org/standards/wfs">Web Feature Service (WFS)</a> and <a class="reference external" href="https://www.ogc.org/standards/wcs">Web Coverage Service (WCS)</a>.</p>
-<div class="contents local topic" id="contents">
+<nav class="contents local" id="contents">
 <p class="topic-title">Innehåll</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#configure-mapserver-using-the-mapfile-configuration-file" id="id1">Konfigurera MapServer med hjälp av konfigurationsfilen Mapfile</a></p></li>
@@ -80,19 +80,19 @@ such as <a class="reference external" href="https://www.ogc.org/standards/wms">W
 <li><p><a class="reference internal" href="#publish-your-data-as-ogc-wms-web-map-service" id="id6">Publicera dina data som OGC WMS (Web Map Service)</a></p></li>
 <li><p><a class="reference internal" href="#what-next" id="id7">What next?</a></p></li>
 </ul>
-</div>
+</nav>
 <section id="configure-mapserver-using-the-mapfile-configuration-file">
-<h2><a class="toc-backref" href="#id1">Konfigurera MapServer med hjälp av konfigurationsfilen Mapfile</a><a class="headerlink" href="#configure-mapserver-using-the-mapfile-configuration-file" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Konfigurera MapServer med hjälp av konfigurationsfilen Mapfile</a><a class="headerlink" href="#configure-mapserver-using-the-mapfile-configuration-file" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Observera</p>
 <p><strong>Vad får jag lära mig?</strong> I det här avsnittet får du lära dig vad en Mapfile är och hur du konfigurerar den så att MapServer kan servera en shapefil som bilder med hjälp av WMS-begäranden.</p>
 </div>
 <section id="what-is-a-mapfile">
-<h3>Vad är en Mapfile?<a class="headerlink" href="#what-is-a-mapfile" title="Permalink till denna rubrik">¶</a></h3>
+<h3>Vad är en Mapfile?<a class="headerlink" href="#what-is-a-mapfile" title="Link to this heading">¶</a></h3>
 <p>Mapfile &lt;<a class="reference external" href="https://mapserver.org/mapfile/index.html">https://mapserver.org/mapfile/index.html</a>&gt;`_ är den konfigurationsfil som MapServer använder för att återge geospatiala data som bilder eller vektordata. Dess huvudsyfte är att definiera vilka lager som kan ritas, hur nödvändiga data ska läsas och hur de ska återges (t.ex. färg, symbol, etikett osv.).</p>
 </section>
 <section id="creating-my-first-mapfile">
-<h3>Skapar min första Mapfile<a class="headerlink" href="#creating-my-first-mapfile" title="Permalink till denna rubrik">¶</a></h3>
+<h3>Skapar min första Mapfile<a class="headerlink" href="#creating-my-first-mapfile" title="Link to this heading">¶</a></h3>
 <ol class="arabic">
 <li><p>Open any text editor (e.g. <span class="menuselection">Accessories ‣
 FeatherPad</span>).</p></li>
@@ -100,31 +100,31 @@ FeatherPad</span>).</p></li>
 <code class="file docutils literal notranslate"><span class="pre">/home/user/mapserver_quickstart.map</span></code></p>
 <p>Lägg in följande innehåll i den:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MAP</span>
-  <span class="n">NAME</span> <span class="s2">&quot;MAPSERVER_QUICKSTART&quot;</span>
+  <span class="n">NAME</span> <span class="s2">"MAPSERVER_QUICKSTART"</span>
   <span class="n">EXTENT</span> <span class="o">-</span><span class="mi">137</span> <span class="mi">29</span> <span class="o">-</span><span class="mi">53</span> <span class="mi">88</span>
   <span class="n">UNITS</span> <span class="n">DD</span>
-  <span class="n">SHAPEPATH</span> <span class="s2">&quot;/usr/local/share/data/natural_earth2/&quot;</span>
+  <span class="n">SHAPEPATH</span> <span class="s2">"/usr/local/share/data/natural_earth2/"</span>
   <span class="n">SIZE</span> <span class="mi">800</span> <span class="mi">600</span>
 
   <span class="n">IMAGETYPE</span> <span class="n">PNG24</span>
 
   <span class="n">PROJECTION</span>
-    <span class="s2">&quot;init=epsg:4326&quot;</span>
+    <span class="s2">"init=epsg:4326"</span>
   <span class="n">END</span>
 
   <span class="n">WEB</span>
     <span class="n">METADATA</span>
-      <span class="n">ows_title</span> <span class="s2">&quot;MapServer Quickstart&quot;</span>
-      <span class="n">ows_enable_request</span> <span class="s2">&quot;*&quot;</span>
-      <span class="n">ows_srs</span> <span class="s2">&quot;EPSG:4326 EPSG:25832 EPSG:25833&quot;</span>
+      <span class="n">ows_title</span> <span class="s2">"MapServer Quickstart"</span>
+      <span class="n">ows_enable_request</span> <span class="s2">"*"</span>
+      <span class="n">ows_srs</span> <span class="s2">"EPSG:4326 EPSG:25832 EPSG:25833"</span>
     <span class="n">END</span>
   <span class="n">END</span>
 
   <span class="n">LAYER</span>
-    <span class="n">NAME</span> <span class="s2">&quot;Countries&quot;</span>
+    <span class="n">NAME</span> <span class="s2">"Countries"</span>
     <span class="n">STATUS</span> <span class="n">ON</span>
     <span class="n">TYPE</span> <span class="n">POLYGON</span>
-    <span class="n">DATA</span> <span class="s2">&quot;ne_10m_admin_0_countries&quot;</span>
+    <span class="n">DATA</span> <span class="s2">"ne_10m_admin_0_countries"</span>
     <span class="n">CLASS</span>
       <span class="n">STYLE</span>
         <span class="n">COLOR</span> <span class="mi">246</span> <span class="mi">241</span> <span class="mi">223</span>
@@ -168,7 +168,7 @@ images).</p></li>
 </section>
 </section>
 <section id="render-a-map-image-with-mapserver-using-a-wms-getmap-request">
-<h2><a class="toc-backref" href="#id2">Rendera en kartbild med MapServer med hjälp av en WMS <strong>GetMap</strong>-begäran</a><a class="headerlink" href="#render-a-map-image-with-mapserver-using-a-wms-getmap-request" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Rendera en kartbild med MapServer med hjälp av en WMS <strong>GetMap</strong>-begäran</a><a class="headerlink" href="#render-a-map-image-with-mapserver-using-a-wms-getmap-request" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Observera</p>
 <p><strong>Vad får jag lära mig?</strong> Du kommer att lära dig att rendera en bild med lager från en kartfil med MapServer med hjälp av en OGC WMS-begäran.</p>
@@ -179,7 +179,8 @@ images).</p></li>
 </div>
 <p>Vad betyder ovanstående? Om vi uttrycker det i enkla ord är det en <a class="reference external" href="https://www.ogc.org/standards/wms">Web Map Service (WMS)</a> <strong>GetMap</strong>-begäran som säger till MapServer att ”<em>använda följande kartfil för att rendera de angivna lagren som en png-bild baserat på vissa användartillhandahållna parametrar som bildstorlek, geografisk utsträckning, projektion etc.</em>”. Alla lager som anges i egenskapen ”<em>&amp;LAYERS=…</em>” och som har <em>STATUS ON</em> i Mapfile kommer att renderas utöver alla lager med <em>STATUS DEFAULT</em>. Resultatet ser ut på följande sätt:</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/mapserver_map.png"><img alt="../../_images/mapserver_map.png" src="../../_images/mapserver_map.png" style="width: 560.0px; height: 420.0px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/mapserver_map.png"><img alt="../../_images/mapserver_map.png" src="../../_images/mapserver_map.png" style="width: 560.0px; height: 420.0px;" />
+</a>
 </div></blockquote>
 <div class="admonition note">
 <p class="admonition-title">Observera</p>
@@ -187,7 +188,7 @@ images).</p></li>
 </div>
 </section>
 <section id="render-a-map-image-with-mapserver-using-the-command-line">
-<h2><a class="toc-backref" href="#id3">Rendera en kartbild med MapServer med hjälp av kommandoraden</a><a class="headerlink" href="#render-a-map-image-with-mapserver-using-the-command-line" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Rendera en kartbild med MapServer med hjälp av kommandoraden</a><a class="headerlink" href="#render-a-map-image-with-mapserver-using-the-command-line" title="Link to this heading">¶</a></h2>
 <p>Även om MapServer är inriktat på webbapplikationer kan det också producera bilder på kommandoraden. Detta kan vara användbart om du letar efter repetitiv mappning eller vid felsökning.</p>
 <p>Open a terminal (<span class="menuselection">System Tools ‣ QTerminal</span>) and type:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">map2img</span> <span class="o">-</span><span class="n">m</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">user</span><span class="o">/</span><span class="n">mapserver_quickstart</span><span class="o">.</span><span class="n">map</span> <span class="o">-</span><span class="n">o</span> <span class="o">/</span><span class="n">home</span><span class="o">/</span><span class="n">user</span><span class="o">/</span><span class="n">Documents</span><span class="o">/</span><span class="n">mymap</span><span class="o">.</span><span class="n">png</span>
@@ -197,17 +198,17 @@ images).</p></li>
 <a class="reference external" href="file:///home/user/Documents/mymap.png">file:///home/user/Documents/mymap.png</a>.</p>
 </section>
 <section id="add-a-new-layer-to-the-mapfile-to-serve-a-local-shapefile">
-<h2><a class="toc-backref" href="#id4">Lägg till ett nytt lager i Mapfile för att betjäna en lokal Shapefile</a><a class="headerlink" href="#add-a-new-layer-to-the-mapfile-to-serve-a-local-shapefile" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Lägg till ett nytt lager i Mapfile för att betjäna en lokal Shapefile</a><a class="headerlink" href="#add-a-new-layer-to-the-mapfile-to-serve-a-local-shapefile" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Observera</p>
 <p><strong>Vad får jag lära mig?</strong> Du får lära dig hur du lägger till en ny objektdefinition för lager i din Mapfile.</p>
 </div>
 <p>Vi ska nu lägga till ett nytt lager i vår Mapfile. Före den sista <em>END</em>-satsen i kartfilen lägger du till följande lagerkonfiguration:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LAYER</span>
-  <span class="n">NAME</span> <span class="s2">&quot;Lakes&quot;</span>
+  <span class="n">NAME</span> <span class="s2">"Lakes"</span>
   <span class="n">STATUS</span> <span class="n">ON</span>
   <span class="n">TYPE</span> <span class="n">POLYGON</span>
-  <span class="n">DATA</span> <span class="s2">&quot;ne_10m_lakes&quot;</span>
+  <span class="n">DATA</span> <span class="s2">"ne_10m_lakes"</span>
   <span class="n">CLASS</span>
     <span class="n">STYLE</span>
       <span class="n">COLOR</span> <span class="mi">153</span> <span class="mi">179</span> <span class="mi">204</span>
@@ -223,11 +224,12 @@ images).</p></li>
 </div>
 <p>Den bild som återges av MapServer ser ut som vår tidigare karta, men med tillägg av sjöarna från vårt nya lager:</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/mapserver_lakes.png"><img alt="../../_images/mapserver_lakes.png" src="../../_images/mapserver_lakes.png" style="width: 560.0px; height: 420.0px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/mapserver_lakes.png"><img alt="../../_images/mapserver_lakes.png" src="../../_images/mapserver_lakes.png" style="width: 560.0px; height: 420.0px;" />
+</a>
 </div></blockquote>
 </section>
 <section id="style-a-layer-using-mapfile-configurations">
-<h2><a class="toc-backref" href="#id5">Utforma ett lager med hjälp av Mapfile-konfigurationer</a><a class="headerlink" href="#style-a-layer-using-mapfile-configurations" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Utforma ett lager med hjälp av Mapfile-konfigurationer</a><a class="headerlink" href="#style-a-layer-using-mapfile-configurations" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Observera</p>
 <p><strong>Vad får jag lära mig?</strong> Du kommer att få se ett exempel på styling av element i ett lager beroende på några av dess dataegenskaper.</p>
@@ -244,11 +246,11 @@ the significance of the lakes. We can use this as a way to render
 the lakes differently. In the LAYER object, we’ll add another CLASS object
 just before our current one:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">LAYER</span>
-  <span class="n">NAME</span> <span class="s2">&quot;Lakes&quot;</span>
+  <span class="n">NAME</span> <span class="s2">"Lakes"</span>
   <span class="n">STATUS</span> <span class="n">ON</span>
   <span class="n">TYPE</span> <span class="n">POLYGON</span>
-  <span class="n">DATA</span> <span class="s2">&quot;ne_10m_lakes&quot;</span>
-  <span class="n">CLASSITEM</span> <span class="s2">&quot;ScaleRank&quot;</span>
+  <span class="n">DATA</span> <span class="s2">"ne_10m_lakes"</span>
+  <span class="n">CLASSITEM</span> <span class="s2">"ScaleRank"</span>
   <span class="n">CLASS</span>
     <span class="n">EXPRESSION</span> <span class="o">/</span><span class="mi">0</span><span class="o">|</span><span class="mi">1</span><span class="o">/</span>
     <span class="n">STYLE</span>
@@ -267,7 +269,8 @@ just before our current one:</p>
 <p>Vad gör vårt nya CLASS-objekt? Det säger i princip till MapServer att rita de element som har egenskapen ”ScaleRank” lika med ”0” eller ”1” med en svart kontur. Class-objekt läses alltid uppifrån och ned för varje element som ska ritas. När en funktion matchar det ”EXPRESSION” som anges i en klass, kommer den klassen att rendera funktionen. Om funktionen inte matchar en klass kontrolleras nästa klass. Om en feature inte matchar någon klass renderas den inte alls, men om den sista klassen i ett lager inte innehåller något EXPRESSION fungerar den klassen som standard. Egenskapen LAYER ”CLASSITEM” talar om för MapServer vilket attribut som ska användas vid utvärdering av EXPRESSIONs som definieras i CLASS-objekten.</p>
 <p>Resultatet av detta nya tillägg bör göra att de stora sjöarna i vår kartbild återges med en svart kontur:</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/mapserver_lakes_scalerank.png"><img alt="../../_images/mapserver_lakes_scalerank.png" src="../../_images/mapserver_lakes_scalerank.png" style="width: 560.0px; height: 420.0px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/mapserver_lakes_scalerank.png"><img alt="../../_images/mapserver_lakes_scalerank.png" src="../../_images/mapserver_lakes_scalerank.png" style="width: 560.0px; height: 420.0px;" />
+</a>
 </div></blockquote>
 <div class="admonition note">
 <p class="admonition-title">Observera</p>
@@ -275,10 +278,10 @@ just before our current one:</p>
 </div>
 </section>
 <section id="publish-your-data-as-ogc-wms-web-map-service">
-<h2><a class="toc-backref" href="#id6">Publicera dina data som OGC WMS (Web Map Service)</a><a class="headerlink" href="#publish-your-data-as-ogc-wms-web-map-service" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Publicera dina data som OGC WMS (Web Map Service)</a><a class="headerlink" href="#publish-your-data-as-ogc-wms-web-map-service" title="Link to this heading">¶</a></h2>
 <p>MapServer stöder olika OGC-standarder som OGC WMS, WFS eller WCS. Med OGC WMS kan du publicera dina data som en karttjänst och integrera tjänsten i ett Desktop GIS som QGIS eller i en webbklient som OpenLayers eller Mapbender.</p>
 <section id="using-qgis-desktop-to-load-your-ogc-wms">
-<h3>Använda QGIS Desktop för att ladda din OGC WMS<a class="headerlink" href="#using-qgis-desktop-to-load-your-ogc-wms" title="Permalink till denna rubrik">¶</a></h3>
+<h3>Använda QGIS Desktop för att ladda din OGC WMS<a class="headerlink" href="#using-qgis-desktop-to-load-your-ogc-wms" title="Link to this heading">¶</a></h3>
 <ol class="arabic">
 <li><p>Starta QGIS via <span class="menuselection">Geospatial ‣ Desktop GIS ‣ QGIS Desktop</span></p></li>
 <li><p>Gå till <span class="menuselection">Lager ‣ Lägg till lager ‣ Lägg till WMS/WMTS-lager</span>.</p></li>
@@ -288,11 +291,12 @@ just before our current one:</p>
 </li>
 </ol>
 <p>Sedan kan du ansluta till din tjänst och lägga till ett eller flera lager från tjänsten i ditt QGIS-projekt. Om du väljer lagret med ID 0 kan du ladda hela tjänsten med alla lager på en gång.</p>
-<a class="reference internal image-reference" href="../../_images/mapserver_load_wms_to_qgis.png"><img alt="../../_images/mapserver_load_wms_to_qgis.png" src="../../_images/mapserver_load_wms_to_qgis.png" style="width: 560.0px; height: 382.2px;" /></a>
+<a class="reference internal image-reference" href="../../_images/mapserver_load_wms_to_qgis.png"><img alt="../../_images/mapserver_load_wms_to_qgis.png" src="../../_images/mapserver_load_wms_to_qgis.png" style="width: 560.0px; height: 382.2px;" />
+</a>
 </section>
 </section>
 <section id="what-next">
-<h2><a class="toc-backref" href="#id7">What next?</a><a class="headerlink" href="#what-next" title="Permalink till denna rubrik">¶</a></h2>
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">What next?</a><a class="headerlink" href="#what-next" title="Link to this heading">¶</a></h2>
 <p>Det här är ett enkelt exempel, men du kan göra mycket, mycket mer. MapServer-projektets webbplats innehåller många resurser som hjälper dig att komma igång. Här är några resurser att kolla in nästa gång:</p>
 <ul class="simple">
 <li><p>Läs <a class="reference external" href="https://mapserver.org/introduction.html#introduction">Introduktion till MapServer</a>.</p></li>
@@ -315,7 +319,7 @@ just before our current one:</p>
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="hu">
+<html lang="hu" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Indítható OSGeoLive USB meghajtó létrehozása &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>Indítható OSGeoLive USB meghajtó létrehozása &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=b9d7de72"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=ea187aaa"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Tárgymutató" href="../genindex.html" />
     <link rel="search" title="Keresés" href="../search.html" />
     <link rel="copyright" title="Minden jog fenntartva" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -62,18 +60,18 @@
           <div class="body" role="main">
             
   <section id="creating-an-osgeolive-bootable-usb-flash-drive">
-<h1>Indítható OSGeoLive USB meghajtó létrehozása<a class="headerlink" href="#creating-an-osgeolive-bootable-usb-flash-drive" title="Hivatkozás erre a fejezetcímre">¶</a></h1>
+<h1>Indítható OSGeoLive USB meghajtó létrehozása<a class="headerlink" href="#creating-an-osgeolive-bootable-usb-flash-drive" title="Link to this heading">¶</a></h1>
 <p>Ez a gyorstalpaló ismerteti egy betölthető OSGeoLive USB meghajtó preferált létrehozását. Az USB-ről történő rendszer indítás gyorsabb mint a DVD-ről és az USB meghajtó konfigurálható, hogy megőrizze az adatokat két használat között (ezt perzisztenciának nevezzük).</p>
 <p>Úgy tapasztaltuk, hogy számos váratlan fordulat lehet és számos trükk szükséges az USB meghajtó elkészítéséhez. Dokumentáltuk, amit tudunk, de valószínűleg további trükkök és problémák lehetnek. A legújabb trükköket itt találja: <a class="reference external" href="https://wiki.osgeo.org/wiki/Live_GIS_Disc_Quick_Start_for_USB">https://wiki.osgeo.org/wiki/Live_GIS_Disc_Quick_Start_for_USB</a></p>
 <section id="requirements">
-<h2>Követelmények<a class="headerlink" href="#requirements" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Követelmények<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Egy USB meghajtó (8+ GB ajánlott).</p></li>
 <li><p>Egy OSGeoLive ISO kép (a <a class="reference internal" href="../download.html"><span class="doc">OSGeoLive downloads</span></a> címről töltheti le) vagy egy DVD-ről konvertálhatja.</p></li>
 </ul>
 </section>
 <section id="creating-bootable-usb-drive-with-dd-under-linux">
-<h2>Indítható USB meghajtó létrehozása Linux-on <code class="docutils literal notranslate"><span class="pre">dd</span></code> paranccsal<a class="headerlink" href="#creating-bootable-usb-drive-with-dd-under-linux" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Indítható USB meghajtó létrehozása Linux-on <code class="docutils literal notranslate"><span class="pre">dd</span></code> paranccsal<a class="headerlink" href="#creating-bootable-usb-drive-with-dd-under-linux" title="Link to this heading">¶</a></h2>
 <p>Az OSGeoLive 10.5 és későbbi ISO állományok „isohybrid”-ek (és az amd64-hez az UEFI betöltést is támogatják). Linux-on ezek az állományok közvetlenül az USB blokk eszközre írhatók a <code class="docutils literal notranslate"><span class="pre">dd</span></code> parancssori segédprogrammal:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">sudo dd if=osgeolive-10.5-amd64.iso of=/dev/sdX bs=4M; sync</span>
 </pre></div>
@@ -90,7 +88,7 @@
 </div>
 </section>
 <section id="creating-bootable-usb-drive-with-ubuntu-startup-disk-creator">
-<h2>Indítható USB meghajtó létrehozása az Ubuntu Startup Disk Creator-ral<a class="headerlink" href="#creating-bootable-usb-drive-with-ubuntu-startup-disk-creator" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Indítható USB meghajtó létrehozása az Ubuntu Startup Disk Creator-ral<a class="headerlink" href="#creating-bootable-usb-drive-with-ubuntu-startup-disk-creator" title="Link to this heading">¶</a></h2>
 <p>(Ez a javasolt eljárás az USB létrehozásához. Használható a Ubuntu-hoz és az Ubuntu variánsokhoz mint például az OSGeoLive.)</p>
 <div class="admonition note">
 <p class="admonition-title">Megjegyzés</p>
@@ -100,22 +98,25 @@
 <p>Indítsa a gépét egy újabb Ubuntu/Xbuntu disztribúció betöltésével. Ezt megteheti az OSGeoLive DVD-ről, ahogy leírtuk a <a class="reference internal" href="osgeolive_quickstart.html"><span class="doc">Első lépések az OSGeoLive-val</span></a> részben.</p>
 <p>Dugja be az USB meghajtót a számítógépébe.</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/usb_select.png"><img alt="../../_images/usb_select.png" src="../../_images/usb_select.png" style="width: 305.2px; height: 294.0px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/usb_select.png"><img alt="../../_images/usb_select.png" src="../../_images/usb_select.png" style="width: 305.2px; height: 294.0px;" />
+</a>
 </div></blockquote>
 <p>válassza <span class="menuselection">System Tools ‣ Startup Disk Creator</span> menüpontot, vagy keresse a Unity asztalon a <cite>Startup Disk Creator</cite> ikont.</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/usb_set_params.png"><img alt="../../_images/usb_set_params.png" src="../../_images/usb_set_params.png" style="width: 333.2px; height: 375.2px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/usb_set_params.png"><img alt="../../_images/usb_set_params.png" src="../../_images/usb_set_params.png" style="width: 333.2px; height: 375.2px;" />
+</a>
 </div></blockquote>
 <p>Válassza az osgeolive vagy az osgeolive-mini ISO image-t amit korábban letöltött.</p>
 <p>Válassza ki az USB meghajtót. Ha van extra szabad hely, akkor módosítsa a tolóka helyzetét, hogy perzisztens tároló területet hozzon létre az USB meghajtón (javasolt). 8GB+ USB meghajtó szükséges, hogy ez a beállítás elérhető legyen.</p>
 <p>Válassza a <span class="guilabel">Make Startup Disk</span>-et</p>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/usb_installing.png"><img alt="../../_images/usb_installing.png" src="../../_images/usb_installing.png" style="width: 302.4px; height: 100.8px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/usb_installing.png"><img alt="../../_images/usb_installing.png" src="../../_images/usb_installing.png" style="width: 302.4px; height: 100.8px;" />
+</a>
 </div></blockquote>
 <p>Várjon kb. 20 percig az USB meghajtó elkészítésére.</p>
 </section>
 <section id="booting-from-the-usb-drive">
-<h2>Indítás az USB meghajtóról:<a class="headerlink" href="#booting-from-the-usb-drive" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Indítás az USB meghajtóról:<a class="headerlink" href="#booting-from-the-usb-drive" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Kezdjen kikapcsolt számítógéppel.</p></li>
 <li><p>Dugja meg az USB meghajtót egy szabad USB csatlakozóba.</p></li>
@@ -136,11 +137,11 @@
 </ol>
 </section>
 <section id="run">
-<h2>Futtatás:<a class="headerlink" href="#run" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Futtatás:<a class="headerlink" href="#run" title="Link to this heading">¶</a></h2>
 <p>Futtassa a leírás szerint: <a class="reference internal" href="osgeolive_quickstart.html"><span class="doc">Első lépések az OSGeoLive-val</span></a></p>
 </section>
 <section id="see-also">
-<h2>Lásd még:<a class="headerlink" href="#see-also" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Lásd még:<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p><a class="reference internal" href="osgeolive_quickstart.html"><span class="doc">Első lépések az OSGeoLive-val</span></a></p></li>
@@ -164,7 +165,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

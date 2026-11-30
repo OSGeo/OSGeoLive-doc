@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="hu">
+<html lang="hu" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>JTS &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>JTS &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=b9d7de72"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=ea187aaa"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Tárgymutató" href="../genindex.html" />
     <link rel="search" title="Keresés" href="../search.html" />
     <link rel="copyright" title="Minden jog fenntartva" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -61,15 +59,17 @@
       <div class="documentwrapper">
           <div class="body" role="main">
             
-  <a class="reference external image-reference" href="https://projects.eclipse.org/projects/locationtech.jts"><img alt="../../_images/logo_jts.png" class="align-right" src="../../_images/logo_jts.png" /></a>
+  <a class="reference external image-reference" href="https://projects.eclipse.org/projects/locationtech.jts"><img alt="../../_images/logo_jts.png" class="align-right" src="../../_images/logo_jts.png" />
+</a>
 <section id="jts">
-<h1>JTS<a class="headerlink" href="#jts" title="Hivatkozás erre a fejezetcímre">¶</a></h1>
+<h1>JTS<a class="headerlink" href="#jts" title="Link to this heading">¶</a></h1>
 <p>A JTS a térbeli predikátumok és függvények nyílt forráskódú könyvtára geometriai adatok feldolgozására. A 2-dimenziós síkon a lineáris geometriai számítások alapvető algoritmusainak teljes, konzisztens és robusztus implementációját biztosítja.</p>
 <p>A JTS tartalmazza a „JTS Test Builder”-t, melynek segítségével a felhasználó egy interaktív felhasználói felületet használhat a tesztek futtatására és a kísérletezésre. A JTS stabilitását egy kiterjedt teszt készlet biztosítja.</p>
 <p>A JTS-t a legtöbb java alapú nyílt forráskódú térinformatikai alkalmazás használja, a <a class="reference internal" href="geos_overview.html"><span class="doc">GEOS</span></a>, mely a JTS egy C++ átírása, melyet a legtöbb C alapú alkalmazás használ. További átírások érhetők el C# és JavaScript nyelvekhez.</p>
-<a class="reference internal image-reference" href="../../_images/jts_screenshot.png"><img alt="jts képernyőképek" class="align-right" src="../../_images/jts_screenshot.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../../_images/jts_screenshot.png"><img alt="jts képernyőképek" class="align-right" src="../../_images/jts_screenshot.png" style="width: 500px;" />
+</a>
 <section id="core-features">
-<h2>Alapfunkciók<a class="headerlink" href="#core-features" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Alapfunkciók<a class="headerlink" href="#core-features" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Geometriai modell (pont, vonal, terület)</p></li>
 <li><p>Geometriai műveletek (pl., metszet, unió, beleesés, stb.)</p></li>
@@ -84,7 +84,7 @@
 </ul>
 </section>
 <section id="supported-formats">
-<h2>Támogatott formátumok<a class="headerlink" href="#supported-formats" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Támogatott formátumok<a class="headerlink" href="#supported-formats" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Well Known Text (WKT) és Well Known Binary (WKB)</p></li>
 <li><p>GML 2</p></li>
@@ -92,13 +92,13 @@
 </ul>
 </section>
 <section id="implemented-standards">
-<h2>Implementált szabványok<a class="headerlink" href="#implemented-standards" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Implementált szabványok<a class="headerlink" href="#implemented-standards" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>OGC Simple Features for SQL (SFSQL)</p></li>
 </ul>
 </section>
 <section id="details">
-<h2>Részletek<a class="headerlink" href="#details" title="Hivatkozás erre a fejezetcímre">¶</a></h2>
+<h2>Részletek<a class="headerlink" href="#details" title="Link to this heading">¶</a></h2>
 <p><strong>Honlap:</strong> <a class="reference external" href="https://projects.eclipse.org/projects/locationtech.jts">https://projects.eclipse.org/projects/locationtech.jts</a></p>
 <p><strong>Licenc:</strong> LGPL</p>
 <p><strong>Támogatott platformok:</strong> Windows, Linux, Mac</p>
@@ -118,7 +118,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>

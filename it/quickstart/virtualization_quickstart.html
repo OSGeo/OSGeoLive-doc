@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
 
-<html lang="it">
+<html lang="it" data-content_root="../">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Esecuzione in una Macchina Virtuale &#8212; OSGeoLive 17.0 Documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/overview.css" />
+    <title>Esecuzione in una Macchina Virtuale &#8212; OSGeoLive 18.0 Documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/overview.css?v=15b8f285" />
     <link rel="stylesheet" type="text/css" href="../../_static/../_themes/overview/static/overview.css" />
-    <script data-url_root="../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-    <script src="../../_static/jquery.js"></script>
-    <script src="../../_static/underscore.js"></script>
-    <script src="../../_static/doctools.js"></script>
-    <script src="../../_static/translations.js"></script>
-    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+    <script src="../../_static/documentation_options.js?v=d1116f5b"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=45930005"></script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Indice" href="../genindex.html" />
     <link rel="search" title="Cerca" href="../search.html" />
     <link rel="copyright" title="Copyright" href="../copyright.html" />
@@ -50,7 +48,7 @@
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
@@ -62,9 +60,9 @@
           <div class="body" role="main">
             
   <section id="running-in-a-virtual-machine">
-<h1>Esecuzione in una Macchina Virtuale<a class="headerlink" href="#running-in-a-virtual-machine" title="Link a questa intestazione">¶</a></h1>
+<h1>Esecuzione in una Macchina Virtuale<a class="headerlink" href="#running-in-a-virtual-machine" title="Link to this heading">¶</a></h1>
 <section id="overview">
-<h2>Panoramica<a class="headerlink" href="#overview" title="Link a questa intestazione">¶</a></h2>
+<h2>Panoramica<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>Questa Guida Rapida descrive un modo per eseguire OSGeoLive in una macchina virtuale (VM) VirtualBox. Per altri metodi, seguire i link della sezione «Vedi anche» qui sotto.</p>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
@@ -72,7 +70,7 @@
 </div>
 </section>
 <section id="prerequisites">
-<h2>Prerequisiti<a class="headerlink" href="#prerequisites" title="Link a questa intestazione">¶</a></h2>
+<h2>Prerequisiti<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
 <p><strong>Software</strong></p>
 <ul>
 <li><p>Scaricare <a class="reference external" href="https://www.virtualbox.org/">Virtual Box</a> per la propria piattaforma e installare il software. Su Windows eseguite il programma di installazione, oppure su sistemi Linux simili a Ubuntu eseguite quanto segue:</p>
@@ -92,59 +90,66 @@
 </div>
 </section>
 <section id="step-1-create-a-virtual-machine">
-<h2>Step 1 : Crea una Macchina Virtuale<a class="headerlink" href="#step-1-create-a-virtual-machine" title="Link a questa intestazione">¶</a></h2>
+<h2>Step 1 : Crea una Macchina Virtuale<a class="headerlink" href="#step-1-create-a-virtual-machine" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Lancia l’appiicazione VirtualBox e clicca <strong>Nuova</strong>. Viene visualizzato il pop up Crea Macchina Virtuale.</p></li>
 </ol>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/virtualbox.png"><img alt="../../_images/virtualbox.png" src="../../_images/virtualbox.png" style="width: 386.5px; height: 291.5px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/virtualbox.png"><img alt="../../_images/virtualbox.png" src="../../_images/virtualbox.png" style="width: 386.5px; height: 291.5px;" />
+</a>
 </div></blockquote>
 <ol class="arabic simple" start="2">
 <li><p>Inserisci un nome come OSGeoLive, e seleziona Linux come «Sistema operativo» e Ubuntu come «Versione» e clicca <strong>Avanti</strong>.</p></li>
 </ol>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/virtualbox_select_name.png"><img alt="../../_images/virtualbox_select_name.png" src="../../_images/virtualbox_select_name.png" style="width: 508.2px; height: 263.2px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/virtualbox_select_name.png"><img alt="../../_images/virtualbox_select_name.png" src="../../_images/virtualbox_select_name.png" style="width: 508.2px; height: 263.2px;" />
+</a>
 </div></blockquote>
 <ol class="arabic simple" start="3">
 <li><p>Nella schermata successiva imposta la memoria a 1024 MB (o più se il tuo computer host ha più di 4GB, come nella schermata qui sotto).</p></li>
 </ol>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/vmdk_memory.png"><img alt="../../_images/vmdk_memory.png" src="../../_images/vmdk_memory.png" style="width: 471.90000000000003px; height: 244.4px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/vmdk_memory.png"><img alt="../../_images/vmdk_memory.png" src="../../_images/vmdk_memory.png" style="width: 471.90000000000003px; height: 244.4px;" />
+</a>
 </div></blockquote>
 <ol class="arabic simple" start="4">
 <li><p>Passare alla schermata successiva e selezionare <strong>Usa un file di disco rigido virtuale esistente</strong>. Fare clic sull’icona della cartella per cercare il file vmdk di OSGeoLive. Selezionare il file, fare clic su <strong>Avanti</strong> e <strong>Crea</strong>.</p></li>
 </ol>
 <blockquote>
 <div><p>Ora dovresti vedere <strong>OSGeoLive</strong> nella lista delle macchine virtuali.</p>
-<a class="reference internal image-reference" href="../../_images/vmdk_disk.png"><img alt="../../_images/vmdk_disk.png" src="../../_images/vmdk_disk.png" style="width: 471.90000000000003px; height: 244.4px;" /></a>
+<a class="reference internal image-reference" href="../../_images/vmdk_disk.png"><img alt="../../_images/vmdk_disk.png" src="../../_images/vmdk_disk.png" style="width: 471.90000000000003px; height: 244.4px;" />
+</a>
 </div></blockquote>
 </section>
 <section id="step-2-configure-vm">
-<h2>Step 2 : Configura la Macchina Virtuale<a class="headerlink" href="#step-2-configure-vm" title="Link a questa intestazione">¶</a></h2>
+<h2>Step 2 : Configura la Macchina Virtuale<a class="headerlink" href="#step-2-configure-vm" title="Link to this heading">¶</a></h2>
 <p><strong>Impostazioni VM</strong></p>
 <ol class="arabic simple">
 <li><p>Una volta creata la macchina virtuale, fare clic sul pulsante <strong>Impostazioni</strong>. Nella sezione <strong>User Interface</strong>, fare clic per selezionare <strong>Show at top of screen</strong> per la barra degli strumenti Mini.</p></li>
 </ol>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/vmdk_user_interface.png"><img alt="../../_images/vmdk_user_interface.png" src="../../_images/vmdk_user_interface.png" style="width: 451.75px; height: 378.3px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/vmdk_user_interface.png"><img alt="../../_images/vmdk_user_interface.png" src="../../_images/vmdk_user_interface.png" style="width: 451.75px; height: 378.3px;" />
+</a>
 </div></blockquote>
 <ol class="arabic simple" start="2">
 <li><p>Accedere alla sezione <strong>Display</strong> e aumentare la memoria video a 32 o 64 MB. In alcuni sistemi operativi host, potrebbe essere necessario «Abilitare l’accelerazione 3D» affinché la visualizzazione funzioni correttamente.</p></li>
 </ol>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/vmdk_display.png"><img alt="../../_images/vmdk_display.png" src="../../_images/vmdk_display.png" style="width: 408.85px; height: 332.15000000000003px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/vmdk_display.png"><img alt="../../_images/vmdk_display.png" src="../../_images/vmdk_display.png" style="width: 408.85px; height: 332.15000000000003px;" />
+</a>
 </div></blockquote>
 <p><strong>Aggiungi cartelle condivise per accedere ai file dall’host</strong></p>
 <ol class="arabic simple" start="3">
 <li><p>Accedere alla sezione <strong>Cartelle condivise</strong> e fare clic su <strong>Aggiungi cartella</strong> (icona verde + sulla destra) per trovare una directory sul computer host che si desidera condividere all’interno della macchina virtuale.</p></li>
 </ol>
 <blockquote>
-<div><a class="reference internal image-reference" href="../../_images/vmdk_shared_folders.png"><img alt="../../_images/vmdk_shared_folders.png" src="../../_images/vmdk_shared_folders.png" style="width: 409.5px; height: 334.1px;" /></a>
+<div><a class="reference internal image-reference" href="../../_images/vmdk_shared_folders.png"><img alt="../../_images/vmdk_shared_folders.png" src="../../_images/vmdk_shared_folders.png" style="width: 409.5px; height: 334.1px;" />
+</a>
 </div></blockquote>
 <p>Puoi scegliere di rendere la cartella condivisa di sola lettura e montata automaticamente. Una volta che il «Percorso della cartella» e il «Nome della cartella» sono definiti, clicca su OK, e ancora OK per finire e chiudere la finestra delle impostazioni.</p>
 </section>
 <section id="step-3-running-the-virtual-machine">
-<h2>Step 1 : Lanciare la Macchina Virtuale<a class="headerlink" href="#step-3-running-the-virtual-machine" title="Link a questa intestazione">¶</a></h2>
+<h2>Step 1 : Lanciare la Macchina Virtuale<a class="headerlink" href="#step-3-running-the-virtual-machine" title="Link to this heading">¶</a></h2>
 <p>Avviare la macchina virtuale facendo clic sul pulsante <strong>Avvia</strong> (freccia verde).</p>
 <ul>
 <li><p>The OSGeo-Live virtual display (i.e., the window size) may be very small, and will not be able to increase until you install Guest Additions.
@@ -171,7 +176,7 @@ When prompted for a password, you should use the default <code class="docutils l
 </div></blockquote>
 </section>
 <section id="step-4-set-osgeolive-user">
-<h2>Passo 4: Impostare l’utente OSGeoLive<a class="headerlink" href="#step-4-set-osgeolive-user" title="Link a questa intestazione">¶</a></h2>
+<h2>Passo 4: Impostare l’utente OSGeoLive<a class="headerlink" href="#step-4-set-osgeolive-user" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Nota</p>
 <p>Alcuni strumenti configurati su OSGeoLive richiedono che «utente» sia nel gruppo «utenti» per poter scrivere nella directory dei dati. Se non è impostato, questi strumenti non funzionano quando vengono eseguiti.</p>
@@ -183,7 +188,7 @@ When prompted for a password, you should use the default <code class="docutils l
 </ol>
 </section>
 <section id="step-5-access-shared-folders">
-<h2>Passo 5: Accesso alle cartelle condivise<a class="headerlink" href="#step-5-access-shared-folders" title="Link a questa intestazione">¶</a></h2>
+<h2>Passo 5: Accesso alle cartelle condivise<a class="headerlink" href="#step-5-access-shared-folders" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>Aggiungetevi al gruppo vboxsf in modo che le cartelle condivise (definite sopra) siano accessibili eseguendo una finestra di terminale:</p>
 <p><code class="docutils literal notranslate"><span class="pre">user&#64;osgeolive:~$</span> <span class="pre">sudo</span> <span class="pre">usermod</span> <span class="pre">-a</span> <span class="pre">-G</span> <span class="pre">vboxsf</span> <span class="pre">user</span></code></p>
@@ -191,7 +196,7 @@ When prompted for a password, you should use the default <code class="docutils l
 </ul>
 </section>
 <section id="step-6-mount-shared-folder">
-<h2>Passo 6: Montare la cartella condivisa<a class="headerlink" href="#step-6-mount-shared-folder" title="Link a questa intestazione">¶</a></h2>
+<h2>Passo 6: Montare la cartella condivisa<a class="headerlink" href="#step-6-mount-shared-folder" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>Nell’esempio precedente, abbiamo definito un percorso di cartella condivisa sul sistema host e l’abbiamo chiamata «GIS» nelle impostazioni della VM. La cartella condivisa apparirà nel file system sotto /media/sf_GIS/. Per montare questa cartella nella home directory dell’utente, per esempio, in un terminale esegui:</p>
 <p><code class="docutils literal notranslate"><span class="pre">user&#64;osgeolive:~$</span> <span class="pre">mkdir</span> <span class="pre">GIS</span></code></p>
@@ -202,11 +207,11 @@ When prompted for a password, you should use the default <code class="docutils l
 <p>Congratulazioni, ora OSGeoLive dovrebbe essere in esecuzione in una macchina virtuale.</p>
 </section>
 <section id="next-steps">
-<h2>Passi successivi:<a class="headerlink" href="#next-steps" title="Link a questa intestazione">¶</a></h2>
+<h2>Passi successivi:<a class="headerlink" href="#next-steps" title="Link to this heading">¶</a></h2>
 <p>Perché non provare a eseguire alcune applicazioni, come descritto in <a class="reference external" href="https://live.osgeo.org/en/quickstart/osgeolive_quickstart.html">OSGeoLive Quickstart</a></p>
 </section>
 <section id="see-also">
-<h2>Vedere anche:<a class="headerlink" href="#see-also" title="Link a questa intestazione">¶</a></h2>
+<h2>Vedere anche:<a class="headerlink" href="#see-also" title="Link to this heading">¶</a></h2>
 <blockquote>
 <div><ul class="simple">
 <li><p>Pagine wiki OSGeo: <a class="reference external" href="https://wiki.osgeo.org/wiki/Live_GIS_Virtual_Machine">Altri modi per creare una macchina virtuale</a></p></li>
@@ -229,7 +234,7 @@ When prompted for a password, you should use the default <code class="docutils l
 	<font size="-2">
 		<div id="translations">
 		<!-- alphabetical order -->
-              <a href="javascript:defaultRedirect('en')">English</a> |   <a href="javascript:defaultRedirect('de')">Deutsch</a> |   <a href="javascript:defaultRedirect('es')">Español</a> |   <a href="javascript:defaultRedirect('fi')">Suomen kieli</a> |   <a href="javascript:defaultRedirect('fr')">Français</a> |   <a href="javascript:defaultRedirect('hu')">Hungarian</a> |   <a href="javascript:defaultRedirect('it')">Italiano</a> |   <a href="javascript:defaultRedirect('ja')">日本語</a> |   <a href="javascript:defaultRedirect('sv')">Svenska</a>
+            
 		</div>
 	</font>
     </div>
