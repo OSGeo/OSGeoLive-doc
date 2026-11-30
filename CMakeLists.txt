@@ -101,29 +101,28 @@ execute_process(
 # TODO: figure out how to support this
 #  "el"   "hu"  "id"  "zh")
 #---------------------------------------------
+option(ALL_LANG "Set ON|OFF (default=ON) to build all translated languages" ON)
+
 set(PROJECT_LANGUAGES "de" "es" "en" "fi" "fr" "hu" "it" "ja" "nl" "pt" "sv" "tr" "zh_Hans")
 set(PROJECT_LANGUAGES_TRANSLATED "de" "es" "en" "fi" "fr" "hu" "it" "ja" "nl" "sv" "zh_Hans")
 
 foreach(lang ${PROJECT_LANGUAGES})
   string(TOUPPER ${lang} val)
-  if ("${val}" IN_LIST PROJECT_LANGUAGES_TRANSLATED AND ALL_LANG)
-    option(${val} "Set ON|OFF (default=ON) build ${lang} Documentation" ON)
-  else()
-    option(${val} "Set ON|OFF (default=OFF) build ${lang} Documentation" OFF)
-  endif()
+  option(${val} "Set ON|OFF (default=OFF) build ${lang} Documentation" OFF)
 endforeach()
-# English is allways built
-set(EN ON)
 
 #---------------------------------------------
-# Catching the language options to be build
+# Catching the languages to be built
+# English is always built
 #---------------------------------------------
+set(PROJECT_BUILD_LANGUAGES "en")
 foreach(lang ${PROJECT_LANGUAGES})
   string(TOUPPER ${lang} opt)
-  if (${opt})
+  if (${opt} OR (ALL_LANG AND "${lang}" IN_LIST PROJECT_LANGUAGES_TRANSLATED))
     list(APPEND PROJECT_BUILD_LANGUAGES ${lang})
   endif()
 endforeach()
+list(REMOVE_DUPLICATES PROJECT_BUILD_LANGUAGES)
 
 if("${PROJECT_BUILD_LANGUAGES}" STREQUAL "")
   message(ERROR "No documentation languages found")
@@ -186,8 +185,6 @@ option(BUILD_SINGLEHTML "Set ON|OFF (default=OFF) to build Documentation library
 option(BUILD_MAN "Set ON|OFF (default=OFF) to build Documentation library tree as MAN page" OFF)
 option(BUILD_EPUB "Set ON|OFF (default=OFF) to build Documentation library tree as EPUB page" OFF)
 option(BUILD_DUMMY "Set ON|OFF (default=OFF) for debugging purposes" OFF)
-
-option(ALL_LANG "Set ON|OFF (default=ON) to build all translated languages" ON)
 
 # get the ON options of the Sphinx formats
 foreach(opt BUILD_HTML BUILD_LATEX BUILD_MAN BUILD_SINGLEHTML BUILD_EPUB BUILD_DUMMY BUILD_LINKCHECK BUILD_LOCALE)

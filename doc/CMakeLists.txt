@@ -125,8 +125,8 @@ add_custom_target(doc
     COMMENT "Building documentation with Sphinx")
 
 foreach (format ${PROJECT_DOC_TARGETS})
-    add_custom_target(${format} ALL
-        COMMENT "Building documentation with Sphinx")
+    add_custom_target("${format}" ALL
+      COMMENT "Building ${format} documentation with Sphinx")
 
     configure_file("forward.html" "${DOCUMENTATION_BUILD_DIR}/${format}/index.html")
 
