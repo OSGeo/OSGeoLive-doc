@@ -8,7 +8,7 @@
 DIR=$(git rev-parse --show-toplevel)
 pushd "${DIR}" > /dev/null || exit
 pushd build > /dev/null || exit
-cmake -DHTML=ON -DFI=ON -DIT=ON -DJA=ON -DES=ON -DFR=ON -DSV=ON -DDE=ON -DHU=ON -DOSGeoLiveDoc_DEBUG=ON ..
+cmake -DSPHINX_FLAGS='-j auto' ..
 make
 popd
 bash scripts/clean-images.sh

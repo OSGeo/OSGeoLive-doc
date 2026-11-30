@@ -79,28 +79,30 @@ To build onto Focal Fossa, you will need `specific packages <https://github.com/
    cd OSGeoLive-doc
    mkdir build
    cd build
-   cmake -DHTML=ON ..
+   cmake -DALL_LANG=OFF ..
    make
    cd ..
 
-The output is in `build/doc/_build/html/`
+The output is in `build/_build/html/`
 
 5. Generate another language documentation
 ::
    cd build
-   cmake -DHTML=ON -DFR=ON ..
+   cmake -DALL_LANG=OFF -DFR=ON ..
    make
    cd ..
 
-Adding -DFR=ON adds the French language, adding another -DES=ON adds Spanish, and so on.
-The output is also in `build/doc/_build/html/`
+With ALL_LANG off, adding -DFR=ON adds the French language, adding another -DES=ON adds Spanish, and so on.
+The output is also in `build/_build/html/`
 
-6. To build all available languages
+6. To build all translated languages
 ::
    cd build
-   cmake -DHTML=ON -DALL_LANG=ON ..
+   cmake ..
    make
    cd ..
+
+ALL_LANG is ON by default. Languages outside the translated set (nl, pt, tr, zh_Hans) can be added with flags such as -DNL=ON.
 
 7. *Optional*: reduce the size of the generated documentation
 ::

@@ -55,13 +55,6 @@ jobs:
           # if the change involves a link (TODO eneable when detecting which link is making it stall)
           # if git diff HEAD^ "locale/${{ matrix.language }}" | grep "http" | grep -q "+" ; then echo "CHK_LINK=true" >> $GITHUB_ENV; fi
 
-      - name: Install python
-        if: env.PROCESS == 'true' || env.CHK_LINK == 'true'
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-
       - name: Install dependencies
         if: env.PROCESS == 'true' || env.CHK_LINK == 'true'
         run: |
@@ -77,7 +70,7 @@ jobs:
         run: |
           mkdir build
           cd build
-          cmake -DHTML=ON -DLINKCHECK=ON -DDE=ON -DES=ON -DFI=ON -DFR=ON -DHU=ON -DJA=ON -DIT=ON -DPT=ON -DSV=ON -DTR=ON -DNL=ON -DZH_HANS=ON ..
+          cmake -DBUILD_LINKCHECK=ON -DNL=ON -DPT=ON -DTR=ON -DZH_HANS=ON ..
 
       - name: test documentation
         if: env.PROCESS == 'true'

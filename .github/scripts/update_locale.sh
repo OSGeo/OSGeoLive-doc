@@ -1,20 +1,15 @@
 #!/bin/bash
-# ------------------------------------------------------------------------------
-# pgRouting Scripts
-# Copyright(c) pgRouting Contributors
-#
-# Update the locale files
-# ------------------------------------------------------------------------------
-
-
+# This file is part of the pgRouting project.
+# Copyright (c) 2021-2026 pgRouting developers
+# License: GPL-2 See https://github.com/pgRouting/pgrouting/blob/main/LICENSE
 
 DIR=$(git rev-parse --show-toplevel)
 
 pushd "${DIR}" > /dev/null || exit 1
 
+mkdir -p build
 pushd build > /dev/null || exit 1
-cmake -DLOCALE=ON ..
-
+cmake -DBUILD_HTML=OFF -DBUILD_LOCALE=ON ..
 make locale
 popd > /dev/null || exit 1
 
@@ -29,7 +24,9 @@ cp build/presentation/locale_changes_po.txt build/presentation/locale_changes_po
 perl -pe 's/(.*)en\/LC_MESSAGES(.*)/$1pot$2t/' < build/presentation/locale_changes_po.txt >> build/presentation/locale_changes_po_pot.txt  # .pot files
 
 # Remove obsolete entries #~ from .po files
-bash scripts/remove_obsolete_entries.sh
+find locale -type f -name '*.po' -exec sh -c '
+    msgattrib --no-wrap --no-obsolete -o "$1" "$1"
+  ' sh {} \;
 
 # Remove duplicate string locations
 perl -i -ne 'print unless (defined($prev) && ($_ eq $prev)); $prev=$_' locale/pot/*.pot
