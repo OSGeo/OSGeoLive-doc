@@ -26,6 +26,14 @@ set(PROJECT_SUBDIRS
     )
 
 
+# configured documentation tools and intermediate build results
+# SPHINX_BUILD_DIR is set in the top-level CMakeLists.txt (build/_build)
+set(DOCUMENTATION_BUILD_DIR "${SPHINX_BUILD_DIR}")
+set(DOCUMENTATION_SOURCE_DIR "${CMAKE_CURRENT_BINARY_DIR}")
+
+message(STATUS "DOCUMENTATION_BUILD_DIR = ${DOCUMENTATION_BUILD_DIR}")
+message(STATUS "DOCUMENTATION_SOURCE_DIR = ${DOCUMENTATION_SOURCE_DIR}")
+
 file(READ ${CMAKE_SOURCE_DIR}/menuselections.conf PROJECT_menuselections)
 
 #---------------------------------------------
@@ -39,11 +47,11 @@ foreach (dir ${PROJECT_SUBDIRS})
     add_subdirectory(${dir})
 endforeach()
 
-foreach (f ${PROJECT_FILES})
+foreach (file ${PROJECT_FILES})
     if (PROJECT_VERBOSE_DEBUG)
-        message(STATUS "    Adding file ${f}")
+        message(STATUS "    Adding file ${file}")
     endif()
-    configure_file(${f} ${f})
+    configure_file(${file} ${file})
 endforeach()
 
 add_subdirectory(images)
@@ -95,7 +103,9 @@ if (LOCALE)
         -b gettext
 
          # the location of the documentation to be build
-        "${CMAKE_CURRENT_BINARY_DIR}"
+        "${DOCUMENTATION_BUILD_DIR}"
+
+         # the location of the pot files
         "${CMAKE_SOURCE_DIR}/locale/pot"
 
         COMMAND sphinx-intl update -d ${CMAKE_SOURCE_DIR}/locale -l en > locale_changes.txt
@@ -114,34 +124,36 @@ endif()
 add_custom_target(doc
     COMMENT "Building documentation with Sphinx")
 
-foreach (target ${PROJECT_DOC_TARGETS})
-    add_custom_target(${target} ALL
+foreach (format ${PROJECT_DOC_TARGETS})
+    add_custom_target(${format} ALL
         COMMENT "Building documentation with Sphinx")
 
-    configure_file("forward.html" "${SPHINX_BUILD_DIR}/${target}/index.html")
+    configure_file("forward.html" "${DOCUMENTATION_BUILD_DIR}/${format}/index.html")
 
     foreach (lang ${PROJECT_BUILD_LANGUAGES})
-        add_custom_target(
-            "${target}-${lang}"
-            COMMAND ${SPHINX_EXECUTABLE}
+      add_custom_target(
+        "${format}-${lang}"
+        COMMAND ${SPHINX_EXECUTABLE}
+        -c ${CMAKE_CURRENT_BINARY_DIR}
+        -d ${CMAKE_CURRENT_BINARY_DIR}/doctrees
+        -b ${format}
+        -D language='${lang}'
+        ${sphinx_flags}
 
-            -b ${target}
-            -c "${CMAKE_CURRENT_BINARY_DIR}"
-            -j auto
-            -v
-            -D language='${lang}'
+        # the location of the documentation to be build
+        "${DOCUMENTATION_SOURCE_DIR}"
 
-            # the location of the documentation to be build
-            "${CMAKE_CURRENT_BINARY_DIR}"
+        # Where the documentations is written
+        "${DOCUMENTATION_BUILD_DIR}/${format}/${lang}"
 
-            #where the documentations is written
-            "${SPHINX_BUILD_DIR}/${target}/${lang}"
+        COMMENT "Generating ${format}/${lang} documentation"
+        SOURCES ${PROJECT_DOC_FILES}  ${PROJECT_IMG_FILES}
+        DEPENDS ${PROJECT_DOC_FILES}  ${PROJECT_IMG_FILES}
+        DEPENDS overview/overview.rst metrics.rst
+      )
+      add_dependencies(${format} "${format}-${lang}")
 
-            DEPENDS overview/overview.rst metrics.rst
-
-            COMMENT "Generating ${target}/${lang} documentation ..."
-            )
-        add_dependencies("${target}" "${target}-${lang}")
     endforeach()
-    add_dependencies(doc "${target}")
+    add_dependencies(doc "${format}")
+
 endforeach()
