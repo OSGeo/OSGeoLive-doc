@@ -55,6 +55,12 @@ jobs:
           # if the change involves a link
           if git diff HEAD^ "locale/${{ matrix.language }}" | grep "http" | grep -q "+" ; then echo "CHK_LINK=true" >> $GITHUB_ENV; fi
 
+      - name: Install python
+        if: env.PROCESS == 'true' || env.CHK_LINK == 'true'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
       - name: Install dependencies
         if: env.PROCESS == 'true' || env.CHK_LINK == 'true'
         run: |
