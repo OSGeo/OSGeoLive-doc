@@ -1,20 +1,9 @@
-cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
-if ( ${CMAKE_SOURCE_DIR} STREQUAL ${CMAKE_BINARY_DIR} )
+cmake_minimum_required(VERSION 3.22 FATAL_ERROR)
+
+if (${CMAKE_SOURCE_DIR} STREQUAL ${CMAKE_BINARY_DIR})
     message(FATAL_ERROR "In-source builds not allowed.
     Please make a new directory (called a build directory) and run CMake from there.
     You may need to remove CMakeCache.txt." )
-endif()
-
-if(POLICY CMP0144)
-    cmake_policy(SET CMP0144 OLD)
-endif()
-
-if(POLICY CMP0167)
-    cmake_policy(SET CMP0167 OLD)
-endif()
-
-if(POLICY CMP0148)
-    cmake_policy(SET CMP0148 OLD)
 endif()
 
 #---------------------------------------------
@@ -22,18 +11,6 @@ endif()
 #---------------------------------------------
 
 project(OSGeoLiveDoc LANGUAGES NONE)
-set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
-include(Macros)
-
-
-set(iso_size "4.4" CACHE STRING "for osgeolive-X.X.iso")
-set(vm_7z_size "7.0" CACHE STRING "for osgeo-vm-X.X.7z")
-set(req_hd_size "22" CACHE STRING "required hard disk space")
-
-
-#---------------------------------------------
-#---------------------------------------------
-#---------------------------------------------
 
 #---------------------------------------------
 # Setting the version number
@@ -45,118 +22,72 @@ set(OSGeoLiveDoc_VERSION_DEV "dev")
 set(OSGeoLiveDoc_VERSION "${OSGeoLiveDoc_VERSION_MAJOR}.${OSGeoLiveDoc_VERSION_MINOR}.${OSGeoLiveDoc_VERSION_MINOR}${OSGeoLiveDoc_VERSION_DEV}")
 set(OSGeoLiveDoc_NAME "OSGeoLive")
 
+#---------------------------------------------
+#---------------------------------------------
+#---------------------------------------------
+
+set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+include(Macros)
+
+#---------------------------------------------
+#---------------------------------------------
+#---------------------------------------------
+
+set(iso_size "4.4" CACHE STRING "for osgeolive-X.X.iso")
+set(vm_7z_size "7.0" CACHE STRING "for osgeo-vm-X.X.7z")
+set(req_hd_size "22" CACHE STRING "required hard disk space")
+
+
+#---------------------------------------------
+#---------------------------------------------
+#---------------------------------------------
 
 #---------------------------------------------
 # minimum versions
 #---------------------------------------------
 set(SPHINX_MINIMUM_VERSION "4.0")
 
+message(STATUS "SPHINX_MINIMUM_VERSION=${SPHINX_MINIMUM_VERSION}")
 
 #---------------------------------------------
-# Fining sphinx
+# Checking for prerequisites
 #---------------------------------------------
-find_package(Sphinx ${SPHINX_MINIMUM_VERSION} REQUIRED)
-if (NOT SPHINX_FOUND)
-    message(WARNING "Sphinx not found. Cannot generate documentation!")
-#elseif (SPHINX_VERSION VERSION_LESS SPHINX_MINIMUM_VERSION)
-#    message(WARNING "Your Sphinx version is too old!
-#    This project requires Sphinx v1.0 or above to produce
-#    proper documentation (you have v${SPHINX_VERSION}).
-#    You will get output but it will have errors.")
+
+#---------------------------------------------
+#---------------------------------------------
+# Sphinx
+#---------------------------------------------
+#---------------------------------------------
+
+find_program(SPHINX_EXECUTABLE
+  NAMES sphinx-build
+  DOC "Sphinx Documentation Builder (sphinx-doc.org)"
+)
+
+if (NOT SPHINX_EXECUTABLE)
+  message(WARNING "Sphinx not found.
+  Building without user's documentation")
+  return()
 endif()
 
-option(OSGeoLiveDoc_DEBUG
-    "Set ON|OFF (default=OFF) to display basic DEBUG" OFF)
-
-option(OSGeoLiveDoc_VERBOSE_DEBUG
-    "Set ON|OFF (default=OFF) to display detailed DEBUG" OFF)
+set(SPHINX_FLAGS "" CACHE STRING "Flags to pass to sphinx-build")
+separate_arguments(sphinx_flags UNIX_COMMAND "${SPHINX_FLAGS}")
 
 #---------------------------------------------
 #---------------------------------------------
 # Perl
 #---------------------------------------------
 #---------------------------------------------
-include(FindPerl)
-if(NOT PERL_EXECUTABLE)
-    message(FATAL_ERROR " Please check your Perl installation.")
-endif(NOT PERL_EXECUTABLE)
+find_package(Perl REQUIRED)
 
 execute_process(
     COMMAND ${PERL_EXECUTABLE} -MDateTime -e ""
     ERROR_QUIET RESULT_VARIABLE DATETIME_STAUS
     )
-
-
 #---------------------------------------------
 #---------------------------------------------
 #---------------------------------------------
-#---------------------------------------------
-
-# Kind of output
-# http://www.sphinx-doc.org/en/stable/builders.html
-
-#---------------------------------------------
-#---------------------------------------------
-#---------------------------------------------
-#---------------------------------------------
-option(ALL_DOC
-    "Set ON|OFF (default=OFF) to build all documentation styles (exept LOCALE)" OFF)
-
-option(HTML
-    "Set ON|OFF (default=OFF) to build Documentation library tree as HTML" OFF)
-
-option(DIRHTML
-    "Set ON|OFF (default=OFF) to build Documentation library tree as DIRHTML
-    STATUS: the navigation does not work " OFF
-    )
-
-option(SINGLEHTML
-    "Set ON|OFF (default=OFF) to build Documentation library tree as a single HTML file" OFF
-    )
-
-option(PICKLE
-    "Set ON|OFF (default=OFF) to build Documentation library tree as PICKLE" OFF)
-
-option(JSON
-    "Set ON|OFF (default=OFF) to build Documentation library tree as JSON page" OFF)
-
-option(HTMLHELP
-    "Set ON|OFF (default=OFF) to build Documentation library tree as HTMLHELP page" OFF)
-
-option(DUMMY
-    "Set ON|OFF (default=OFF) to build Documentation library tree as DUMMY page" OFF)
-
-option(LATEX
-    "Set ON|OFF (default=OFF) to build Documentation library tree as LATEX page" OFF)
-
-option(LINKCHECK
-    "Set ON|OFF (default=OFF) to build Documentation library tree as LINKCHECK page" OFF)
-
-option(LOCALE
-    "Set ON|OFF (default=OFF) to build the locale files of all languages.
-    All other options are ignored
-    All supported languages are considered" OFF
-    )
-
-foreach(opt HTML DIRHTML SINGLEHTML PICKLE JSON HTMLHELP LATEX LINKCHECK)
-    if (${${opt}} OR ALL_DOC)
-        string(TOLOWER ${opt} val)
-        list(APPEND OSGeoLiveDoc_DOC_TARGETS ${val})
-    endif()
-endforeach()
-
-message(STATUS "OSGeoLiveDoc_DOC_TARGETS = ${OSGeoLiveDoc_DOC_TARGETS}")
-
-
-
-
-
-#---------------------------------------------
-#---------------------------------------------
-#---------------------------------------------
-
-# LANGUAGES SETINGS
-
+# LANGUAGES SETTINGS
 #---------------------------------------------
 #---------------------------------------------
 #---------------------------------------------
@@ -170,44 +101,36 @@ message(STATUS "OSGeoLiveDoc_DOC_TARGETS = ${OSGeoLiveDoc_DOC_TARGETS}")
 # TODO: figure out how to support this
 #  "el"   "hu"  "id"  "zh")
 #---------------------------------------------
-set(OSGeoLiveDoc_SUPPORTED_LANGUAGES "de" "es" "fi" "fr" "hu" "it" "ja" "nl" "pt" "sv" "tr" "zh_Hans")
-set(OSGeoLiveDoc_ENGLISH "en")
+set(PROJECT_LANGUAGES "de" "es" "en" "fi" "fr" "hu" "it" "ja" "nl" "pt" "sv" "tr" "zh_Hans")
+set(PROJECT_LANGUAGES_TRANSLATED "de" "es" "en" "fi" "fr" "hu" "it" "ja" "nl" "sv" "zh_Hans")
 
-#---------------------------------------------
-# Language options
-#---------------------------------------------
-option(ALL_LANG
-    "Set ON|OFF (default=OFF) to build all documentation supported languages
-    ${OSGeoLiveDoc_SUPPORTED_LANGUAGES}" OFF)
-
-foreach(lang ${OSGeoLiveDoc_SUPPORTED_LANGUAGES})
-    string(TOUPPER ${lang} val)
-    option(${val}
-        "Set ON|OFF (default=OFF) build ${lang} Documentation" OFF)
+foreach(lang ${PROJECT_LANGUAGES})
+  string(TOUPPER ${lang} val)
+  if ("${val}" IN_LIST PROJECT_LANGUAGES_TRANSLATED AND ALL_LANG)
+    option(${val} "Set ON|OFF (default=ON) build ${lang} Documentation" ON)
+  else()
+    option(${val} "Set ON|OFF (default=OFF) build ${lang} Documentation" OFF)
+  endif()
 endforeach()
+# English is allways built
+set(EN ON)
 
 #---------------------------------------------
 # Catching the language options to be build
 #---------------------------------------------
-list(APPEND OSGeoLiveDoc_BUILD_LANGUAGES  ${OSGeoLiveDoc_ENGLISH})
-foreach(lang ${OSGeoLiveDoc_SUPPORTED_LANGUAGES})
-    string(TOUPPER ${lang} opt)
-    if (${opt} OR ALL_LANG)
-        list(APPEND OSGeoLiveDoc_BUILD_LANGUAGES ${lang})
-    endif()
+foreach(lang ${PROJECT_LANGUAGES})
+  string(TOUPPER ${lang} opt)
+  if (${opt})
+    list(APPEND PROJECT_BUILD_LANGUAGES ${lang})
+  endif()
 endforeach()
 
-
-#---------------------------------------------
-# All languages po files are to be generated
-#---------------------------------------------
-set (SPHINXINTL_LANGUAGE  ${OSGeoLiveDoc_ENGLISH})
-if(LOCALE)
-    foreach(lang ${OSGeoLiveDoc_SUPPORTED_LANGUAGES})
-        set(SPHINXINTL_LANGUAGE "${SPHINXINTL_LANGUAGE},${lang}")
-    endforeach()
-    set(OSGeoLiveDoc_LANGUAGES ${OSGeoLiveDoc_ENGLISH})
+if("${PROJECT_BUILD_LANGUAGES}" STREQUAL "")
+  message(ERROR "No documentation languages found")
+  return()
 endif()
+
+message(STATUS "PROJECT_BUILD_LANGUAGES = ${PROJECT_BUILD_LANGUAGES}")
 
 
 #------------------------------------------
@@ -237,9 +160,51 @@ INSERT_INTO_MAP("zh_Hans" "中文")
 message(STATUS "OSGeoLiveDoc_BUILD_LANGUAGES = ${OSGeoLiveDoc_BUILD_LANGUAGES}")
 message(STATUS "SPHINXINTL_LANGUAGE = ${SPHINXINTL_LANGUAGE}")
 
+
 #---------------------------------------------
 #---------------------------------------------
 #---------------------------------------------
+#---------------------------------------------
+
+# Kind of output
+# http://www.sphinx-doc.org/en/stable/builders.html
+
+#---------------------------------------------
+#---------------------------------------------
+#---------------------------------------------
+#---------------------------------------------
+
+option(BUILD_HTML "Set ON|OFF (default=OFF) to build Documentation library tree as HTML" ON)
+option(BUILD_PDF "Set ON|OFF (default=OFF) to build Documentation library tree as PDF" OFF)
+option(BUILD_LOCALE "Set ON|OFF (default=OFF) to build the locale files" OFF)
+option(BUILD_LINKCHECK "Set ON|OFF (default=OFF) to build Documentation library tree as LINKCHECK page" OFF)
+
+
+# not quite sure how these look
+option(BUILD_LATEX "Set ON|OFF (default=OFF) to build Documentation library tree as PDF" OFF)
+option(BUILD_SINGLEHTML "Set ON|OFF (default=OFF) to build Documentation library tree as SINGLE HTML" OFF)
+option(BUILD_MAN "Set ON|OFF (default=OFF) to build Documentation library tree as MAN page" OFF)
+option(BUILD_EPUB "Set ON|OFF (default=OFF) to build Documentation library tree as EPUB page" OFF)
+option(BUILD_DUMMY "Set ON|OFF (default=OFF) for debugging purposes" OFF)
+
+option(ALL_LANG "Set ON|OFF (default=ON) to build all translated languages" ON)
+
+# get the ON options of the Sphinx formats
+foreach(opt BUILD_HTML BUILD_LATEX BUILD_MAN BUILD_SINGLEHTML BUILD_EPUB BUILD_DUMMY BUILD_LINKCHECK BUILD_LOCALE)
+  if (${${opt}} OR WITH_ALL_DOC)
+    string(TOLOWER ${opt} val)
+    string(REPLACE "build_" "" val ${val})
+    list(APPEND PROJECT_DOC_TARGETS ${val})
+  endif()
+endforeach()
+
+if("${PROJECT_DOC_TARGETS}" STREQUAL "")
+  message(ERROR "- No documentation targets found")
+  return()
+endif()
+
+message(STATUS "PROJECT_DOC_TARGETS = ${PROJECT_DOC_TARGETS}")
+
 
 # The list of projects to be documented
 include(Projects)

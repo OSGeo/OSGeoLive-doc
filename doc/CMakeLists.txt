@@ -3,7 +3,7 @@
 #---------------------
 # Files
 #---------------------
-set(OSGeoLiveDoc_FILES
+set(PROJECT_FILES
     #"disclaimer.rst"
     "osgeo_contact.rst"
     "index.rst"
@@ -20,27 +20,27 @@ set(OSGeoLiveDoc_FILES
 #---------------------
 # Directories
 #---------------------
-set(OSGeoLiveDoc_SUBDIRS
+set(PROJECT_SUBDIRS
     "quickstart"
     "overview"
     )
 
 
-  file(READ ${CMAKE_SOURCE_DIR}/menuselections.conf OSGeoLiveDoc_menuselections)
+file(READ ${CMAKE_SOURCE_DIR}/menuselections.conf PROJECT_menuselections)
 
 #---------------------------------------------
 # Adding the documentation subdirectories & files
 #---------------------------------------------
 
-foreach (dir ${OSGeoLiveDoc_SUBDIRS})
-    if (OSGeoLiveDoc_DEBUG)
+foreach (dir ${PROJECT_SUBDIRS})
+    if (PROJECT_DEBUG)
         message(STATUS "   Adding directory ${dir}")
     endif()
     add_subdirectory(${dir})
 endforeach()
 
-foreach (f ${OSGeoLiveDoc_FILES})
-    if (OSGeoLiveDoc_VERBOSE_DEBUG)
+foreach (f ${PROJECT_FILES})
+    if (PROJECT_VERBOSE_DEBUG)
         message(STATUS "    Adding file ${f}")
     endif()
     configure_file(${f} ${f})
@@ -114,13 +114,13 @@ endif()
 add_custom_target(doc
     COMMENT "Building documentation with Sphinx")
 
-foreach (target ${OSGeoLiveDoc_DOC_TARGETS})
+foreach (target ${PROJECT_DOC_TARGETS})
     add_custom_target(${target} ALL
         COMMENT "Building documentation with Sphinx")
 
     configure_file("forward.html" "${SPHINX_BUILD_DIR}/${target}/index.html")
 
-    foreach (lang ${OSGeoLiveDoc_BUILD_LANGUAGES})
+    foreach (lang ${PROJECT_BUILD_LANGUAGES})
         add_custom_target(
             "${target}-${lang}"
             COMMAND ${SPHINX_EXECUTABLE}
