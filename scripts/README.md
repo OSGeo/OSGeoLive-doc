@@ -19,15 +19,16 @@ Output statuses:
 
 - `OK`: enabled project (`document? = Y`) matches the files.
 - `MISMATCH`: enabled project has missing/extra overview/quickstart files.
-- `DISABLED`: disabled project (`document? = N`) with no docs/files mismatch.
-- `DISABLED-MISMATCH`: disabled project where CSV says `Y` but the doc file is missing.
-- `DISABLED-HAS-DOCS`: disabled project that still has overview/quickstart doc files present.
+- `DISABLED`: disabled project (`document? = N`, not marked retired) with no docs/files mismatch.
+- `DISABLED-MISMATCH` / `DISABLED-HAS-DOCS`: same as above, but docs/files mismatch or leftover docs exist.
+- `RETIRED`: retired project (`document? = N`, with `retired`/last-version marker) with no docs/files mismatch.
+- `RETIRED-MISMATCH` / `RETIRED-HAS-DOCS`: retired project with missing expected docs or leftover docs present.
 
 The script exits with code `1` when an enabled project has a mismatch.
 
 ## `fix_disabled_projects_info.py`
 
-Fixes `DISABLED-MISMATCH` rows in `projects_info.csv` when the CSV says `Y` but the corresponding doc file is missing.
+Fixes `DISABLED-MISMATCH` / `RETIRED-MISMATCH` rows in `projects_info.csv` when the CSV says `Y` but the corresponding doc file is missing.
 
 - missing `doc/overview/<slug>_overview.rst` → sets `Overview?` to `N`
 - missing `doc/quickstart/<slug>_quickstart.rst` → sets `Quickstart?` to `N`
@@ -42,7 +43,7 @@ python3 scripts/check_consistency_projects_info.py | python3 scripts/fix_disable
 python3 scripts/check_consistency_projects_info.py | python3 scripts/fix_disabled_projects_info.py
 ```
 
-It reads `DISABLED-MISMATCH` rows from the piped input and updates only those slugs.
+It reads `DISABLED-MISMATCH` / `RETIRED-MISMATCH` rows from the piped input and updates only those slugs.
 
 ## `remove-retired-docs.sh`
 

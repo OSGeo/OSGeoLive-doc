@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 OSGeoLive Developers
-"""Fix projects_info.csv for disabled projects whose docs do not exist.
+"""Fix projects_info.csv for disabled/retired projects whose docs do not exist.
 
 For rows where document? is N, this sets Overview?/Quickstart? to N when the
 corresponding doc file is missing but CSV says Y.
@@ -8,7 +8,7 @@ corresponding doc file is missing but CSV says Y.
 Usage:
   python3 scripts/check_consistency_projects_info.py | python3 scripts/fix_disabled_projects_info.py [--dry-run] [projects_info.csv]
 
-The script reads DISABLED-MISMATCH rows from piped input and updates only those slugs.
+The script reads DISABLED-MISMATCH/RETIRED-MISMATCH rows from piped input and updates only those slugs.
 By default the CSV file is updated in place.
 """
 
@@ -50,7 +50,7 @@ def slugs_from_stdin() -> set[str]:
             continue
         if "|" in line:
             parts = [p.strip() for p in line.split("|")]
-            if len(parts) >= 3 and parts[0] == "DISABLED-MISMATCH":
+            if len(parts) >= 3 and parts[0] in {"DISABLED-MISMATCH", "RETIRED-MISMATCH"}:
                 slugs.add(parts[2])
         else:
             # Allow plain slug lines as input.
@@ -67,7 +67,7 @@ def main() -> int:
 
     selected = slugs_from_stdin()
     if not selected:
-        print("No DISABLED-MISMATCH entries found in piped input.")
+        print("No DISABLED-MISMATCH/RETIRED-MISMATCH entries found in piped input.")
         return 0
 
     csv_path = Path(args.csv)
@@ -116,7 +116,7 @@ def main() -> int:
             lines[i] = new_line + ("\n" if raw.endswith("\n") else "")
 
     if changed == 0:
-        print("No disabled-project mismatches to fix.")
+        print("No disabled/retired mismatches to fix.")
         return 0
 
     if args.dry_run:

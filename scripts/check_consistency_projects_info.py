@@ -47,8 +47,10 @@ def main() -> int:
 
         doc_flag = yn(parts[0])
         slug = parts[1]
+        version = parts[2].strip() if len(parts) > 2 else ""
         quickstart_csv = yn(parts[3]) if len(parts) > 3 else "?"
         overview_csv = yn(parts[4]) if len(parts) > 4 else "?"
+        last_version = parts[6].strip() if len(parts) > 6 else ""
         name = parts[11].strip() if len(parts) > 11 else slug
 
         if not slug or slug.lower() == "slug":
@@ -76,17 +78,20 @@ def main() -> int:
             status = "MISMATCH" if problems else "OK"
         else:
             # Disabled/retired entries: report missing docs or leftover docs.
+            is_retired = version.lower().startswith("retir") or bool(last_version)
+            label = "RETIRED" if is_retired else "DISABLED"
+
             if overview_csv == "Y" and overview_file_flag == "N":
                 problems.append("missing-overview")
             if quickstart_csv == "Y" and quickstart_file_flag == "N":
                 problems.append("missing-quickstart")
 
             if problems:
-                status = "DISABLED-MISMATCH"
+                status = f"{label}-MISMATCH"
             elif overview_file_flag == "Y" or quickstart_file_flag == "Y":
-                status = "DISABLED-HAS-DOCS"
+                status = f"{label}-HAS-DOCS"
             else:
-                status = "DISABLED"
+                status = label
 
         if problems and doc_flag == "Y":
             mismatches += 1
