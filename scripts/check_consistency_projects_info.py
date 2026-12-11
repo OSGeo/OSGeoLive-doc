@@ -75,12 +75,18 @@ def main() -> int:
                 problems.append("extra-quickstart")
             status = "MISMATCH" if problems else "OK"
         else:
-            # Disabled/retired entries: report only if files unexpectedly exist/missing.
+            # Disabled/retired entries: report missing docs or leftover docs.
             if overview_csv == "Y" and overview_file_flag == "N":
                 problems.append("missing-overview")
             if quickstart_csv == "Y" and quickstart_file_flag == "N":
                 problems.append("missing-quickstart")
-            status = "DISABLED" if not problems else "DISABLED-MISMATCH"
+
+            if problems:
+                status = "DISABLED-MISMATCH"
+            elif overview_file_flag == "Y" or quickstart_file_flag == "Y":
+                status = "DISABLED-HAS-DOCS"
+            else:
+                status = "DISABLED"
 
         if problems and doc_flag == "Y":
             mismatches += 1

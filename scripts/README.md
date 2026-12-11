@@ -19,8 +19,9 @@ Output statuses:
 
 - `OK`: enabled project (`document? = Y`) matches the files.
 - `MISMATCH`: enabled project has missing/extra overview/quickstart files.
-- `DISABLED`: disabled project (`document? = N`) with no reported mismatch.
+- `DISABLED`: disabled project (`document? = N`) with no docs/files mismatch.
 - `DISABLED-MISMATCH`: disabled project where CSV says `Y` but the doc file is missing.
+- `DISABLED-HAS-DOCS`: disabled project that still has overview/quickstart doc files present.
 
 The script exits with code `1` when an enabled project has a mismatch.
 
