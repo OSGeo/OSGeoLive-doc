@@ -24,3 +24,21 @@ Output statuses:
 
 The script exits with code `1` when an enabled project has a mismatch.
 
+## `fix_disabled_projects_info.py`
+
+Fixes `DISABLED-MISMATCH` rows in `projects_info.csv` when the CSV says `Y` but the corresponding doc file is missing.
+
+- missing `doc/overview/<slug>_overview.rst` → sets `Overview?` to `N`
+- missing `doc/quickstart/<slug>_quickstart.rst` → sets `Quickstart?` to `N`
+
+This script is intended to be used with piped input from the consistency check:
+
+```bash
+# preview
+python3 scripts/check_consistency_projects_info.py | python3 scripts/fix_disabled_projects_info.py --dry-run
+
+# apply
+python3 scripts/check_consistency_projects_info.py | python3 scripts/fix_disabled_projects_info.py
+```
+
+It reads `DISABLED-MISMATCH` rows from the piped input and updates only those slugs.
