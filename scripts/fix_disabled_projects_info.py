@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) OSGeoLive Developers
+# Copyright (c) 2026 OSGeoLive Developers
 """Fix projects_info.csv for disabled projects whose docs do not exist.
 
 For rows where document? is N, this sets Overview?/Quickstart? to N when the
