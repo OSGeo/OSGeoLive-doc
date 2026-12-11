@@ -74,3 +74,14 @@ Usage (from the repository root):
 ```bash
 python3 scripts/retire_project.py <project-slug>
 ```
+
+## `get_images_size.sh`
+
+Prints image sizes in CSV format (`Width, Height, File`) using ImageMagick `identify`.
+
+Usage (from the repository root):
+
+```bash
+bash scripts/get_images_size.sh doc/images/projects/qgis/logo_qgis.png
+bash scripts/get_images_size.sh doc/images/projects/*/logo*
+```
