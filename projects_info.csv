@@ -77,7 +77,6 @@ Y | osm | josm (svn18969) | Y | Y | Navigation and Maps | | OpenStreetMap Tools 
 # Spatial Tools | | | | | | | | | | | |
 ###################### | | | | | | | | | | | |
 # OSGeo Projects | | | | | | | | | | | |
-N | ossim | 2.9.1 | N | N | Spatial Tools | | Image Processing | ossim | http://www.ossim.org/ | OSGeo_project | OSSIM | Y
 Y | otb | 8.1.0 | Y | Y | Spatial Tools | | Image Processing | otb | https://www.orfeo-toolbox.org/ | OSGeo_project | OTB | Y
 # OSGeo Community | | | | | | | | | | | |
 # Others | | | | | | | | | | | |
@@ -114,13 +113,18 @@ Y | proj | 9.4.1 | Y | Y | Geospatial Libraries | | Coordinate Reference System 
 Y | owslib | 0.33.0 | Y | Y | Geospatial Libraries | | Python Client for OGC Services | owslib | https://owslib.readthedocs.io/ | OSGeo_community | OWSLib | Y
 # Others | | | | | | | | | | | |
 Y | jts | NA | N | Y | Geospatial Libraries | | Java Topology Suite | jts-topo-suite | https://projects.eclipse.org/projects/locationtech.jts | | JTS | Y
-N | pdal | 2.6.2 | N | N | Geospatial Libraries | | Pointcloud and LiDAR Data Access | pdal | https://pdal.io | | PDAL | Y
 ###################### | | | | | | | | | | | |
 # Geospatial Standards | | | | | | | | | | | |
 ###################### | | | | | | | | | | | |
 # Others | | | | | | | | | | | |
 Y | ogc | NA | N | Y | Geospatial Standards | | Open Geospatial Consortium | | https://www.ogc.org | | OGC | Y
 Y | inspire | NA | N | Y | Geospatial Standards | | Infrastructure for Spatial Information in Europe | | https://inspire.ec.europa.eu/about-inspire/563 | | INSPIRE | Y
+###################### | | | | | | | | | | | |
+# No docs | | | | | | | | | | | |
+###################### | | | | | | | | | | | |
+N | tomcat | | N | N | | | | | | | | N
+N | pdal | 2.6.2 | N | N | Geospatial Libraries | | Pointcloud and LiDAR Data Access | pdal | https://pdal.io | | PDAL | Y
+N | ossim | 2.9.1 | N | N | Spatial Tools | | Image Processing | ossim | http://www.ossim.org/ | OSGeo_project | OSSIM | Y
 ###################### | | | | | | | | | | | |
 # RETIRED | | | | | | | | | | | |
 ###################### | | | | | | | | | | | |
@@ -136,17 +140,16 @@ N | mapfish | retired | N | N | | 7.9 | Web Mapping Framework, retired after OSG
 N | mapguide | retired | N | N | | 5 | Web Service, not included after OSGeoLive 5.0 (to save disk space) | mapguide | https://mapguide.osgeo.org/ | OSGeo_project | MapGuide Open Source | N
 N | mapwindow | retired | N | N | Other software of interest (not available Live) | 8.5 | Microsoft Windows based Desktop GIS | mapwindow | | | MapWindow GIS Lite | N
 N | tilemill | retired | N | N | | 9.5 | Styling and Publishing, retired after OSGeoLive 9.5 | | http://www.tilemill.com | | TileMill | N
-N | tomcat | | N | N | | | | | | | | N
 N | webworldwind | retired | N | N | | 12 | | | http://webworldwind.org/ | | WebWorldWind | N
 N | geokettle | retired | N | N | Spatial Tools | 11 | ETL (Extract, Transform and Load) Tool | geokettle | http://www.geokettle.org/ | | GeoKettle | N
 N | iris | retired | N | N | Geospatial Libraries | 11 | Meteorology and Climatology | python-iris | http://scitools.org.uk/iris/ | | Iris | N
 N | metacrs | retired | N | N | Geospatial Libraries | 11 | Coordinate Reference System Transformations | | http://trac.osgeo.org/metacrs/wiki | OSGeo_incubation | metaCRS | N
-N | mb-system | retire? | N | N | Domain Specific GIS | 11 | | mb-system | http://www.ldeo.columbia.edu/res/pi/MB-System/ | | MB-System | N
+N | mb-system | retired | N | N | Domain Specific GIS | 11 | | mb-system | http://www.ldeo.columbia.edu/res/pi/MB-System/ | | MB-System | N
 N | osgearth | hide | N | N | Domain Specific GIS | 11 | | osgearth | http://osgearth.org/ | | osgEarth | N
 N | sahana | retired | N | N | Domain Specific GIS | 11 | | sahanapy | http://www.sahanafoundation.org | | Sahana Eden | N
 N | ushahidi | retired | N | N | Domain Specific GIS | 11 | | ushahidi | http://www.ushahidi.com | | Ushahidi | N
 N | viking | retired | N | N | Navigation and Maps | 11 | GPS Data Analysis and Viewer | viking | http://sourceforge.net/apps/mediawiki/viking/ | | Viking | N
-N | worldwindjava | | N | N | Navigation and Maps | 11 | Desktop Virtual Globe | | http://goworldwind.org/ | | goWorldWind | N
+N | worldwindjava | retired | N | N | Navigation and Maps | 11 | Desktop Virtual Globe | | http://goworldwind.org/ | | goWorldWind | N
 N | kosmo | retired | N | N | Desktop GIS | 11 | | kosmo_desktop | http://www.opengis.es/index.php?lang=en | | Kosmo_desktop | N
 N | tinyows | retired | N | N | Web Services | 11 | WFS-T Service | tinyows | https://mapserver.org/tinyows/ | OSGeo_project | TinyOWS | N
 N | ncWMS | retired | N | N | Web Services | 15 | Web Map Service | ncwms | https://reading-escience-centre.gitbooks.io/ncwms-user-guide/content/ | 15 | ncWMS | N
