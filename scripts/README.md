@@ -59,3 +59,18 @@ Usage (from the repository root):
 ```bash
 bash scripts/remove-retired-docs.sh <project-slug>
 ```
+
+## `retire_project.py`
+
+Marks a project as retired in `projects_info.csv` only.
+
+- requires exactly one project slug
+- aborts if the slug is not found or if `document?` is already `N`
+- sets `document?` to `N`, version to `retired`, and `last` to the OSGeoLive major version from `CMakeLists.txt`
+- moves the row to the end of `projects_info.csv` (retired section)
+
+Usage (from the repository root):
+
+```bash
+python3 scripts/retire_project.py <project-slug>
+```
