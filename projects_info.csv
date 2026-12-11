@@ -132,7 +132,7 @@ N | atlasstyler | retired | N | N | | 7 | Style Editor, retired after OSGeoLive 
 N | cartaro | retired | N | N | | 10 | Geospatial CMS | | http://cartaro.org | | Cartaro | N
 N | geopublisher | retired | N | N | | 7 | Catalogue, retired after OSGeoLive 6.0 | Geopublishing | | | Geopublisher | N
 N | gpsdrive | retired | N | N | | 9 | GPS Navigation, retired after OSGeoLive 9.0 | | http://www.gpsdrive.de | | GpsDrive | N
-N | mapfish | retired | Y | Y | | 7.9 | Web Mapping Framework, retired after OSGeoLive 7.9 | mapfish | http://www.mapfish.org | OSGeo_project | MapFish | N
+N | mapfish | retired | N | N | | 7.9 | Web Mapping Framework, retired after OSGeoLive 7.9 | mapfish | http://www.mapfish.org | OSGeo_project | MapFish | N
 N | mapguide | retired | Y | Y | | 5 | Web Service, not included after OSGeoLive 5.0 (to save disk space) | mapguide | https://mapguide.osgeo.org/ | OSGeo_project | MapGuide Open Source | N
 N | mapwindow | retired | N | N | Other software of interest (not available Live) | 8.5 | Microsoft Windows based Desktop GIS | mapwindow | | | MapWindow GIS Lite | N
 N | tilemill | retired | N | N | | 9.5 | Styling and Publishing, retired after OSGeoLive 9.5 | | http://www.tilemill.com | | TileMill | N

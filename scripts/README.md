@@ -43,3 +43,18 @@ python3 scripts/check_consistency_projects_info.py | python3 scripts/fix_disable
 ```
 
 It reads `DISABLED-MISMATCH` rows from the piped input and updates only those slugs.
+
+## `remove-retired-docs.sh`
+
+Removes documentation files for a project that is already marked as retired in `projects_info.csv`.
+
+- requires exactly one project slug
+- aborts if the slug is not found or if `document?` is not `N`
+- removes matching tracked doc files, updates `licenses.csv`, and updates the project row in `projects_info.csv`
+- prints one recommended commit message
+
+Usage (from the repository root):
+
+```bash
+bash scripts/remove-retired-docs.sh <project-slug>
+```
