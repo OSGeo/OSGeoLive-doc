@@ -85,3 +85,28 @@ Usage (from the repository root):
 bash scripts/get_images_size.sh doc/images/projects/qgis/logo_qgis.png
 bash scripts/get_images_size.sh doc/images/projects/*/logo*
 ```
+
+## `create_labels.py`
+
+Creates missing GitHub labels named after non-retired project slugs in `projects_info.csv`.
+
+- target repository is `<owner>/OSGeoLive-doc`
+- shows the missing labels for the selected owner
+- can create one selected label or all missing labels
+- dry-run is ON by default
+
+Usage (from the repository root):
+
+```bash
+python3 scripts/create_labels.py
+```
+
+Menu options:
+
+- `o` sets the owner
+- `s` selects one missing label, or `all`
+- `t` toggles dry-run
+- `c` creates the selected label(s)
+- `q` quits
+
+Turn dry-run OFF with `t` before using `c` to actually create labels.
