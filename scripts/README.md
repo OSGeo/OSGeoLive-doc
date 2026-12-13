@@ -110,3 +110,34 @@ Menu options:
 - `q` quits
 
 Turn dry-run OFF with `t` before using `c` to actually create labels.
+
+## `create_issue.py`
+
+Creates GitHub issues for non-retired project slugs in `projects_info.csv`.
+
+- target repository is `<owner>/OSGeoLive-doc`
+- checks that the GitHub Project exists for the selected owner
+- once owner and project are set, shows only slugs whose issue title is missing
+- splits the slug list into slugs with and without existing labels, and points to `create_labels.py` when labels are missing
+- issue title, body, and label usage are configurable
+- dry-run is ON by default
+
+Usage (from the repository root):
+
+```bash
+python3 scripts/create_issue.py
+```
+
+Menu options:
+
+- `o` sets the owner
+- `p` sets the GitHub Project name
+- `s` selects one missing slug, or `all`
+- `i` edits the issue title template (`{slug}` and `{project}` are replaced)
+- `b` edits the issue body (`\n` inserts a newline)
+- `l` toggles adding the slug as a label
+- `t` toggles dry-run
+- `c` creates the selected issue(s)
+- `q` quits
+
+The default title is `{slug} for {project}` and the default project is `OSGeoLive-doc v<major>` from `CMakeLists.txt`. Turn dry-run OFF with `t` before using `c` to actually create issues. Use `scripts/create_labels.py` first if some labels are missing.
