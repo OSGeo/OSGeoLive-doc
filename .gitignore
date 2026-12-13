@@ -3,3 +3,7 @@
 _build
 build
 py-env
+
+# Python
+__pycache__/
+*.py[cod]
